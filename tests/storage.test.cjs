@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { KEY, LIMIT, empty, parse, Store } = require('../assets/storage.js');
+const { KEY, LIMIT, empty, parse, counts, Store, workspace } = require('../assets/storage.js');
 
 function memory(initial) {
   const values = new Map(initial === undefined ? [] : [[KEY, initial]]);
@@ -73,6 +73,118 @@ test('invalid replacement never changes existing storage', () => {
   const store = new Store(() => storage);
   store.load();
   const original = storage.getItem(KEY);
-  assert.throws(() => store.save({ ...empty(), version: 2 }));
+  assert.throws(() => store.save({ ...empty(), version: 99 }));
   assert.equal(storage.getItem(KEY), original);
+});
+
+const oldBackup = () => ({ ...empty(), version: 1 });
+const fixture = () => ({
+  ...empty(), selectedSemesterId: 's1', selectedCourseId: 'c1',
+  semesters: [
+    { id: 's1', name: '시험 학기 1', courses: [
+      { id: 'c1', name: '가상 과목 1', grade: '1학년', classCount: 2, units: [{ id: 'u1', name: '가상 단원' }] },
+      { id: 'c2', name: '가상 과목 2', grade: '2학년', classCount: 1, units: [] }
+    ] },
+    { id: 's2', name: '시험 학기 2', courses: [
+      { id: 'c3', name: '가상 과목 1', grade: '1학년', classCount: 3, units: [] }
+    ] }
+  ]
+});
+
+test('v1 load and export convert memory only, preserving original bytes', () => {
+  const raw = JSON.stringify(oldBackup(), null, 2);
+  const storage = memory(raw);
+  const store = new Store(() => storage);
+  assert.deepEqual(store.load(), empty());
+  assert.equal(store.data.version, 2);
+  assert.equal(store.raw, raw);
+  assert.equal(storage.getItem(KEY), raw);
+  const exported = JSON.stringify(store.data);
+  assert.equal(JSON.parse(exported).version, 2);
+  assert.equal(storage.getItem(KEY), raw);
+  store.load();
+  assert.equal(storage.getItem(KEY), raw);
+});
+
+test('v1 import explicitly saved as v2 with no sample data', () => {
+  const storage = memory(JSON.stringify(fixture()));
+  const store = new Store(() => storage);
+  store.load();
+  const imported = parse(JSON.stringify(oldBackup()));
+  assert.equal(store.data.semesters.length, 2); // Parsing is not confirmation.
+  store.save(imported);
+  assert.deepEqual(JSON.parse(storage.getItem(KEY)), empty());
+});
+
+test('v2 roundtrip retains semesters, courses, units and selections', () => {
+  const storage = memory();
+  const store = new Store(() => storage);
+  store.load();
+  store.save(fixture());
+  assert.deepEqual(new Store(() => storage).load(), fixture());
+  assert.deepEqual(parse(JSON.stringify(store.data)), fixture());
+  assert.deepEqual(counts(store.data), { semesters: 2, courses: 3 });
+});
+
+test('invalid nested fields, duplicate IDs and dangling selections are rejected', () => {
+  const edits = [
+    d => { d.semesters[0].unexpected = 'discard forbidden'; },
+    d => { d.semesters[0].courses[0].student = 'forbidden field'; },
+    d => { delete d.semesters[0].courses[0].grade; },
+    d => { d.semesters[0].courses[0].classCount = 1.5; },
+    d => { d.semesters[0].courses[0].classCount = 0; },
+    d => { d.semesters[0].courses[0].classCount = '2'; },
+    d => { d.semesters[0].courses[0].units[0].name = ' '; },
+    d => { d.semesters[0].courses[0].units[0].id = 'c1'; },
+    d => { d.semesters[1].courses[0].id = 'c1'; },
+    d => { d.semesters[1].name = '시험 학기 1'; },
+    d => { d.semesters[0].courses[1].name = '가상 과목 1'; },
+    d => { d.selectedSemesterId = 'missing'; },
+    d => { d.selectedCourseId = 'c3'; },
+    d => { d.selectedSemesterId = null; },
+    d => { d.semesters[0].courses = null; },
+    d => { d.version = 1; }
+  ];
+  for (const edit of edits) {
+    const data = fixture(); edit(data);
+    assert.throws(() => parse(JSON.stringify(data)));
+  }
+});
+
+test('empty selections and empty lists are valid without invented defaults', () => {
+  const data = fixture(); data.selectedSemesterId = null; data.selectedCourseId = null;
+  assert.deepEqual(parse(JSON.stringify(data)), data);
+  assert.deepEqual(counts(empty()), { semesters: 0, courses: 0 });
+});
+
+test('failed v1 conversion save preserves v1 bytes and prior memory', () => {
+  const raw = JSON.stringify(oldBackup(), null, 2);
+  const storage = memory(raw), store = new Store(() => storage);
+  store.load();
+  storage.setItem = () => { const error = new Error(); error.name = 'QuotaExceededError'; throw error; };
+  assert.throws(() => store.save(fixture()));
+  assert.equal(store.raw, raw);
+  assert.equal(storage.getItem(KEY), raw);
+  assert.deepEqual(store.data, empty());
+});
+
+test('shared state is one store and saved snapshots cannot be accidentally mutated', () => {
+  assert.ok(workspace instanceof Store);
+  assert.equal(workspace, require('../assets/storage.js').workspace);
+  const storage = memory(), store = new Store(() => storage);
+  store.load();
+  const input = fixture(); store.save(input);
+  input.semesters[0].name = 'changed input';
+  assert.deepEqual(store.data, fixture());
+  assert.ok(Object.isFrozen(store.data.semesters[0].courses[0]));
+  assert.throws(() => store.data.semesters.push({}));
+});
+
+test('oversized v2 save is rejected before any write', () => {
+  const storage = memory(), store = new Store(() => storage);
+  store.load();
+  const raw = store.raw, data = fixture();
+  data.semesters[0].name = 'x'.repeat(LIMIT);
+  assert.throws(() => store.save(data), /2MB/);
+  assert.equal(storage.getItem(KEY), raw);
 });
