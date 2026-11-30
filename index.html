@@ -9,6 +9,8 @@
   <script defer src="./assets/app.js"></script>
   <script defer src="./assets/storage.js"></script>
   <script defer src="./assets/backup.js"></script>
+  <script defer src="./assets/semesters.js"></script>
+  <script defer src="./assets/semester-ui.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -29,6 +31,19 @@
       <h2 id="restore-title">백업으로 교체할까요?</h2>
       <p id="restore-summary"></p>
       <div class="button-row"><button id="cancel-restore" type="button" autofocus>취소</button><button id="confirm-restore" type="button">전체 교체하고 저장</button></div>
+    </dialog>
+    <section class="semester-controls" aria-label="학기 선택과 관리">
+      <div class="semester-toolbar"><div class="semester-field"><label for="semester-select">학기 선택</label><select id="semester-select" disabled><option>등록된 학기 없음</option></select></div><button id="manage-semesters" type="button" disabled>학기 관리</button></div>
+      <p id="semester-context"></p>
+      <p id="semester-empty" hidden>등록된 학기가 없습니다. 학기를 먼저 만들어 주세요.</p>
+      <p id="semester-status" role="status" aria-live="polite"></p>
+    </section>
+    <dialog id="semester-dialog" aria-labelledby="semester-dialog-title">
+      <h2 id="semester-dialog-title">학기 관리</h2>
+      <div id="semester-menu"><p id="semester-manage-current"></p><div class="semester-actions"><button id="new-semester" type="button">학기 만들기</button><button id="rename-semester" type="button">이름 고치기</button><button id="delete-semester" type="button">학기 삭제</button><button id="close-semester-manager" type="button">닫기</button></div></div>
+      <form id="semester-form" hidden novalidate><label for="semester-name">학기 이름</label><input id="semester-name" name="semester-name" type="text" placeholder="예: 2026학년도 2학기" autocomplete="off" aria-describedby="semester-error"><div class="button-row"><button id="cancel-semester" type="button">취소</button><button id="save-semester" type="submit">저장</button></div></form>
+      <div id="semester-delete" hidden><p id="semester-delete-summary"></p><div class="button-row"><button id="cancel-semester-delete" type="button">취소</button><button id="confirm-semester-delete" type="button">학기 삭제</button></div></div>
+      <p id="semester-error" class="backup-error" role="alert"></p>
     </dialog>
     <div class="notebook-heading"><p>수학 교사를 위한 한 학기 운영 노트</p><span>교사용 수업 공간</span></div>
     <nav aria-label="수업 관리 메뉴"><div class="tabs" role="tablist" aria-label="수업 관리" aria-orientation="horizontal">
@@ -62,7 +77,7 @@
         <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>작성된 세특 기록이 없습니다.</h3><p>관찰 내용과 기록 관리 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">성장의 순간을 담을 자리</span></div>
       </section>
     </main>
-    <footer><p><span class="footer-mark" aria-hidden="true">∴</span> 수학 쌤그리드 (SsamGrid)</p><p>현재는 보관함의 저장·백업만 제공합니다.</p></footer>
+    <footer><p><span class="footer-mark" aria-hidden="true">∴</span> 수학 쌤그리드 (SsamGrid)</p><p>현재는 학기 관리와 보관함 저장·백업을 제공합니다.</p></footer>
   </div>
 </body>
 </html>

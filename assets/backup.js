@@ -33,7 +33,7 @@
       store.load();
       recovery.hidden = true;
       const total = api.counts(store.data);
-      announce(`저장된 보관함: 학기 ${total.semesters}개 · 과목 ${total.courses}개. 학기·과목 내용 조회와 편집은 다음 단계에서 제공합니다.`);
+      announce(`저장된 보관함: 학기 ${total.semesters}개 · 과목 ${total.courses}개. 과목 관리는 다음 단계에서 제공합니다.`);
     } catch (error) { report(error); }
     updateControls();
   }
@@ -61,6 +61,13 @@
   try {
     if (!api) throw new Error('저장 기능을 불러오지 못했습니다. 새로고침해 주세요.');
     store = api.workspace;
+    store.subscribe(() => {
+      updateControls();
+      if (store.data) {
+        const total = api.counts(store.data);
+        announce(`저장된 보관함: 학기 ${total.semesters}개 · 과목 ${total.courses}개. 과목 관리는 다음 단계에서 제공합니다.`);
+      }
+    });
     document.getElementById('reload-storage').addEventListener('click', load);
     exportButton.addEventListener('click', () => {
       try {

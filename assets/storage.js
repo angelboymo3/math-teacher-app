@@ -75,12 +75,19 @@
       : '브라우저 저장소에 접근할 수 없습니다. 사이트의 저장 허용 설정을 확인한 뒤 다시 시도해 주세요.');
   }
   class Store {
-    constructor(getStorage = () => root.localStorage) { this.getStorage = getStorage; this.raw = null; this.data = null; this.hasRead = false; }
+    constructor(getStorage = () => root.localStorage) { this.getStorage = getStorage; this.raw = null; this.data = null; this.hasRead = false; this.listeners = new Set(); }
+    subscribe(listener) { this.listeners.add(listener); return () => this.listeners.delete(listener); }
+    notify() {
+      for (const listener of this.listeners) {
+        try { listener(this.data); } catch (error) { console.error('화면 갱신 실패', error); }
+      }
+    }
     readRaw() {
       try { return this.getStorage().getItem(KEY); }
       catch (error) { throw storageFailure(error); }
     }
     load() {
+      try {
       this.hasRead = false;
       this.data = null;
       const raw = this.readRaw();
@@ -91,6 +98,7 @@
       // Reading version 1 converts memory only; keep its original bytes until an explicit save.
       this.data = freeze(parse(raw));
       return this.data;
+      } finally { this.notify(); }
     }
     save(value) {
       const next = validate(value);
@@ -102,6 +110,7 @@
       catch (error) { throw storageFailure(error); }
       this.raw = serialized;
       this.data = freeze(next);
+      this.notify();
       return this.data;
     }
   }
