@@ -15,7 +15,7 @@
           tab.tabIndex = i === index ? 0 : -1;
           panels[i].hidden = i !== index;
         });
-        document.title = `${tabs[index].textContent} · 풀이과정`;
+        document.title = `${tabs[index].textContent} · 수학 쌤그리드 (SsamGrid)`;
         error.hidden = true;
       } catch { showError(); }
     }

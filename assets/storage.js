@@ -8,7 +8,7 @@
   const empty = () => ({ format: 'puli-process-backup', version: 1, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
   function validate(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value) || value.format !== 'puli-process-backup') {
-      throw new StorageError('format', '풀이과정 백업 파일이 아닙니다. 이 앱에서 내보낸 JSON 파일을 선택해 주세요.');
+      throw new StorageError('format', '수학 쌤그리드 (SsamGrid) 백업 파일이 아닙니다. 이 앱에서 내보낸 JSON 파일을 선택해 주세요.');
     }
     if (value.version !== 1) throw new StorageError('version', '이 버전의 앱에서 지원하지 않는 백업입니다. 파일을 만든 앱 버전을 확인해 주세요.');
     const keys = Object.keys(empty());
