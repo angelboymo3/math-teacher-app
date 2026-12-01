@@ -4,7 +4,7 @@ const mode=process.argv[2],pause=ms=>new Promise(r=>setTimeout(r,ms));let browse
 const root=path.resolve(__dirname,'..');
 let blockFonts=false;
 const requests=[];
-const allowed=['index.html','assets/styles.css','assets/fonts/gowun-dodum.css','assets/app.js','assets/storage.js','assets/backup.js','assets/semesters.js','assets/semester-ui.js'];
+const allowed=['index.html','assets/styles.css','assets/fonts/gowun-dodum.css','assets/app.js','assets/storage.js','assets/backup.js','assets/semesters.js','assets/semester-ui.js','assets/courses.js','assets/course-ui.js'];
 const server=http.createServer((req,res)=>{const f=req.url==='/'?'index.html':req.url.slice(1);const font=/^assets\/fonts\/[a-zA-Z0-9_-]+\.woff2$/.test(f);if((!allowed.includes(f)&&!font)||(font&&blockFonts)){res.writeHead(404);return res.end();}res.setHeader('Content-Type',font?'font/woff2':f.endsWith('css')?'text/css':f.endsWith('js')?'text/javascript':'text/html;charset=utf-8');res.end(fs.readFileSync(path.join(root,f)));});
 function call(method,params={}){const n=++id;return new Promise((resolve,reject)=>{pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});}
 async function ev(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,replMode:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
@@ -18,6 +18,8 @@ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new P
 ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});await call('Network.enable');
 await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1100,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:'http://127.0.0.1:4187/'});
 for(let i=0;i<40;i++){if(await ev('document.readyState==="complete" && !!window.PuliStorage'))break;await pause(100);}
+if(mode==='courses-before'){await shot('screenshots/12-before-courses-desktop.png',1280);await shot('screenshots/12-before-courses-360.png',360);return;}
+if(mode==='courses-after'){await require('./course-browser-checks.cjs')({ev,check,shot,call,pause});return;}
 if(mode==='before'){await shot('screenshots/07-before-semesters.png',1280);return;}
 if(mode==='notebook-before'){
 await shot('screenshots/08-before-notebook-base-desktop.png',1280);await shot('screenshots/08-before-notebook-base-360.png',360);return;
@@ -51,13 +53,13 @@ await check(`[...document.fonts].some(f=>f.status==='error')&&document.querySele
 const doc=await call('DOM.getDocument');const title=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'h1'});const fallback=await call('CSS.getPlatformFontsForNode',{nodeId:title.nodeId});if(!fallback.fonts.some(f=>!f.isCustomFont&&f.glyphCount>0))throw Error('No fallback glyphs');console.log('PASS system fallback actually rendered');
 return;
 }
-await ev(`window.click=id=>document.getElementById(id).click();window.raw=()=>localStorage.getItem(PuliStorage.KEY);window.oldRaw=JSON.stringify({...PuliStorage.empty(),version:1},null,2);localStorage.setItem(PuliStorage.KEY,oldRaw);click('reload-storage')`);
-await check(`raw()===oldRaw && document.querySelector('#semester-empty').textContent==='등록된 학기가 없습니다. 학기를 먼저 만들어 주세요.'`,'v1 preserved and empty guidance');
+await ev(`window.click=id=>document.getElementById(id).click();window.raw=()=>localStorage.getItem(PuliStorage.KEY);window.oldRaw=JSON.stringify({...PuliStorage.empty(),version:1},null,2);PuliStorage.workspace.save(PuliStorage.parse(oldRaw));window.emptyRaw=raw()`);
+await check(`raw()===emptyRaw && document.querySelector('#semester-empty').textContent==='등록된 학기가 없습니다. 학기를 먼저 만들어 주세요.'`,'v1 import stays empty with guidance');
 await shot('.semester-empty-desktop.png',1280);await shot('.semester-empty-mobile.png',360);
 await ev(`click('manage-semesters');click('new-semester');document.querySelector('#semester-name').value='취소할 학기';click('cancel-semester')`);
-await check(`raw()===oldRaw && PuliStorage.workspace.data.semesters.length===0`,'cancel creates nothing');
+await check(`raw()===emptyRaw && PuliStorage.workspace.data.semesters.length===0`,'cancel creates nothing');
 await ev(`window.create=async name=>{click('manage-semesters');click('new-semester');document.querySelector('#semester-name').value=name;click('save-semester');await new Promise(r=>setTimeout(r,30));};await create('  2026학년도 2학기  ')`);
-await check(`JSON.parse(raw()).version===2 && PuliStorage.workspace.data.semesters[0].name==='2026학년도 2학기'`,'first save converts v1 and trims');
+await check(`JSON.parse(raw()).version===2 && PuliStorage.workspace.data.semesters[0].name==='2026학년도 2학기'`,'semester save keeps v2 and trims');
 await ev(`window.firstId=PuliStorage.workspace.data.selectedSemesterId;await create('2027학년도 1학기');window.secondId=PuliStorage.workspace.data.selectedSemesterId`);
 await check(`PuliStorage.workspace.data.semesters.length===2 && firstId!==secondId`,'two semesters created');
 await ev(`document.querySelector('#semester-select').value=firstId;document.querySelector('#semester-select').dispatchEvent(new Event('change'))`);

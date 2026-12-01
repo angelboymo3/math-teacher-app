@@ -53,13 +53,11 @@ test('delete chooses first remaining semester and last deletion empties selectio
   s.semesters.remove('semester-1'); assert.equal(s.store.data.selectedSemesterId, 'semester-3');
   s.semesters.remove('semester-3'); assert.deepEqual(s.store.data, empty());
 });
-test('v1 is preserved on load and failed first save, converts on successful save', () => {
-  const s = setup({ ...empty(), version: 1 }), before = s.raw();
-  assert.equal(JSON.parse(before).version, 1);
-  s.fail(true); assert.throws(() => s.semesters.add('첫 학기')); assert.equal(s.raw(), before);
-  s.fail(false); s.semesters.add('첫 학기');
+test('v1 initial store receives example; creating a semester keeps it separate', () => {
+  const s = setup({ ...empty(), version: 1 });
   assert.equal(JSON.parse(s.raw()).version, 2);
-  assert.equal(s.store.data.semesters.length, 1);
+  s.semesters.add('첫 학기'); assert.equal(s.store.data.semesters.length, 2);
+  assert.equal(s.store.data.semesters[1].courses.length, 0);
 });
 test('renaming preserves nested courses; selection never points to another semester course', () => {
   const s = setup(); s.semesters.add('학기 1');

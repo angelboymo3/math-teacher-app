@@ -6,6 +6,14 @@
     constructor(code, message) { super(message); this.code = code; }
   }
   const empty = () => ({ format: 'puli-process-backup', version: 2, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
+  function example() {
+    return { ...empty(), selectedSemesterId: 'example-semester', selectedCourseId: 'example-course', semesters: [
+      { id: 'example-semester', name: '예시 학기', courses: [
+        { id: 'example-course', name: '공통수학2 (예시)', grade: '1학년', classCount: 3,
+          units: ['도형의 방정식', '집합과 명제', '함수와 그래프'].map((name, i) => ({ id: 'example-unit-' + i, name })) }
+      ] }
+    ] };
+  }
   function invalid(message = '백업의 필수 항목이나 구조가 올바르지 않습니다.') {
     throw new StorageError('shape', `${message} 기존 데이터는 변경하지 않았습니다.`);
   }
@@ -94,9 +102,10 @@
       this.raw = raw;
       this.hasRead = true;
       this.data = null;
-      if (raw === null) return this.save(empty());
-      // Reading version 1 converts memory only; keep its original bytes until an explicit save.
-      this.data = freeze(parse(raw));
+      if (raw === null) return this.save(example());
+      const parsed = parse(raw); // Validate before seeding a normal v1 empty store.
+      if (JSON.parse(raw.replace(/^\uFEFF/, '')).version === 1) return this.save(example());
+      this.data = freeze(parsed);
       return this.data;
       } finally { this.notify(); }
     }
@@ -116,7 +125,7 @@
   }
   // All UI modules use this single store; Store remains injectable for isolated tests.
   const workspace = new Store();
-  const api = { KEY, LIMIT, empty, validate, parse, counts, Store, workspace };
+  const api = { KEY, LIMIT, empty, example, validate, parse, counts, Store, workspace };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PuliStorage = api;
 })(globalThis);

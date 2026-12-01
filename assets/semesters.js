@@ -29,16 +29,16 @@
       return this.store.save(data);
     }
     select(id) {
-      const data = this.draft(); this.find(data, id);
+      const data = this.draft(), semester = this.find(data, id);
       if (id === data.selectedSemesterId) return this.store.data;
-      data.selectedSemesterId = id; data.selectedCourseId = null;
+      data.selectedSemesterId = id; data.selectedCourseId = semester.courses[0]?.id ?? null;
       return this.store.save(data);
     }
     remove(id) {
       const data = this.draft(); this.find(data, id);
       data.semesters = data.semesters.filter(s => s.id !== id);
       data.selectedSemesterId = data.semesters[0]?.id ?? null;
-      data.selectedCourseId = null;
+      data.selectedCourseId = data.semesters[0]?.courses[0]?.id ?? null;
       return this.store.save(data);
     }
   }

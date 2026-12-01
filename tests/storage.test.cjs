@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { KEY, LIMIT, empty, parse, counts, Store, workspace } = require('../assets/storage.js');
+const { KEY, LIMIT, empty, example, parse, counts, Store, workspace } = require('../assets/storage.js');
 
 function memory(initial) {
   const values = new Map(initial === undefined ? [] : [[KEY, initial]]);
@@ -11,11 +11,11 @@ test('first load saves only the app key; export and import round-trip', () => {
   const storage = memory();
   storage.setItem('other-app', 'keep');
   const store = new Store(() => storage);
-  assert.deepEqual(store.load(), empty());
-  assert.deepEqual(parse(JSON.stringify(store.data, null, 2)), empty());
+  assert.deepEqual(store.load(), example());
+  assert.deepEqual(parse(JSON.stringify(store.data, null, 2)), example());
   assert.deepEqual(parse('\uFEFF' + JSON.stringify(empty())), empty());
   assert.equal(storage.getItem('other-app'), 'keep');
-  assert.deepEqual(new Store(() => storage).load(), empty());
+  assert.deepEqual(new Store(() => storage).load(), example());
 });
 
 test('reject invalid JSON, schema, version, extra fields and unsupported course data', () => {
@@ -91,19 +91,11 @@ const fixture = () => ({
   ]
 });
 
-test('v1 load and export convert memory only, preserving original bytes', () => {
-  const raw = JSON.stringify(oldBackup(), null, 2);
-  const storage = memory(raw);
-  const store = new Store(() => storage);
-  assert.deepEqual(store.load(), empty());
-  assert.equal(store.data.version, 2);
-  assert.equal(store.raw, raw);
-  assert.equal(storage.getItem(KEY), raw);
-  const exported = JSON.stringify(store.data);
-  assert.equal(JSON.parse(exported).version, 2);
-  assert.equal(storage.getItem(KEY), raw);
-  store.load();
-  assert.equal(storage.getItem(KEY), raw);
+test('v1 initial load seeds once and persists v2', () => {
+  const storage = memory(JSON.stringify(oldBackup())); const store = new Store(() => storage);
+  assert.deepEqual(store.load(), example());
+  assert.equal(JSON.parse(storage.getItem(KEY)).version, 2);
+  store.save(empty()); assert.deepEqual(store.load(), empty());
 });
 
 test('v1 import explicitly saved as v2 with no sample data', () => {
@@ -157,15 +149,11 @@ test('empty selections and empty lists are valid without invented defaults', () 
   assert.deepEqual(counts(empty()), { semesters: 0, courses: 0 });
 });
 
-test('failed v1 conversion save preserves v1 bytes and prior memory', () => {
-  const raw = JSON.stringify(oldBackup(), null, 2);
-  const storage = memory(raw), store = new Store(() => storage);
-  store.load();
-  storage.setItem = () => { const error = new Error(); error.name = 'QuotaExceededError'; throw error; };
-  assert.throws(() => store.save(fixture()));
-  assert.equal(store.raw, raw);
-  assert.equal(storage.getItem(KEY), raw);
-  assert.deepEqual(store.data, empty());
+test('failed initial v1 seed preserves original bytes', () => {
+  const raw = JSON.stringify(oldBackup()); const storage = memory(raw), store = new Store(() => storage);
+  storage.setItem = () => { throw new Error('blocked'); };
+  assert.throws(() => store.load()); assert.equal(store.raw, raw);
+  assert.equal(storage.getItem(KEY), raw); assert.equal(store.data, null);
 });
 
 test('shared state is one store and saved snapshots cannot be accidentally mutated', () => {

@@ -12,6 +12,8 @@
   <script defer src="./assets/backup.js"></script>
   <script defer src="./assets/semesters.js"></script>
   <script defer src="./assets/semester-ui.js"></script>
+  <script defer src="./assets/courses.js"></script>
+  <script defer src="./assets/course-ui.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -46,6 +48,24 @@
       <div id="semester-delete" hidden><p id="semester-delete-summary"></p><div class="button-row"><button id="cancel-semester-delete" type="button">취소</button><button id="confirm-semester-delete" type="button">학기 삭제</button></div></div>
       <p id="semester-error" class="backup-error" role="alert"></p>
     </dialog>
+    <section class="semester-controls course-controls" aria-label="과목 선택과 관리">
+      <div class="semester-toolbar"><div class="semester-field"><label for="course-select">과목 선택</label><select id="course-select" disabled><option>등록된 과목 없음</option></select></div><button id="manage-courses" type="button" disabled>과목 관리</button></div>
+      <p id="course-context"></p><p id="course-empty" hidden>이 학기에 등록된 과목이 없어요. 과목을 추가해 주세요.</p><p id="course-status" role="status" aria-live="polite"></p>
+    </section>
+    <dialog id="course-dialog" aria-labelledby="course-dialog-title">
+      <h2 id="course-dialog-title">과목 관리</h2>
+      <div id="course-menu"><p id="course-manage-current"></p><div class="semester-actions"><button id="new-course" type="button">과목 만들기</button><button id="edit-course" type="button">과목 수정</button><button id="delete-course" type="button">과목 삭제</button><button id="close-course-manager" type="button">닫기</button></div></div>
+      <form id="course-form" hidden novalidate>
+        <div class="course-fields">
+          <div class="course-name-field"><label for="course-name">과목명</label><input id="course-name" type="text" autocomplete="off" aria-describedby="course-error"></div>
+          <div><label for="course-grade">학년</label><input id="course-grade" type="text" placeholder="예: 1학년" autocomplete="off" aria-describedby="course-error"></div>
+          <div><label for="course-count">학급 수</label><input id="course-count" type="number" min="1" step="1" inputmode="numeric" aria-describedby="course-error"></div>
+        </div>
+        <div class="button-row"><button id="cancel-course" type="button">취소</button><button id="save-course" type="submit">저장</button></div>
+      </form>
+      <div id="course-delete" hidden><p id="course-delete-summary"></p><div class="button-row"><button id="cancel-course-delete" type="button">취소</button><button id="confirm-course-delete" type="button">과목 삭제</button></div></div>
+      <p id="course-error" class="backup-error" role="alert"></p>
+    </dialog>
     <div class="notebook-heading"><p>수학 교사를 위한 한 학기 운영 노트</p><span>교사용 수업 공간</span></div>
     <nav aria-label="수업 관리 메뉴"><div class="tabs" role="tablist" aria-label="수업 관리" aria-orientation="horizontal">
       <a id="tab-assessment-plan" role="tab" aria-selected="true" aria-controls="assessment-plan" href="#assessment-plan">평가 계획</a>
@@ -58,27 +78,32 @@
     <div id="app-error" class="notice error" role="alert" hidden>화면을 불러오지 못했습니다. 새로고침해 주세요.</div>
     <main id="main" tabindex="-1">
       <section id="assessment-plan" role="tabpanel" aria-labelledby="tab-assessment-plan" tabindex="0">
+        <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">학기의 밑그림</p><h2>평가 계획</h2><p>수업의 목표와 평가의 방향을 함께 정리하는 공간입니다.</p></div><span class="stage">첫 버전 · 준비 중</span></div>
         <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>등록된 평가 계획이 없습니다.</h3><p>학기 평가 계획을 작성하는 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">새 학기의 계획을 담을 자리</span></div>
       </section>
       <section id="performance" role="tabpanel" aria-labelledby="tab-performance" tabindex="0" hidden>
+        <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">배움의 과정</p><h2>수행평가</h2><p>학생의 사고 과정과 배움을 살펴보는 평가를 준비합니다.</p></div><span class="stage">첫 버전 · 준비 중</span></div>
         <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>등록된 수행평가가 없습니다.</h3><p>과제와 평가 기준 관리 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">배움의 과정을 담을 자리</span></div>
       </section>
       <section id="materials" role="tabpanel" aria-labelledby="tab-materials" tabindex="0" hidden>
+        <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">매일의 수업</p><h2>수업자료</h2><p>수업에 필요한 자료를 차곡차곡 모으는 공간입니다.</p></div><span class="stage">첫 버전 · 준비 중</span></div>
         <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>등록된 수업자료가 없습니다.</h3><p>수업자료 정리 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">수업의 아이디어를 담을 자리</span></div>
       </section>
       <section id="exams" role="tabpanel" aria-labelledby="tab-exams" tabindex="0" hidden>
+        <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">배움의 점검</p><h2>정기고사</h2><p>시험 범위와 문항의 구성을 정리하는 공간입니다.</p></div><span class="stage">첫 버전 · 준비 중</span></div>
         <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>등록된 정기고사 계획이 없습니다.</h3><p>시험 범위와 문항 계획 관리 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">평가의 기준을 담을 자리</span></div>
       </section>
       <section id="records" role="tabpanel" aria-labelledby="tab-records" tabindex="0" hidden>
+        <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">성장의 기록</p><h2>세특 기록</h2><p>수업에서 발견한 학생의 배움과 성장을 기록하는 공간입니다.</p></div><span class="stage">첫 버전 · 준비 중</span></div>
         <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>작성된 세특 기록이 없습니다.</h3><p>관찰 내용과 기록 관리 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">성장의 순간을 담을 자리</span></div>
       </section>
     </main>
-    <footer><p><span class="footer-mark" aria-hidden="true">∴</span> 수학 쌤그리드 (SsamGrid)</p><p>현재는 학기 관리와 보관함 저장·백업을 제공합니다.</p></footer>
+    <footer><p><span class="footer-mark" aria-hidden="true">∴</span> 수학 쌤그리드 (SsamGrid)</p><p>현재는 학기·과목 관리와 보관함 저장·백업을 제공합니다.</p></footer>
   </div>
 </body>
 </html>

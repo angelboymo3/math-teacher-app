@@ -33,7 +33,7 @@
       store.load();
       recovery.hidden = true;
       const total = api.counts(store.data);
-      announce(`저장된 보관함: 학기 ${total.semesters}개 · 과목 ${total.courses}개. 과목 관리는 다음 단계에서 제공합니다.`);
+      announce(`저장된 보관함: 학기 ${total.semesters}개 · 과목 ${total.courses}개.`);
     } catch (error) { report(error); }
     updateControls();
   }
@@ -65,7 +65,7 @@
       updateControls();
       if (store.data) {
         const total = api.counts(store.data);
-        announce(`저장된 보관함: 학기 ${total.semesters}개 · 과목 ${total.courses}개. 과목 관리는 다음 단계에서 제공합니다.`);
+        announce(`저장된 보관함: 학기 ${total.semesters}개 · 과목 ${total.courses}개.`);
       }
     });
     document.getElementById('reload-storage').addEventListener('click', load);
