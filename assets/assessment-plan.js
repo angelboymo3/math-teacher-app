@@ -1,6 +1,7 @@
 (function (root) {
   'use strict';
   const storage = typeof module !== 'undefined' && module.exports ? require('./storage.js') : root.PuliStorage;
+  function fieldError(field, message) { const error = new Error(message); error.field = field; throw error; }
   // The UI will call these mutations only after Save or confirmed deletion.
   class AssessmentPlan {
     constructor(store, createId = () => root.crypto.randomUUID()) { this.store = store; this.createId = createId; }
@@ -18,17 +19,17 @@
     }
     fields(course, input, existing) {
       const name = typeof input.name === 'string' ? input.name.trim() : '';
-      if (!name) throw new Error('평가영역 이름을 입력해 주세요.');
-      if (course.assessmentAreas.some(area => area.id !== existing?.id && area.name.trim() === name)) throw new Error('같은 이름의 평가영역이 있습니다.');
+      if (!name) fieldError('name', '평가영역 이름을 입력해 주세요.');
+      if (course.assessmentAreas.some(area => area.id !== existing?.id && area.name.trim() === name)) fieldError('name', '같은 이름의 평가영역이 있습니다. 다른 이름을 입력해 주세요.');
       const numeric = value => typeof value === 'number' ? value : typeof value === 'string' && /^\d+(?:\.\d+)?$/.test(value.trim()) ? Number(value) : NaN;
       const weight = numeric(input.weight), maxScore = numeric(input.maxScore);
-      storage.weightTenths(weight);
-      if (!Number.isSafeInteger(maxScore) || maxScore < 1) throw new Error('만점은 1 이상의 정수로 입력해 주세요.');
+      try { storage.weightTenths(weight); } catch (error) { fieldError('weight', error.message); }
+      if (!Number.isSafeInteger(maxScore) || maxScore < 1) fieldError('maxScore', '만점은 1 이상의 정수로 입력해 주세요.');
       const achievementNotes = input.achievementNotes ?? existing?.achievementNotes ?? '';
-      if (typeof achievementNotes !== 'string') throw new Error('성취수준 메모는 글자로 입력해 주세요.');
+      if (typeof achievementNotes !== 'string') fieldError('achievementNotes', '성취수준 메모는 글자로 입력해 주세요.');
       const unitIds = input.unitIds ?? existing?.unitIds ?? [];
       if (!Array.isArray(unitIds) || new Set(unitIds).size !== unitIds.length || unitIds.some(id => !course.units.some(unit => unit.id === id))) throw new Error('연결 단원은 같은 과목의 단원 번호를 중복 없이 지정해 주세요.');
-      return { name, weight, maxScore, achievementNotes, unitIds: [...unitIds] };
+      return { name, weight, maxScore, achievementNotes: achievementNotes.trim(), unitIds: [...unitIds] };
     }
     find(course, id) {
       const area = course.assessmentAreas.find(item => item.id === id);

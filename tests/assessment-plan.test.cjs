@@ -5,7 +5,8 @@ const { Courses } = require('../assets/courses.js');
 const { Semesters } = require('../assets/semesters.js');
 const sid = 'example-semester', cid = 'example-course';
 const input = (name = '가상 평가', weight = '33.3') => ({ name, weight, maxScore: '100' });
-function setup(initial = example(), createId) {
+function blankExample() { const d = example(); d.semesters[0].courses[0].assessmentAreas = []; return d; }
+function setup(initial = blankExample(), createId) {
   let raw = JSON.stringify(initial, null, 2), writes = 0, blocked = false, id = 0;
   const store = new Store(() => ({ getItem: () => raw, setItem: (key, value) => {
     assert.equal(key, KEY); if (blocked) throw new Error('blocked'); writes++; raw = value;
@@ -88,7 +89,7 @@ test('unselected and cross-course contexts are rejected; same names in other cou
   assert.throws(() => setup(empty()).plan.add(sid, cid, input()));
 });
 test('selection is rechecked immediately before save', () => {
-  const s = setup(example(), () => { new Semesters(s.store, () => 'virtual-semester').add('가상 학기'); return 'virtual-area'; });
+  const s = setup(blankExample(), () => { new Semesters(s.store, () => 'virtual-semester').add('가상 학기'); return 'virtual-area'; });
   assert.throws(() => s.plan.add(sid, cid, input()), /선택/);
   assert.equal(course(s).assessmentAreas.length, 0);
   assert.equal(s.store.data.selectedSemesterId, 'virtual-semester');
@@ -114,5 +115,38 @@ test('v3 backup strictly rejects invalid areas and cross-course, duplicate or mi
   for (const edit of edits) {
     const d = structuredClone(s.store.data), raw = s.raw(); edit(d);
     assert.throws(() => parse(JSON.stringify(d))); assert.throws(() => s.store.save(d)); assert.equal(s.raw(), raw);
+  }
+});
+
+test('names and optional notes trim at save; duplicate edit reports the input field', () => {
+  const s = setup();
+  s.plan.add(sid, cid, { ...input('  가상 평가  '), achievementNotes: '  첫 줄\n둘째 줄  ' });
+  assert.equal(course(s).assessmentAreas[0].name, '가상 평가');
+  assert.equal(course(s).assessmentAreas[0].achievementNotes, '첫 줄\n둘째 줄');
+  s.plan.add(sid, cid, input('다른 평가'));
+  const before = s.raw();
+  assert.throws(() => s.plan.edit(sid, cid, 'virtual-area-2', input(' 가상 평가 ')), error => error.field === 'name');
+  assert.equal(s.raw(), before);
+  s.plan.edit(sid, cid, 'virtual-area-1', { ...input(), achievementNotes: '   ' });
+  assert.equal(course(s).assessmentAreas[0].achievementNotes, '');
+});
+
+test('three example areas seed only missing storage; stored v1/v2/v3 and imports never gain examples', () => {
+  let raw = null;
+  const store = new Store(() => ({ getItem: () => raw, setItem: (_, value) => { raw = value; } }));
+  store.load();
+  const areas = store.data.semesters[0].courses[0].assessmentAreas;
+  assert.deepEqual(areas.map(a => [a.name, a.weight, a.maxScore, a.achievementNotes]), [
+    ['지필평가', 60, 100, ''], ['수행평가1(탐구 보고서)', 20, 20, ''], ['수행평가2(발표)', 20, 20, '']
+  ]);
+  const plan = new AssessmentPlan(store);
+  for (const a of areas) plan.remove(sid, cid, a.id);
+  assert.equal(store.load().semesters[0].courses[0].assessmentAreas.length, 0);
+  for (const value of [{ ...empty(), version: 1 }, legacy(), blankExample()]) {
+    raw = JSON.stringify(value); const before = raw; store.load();
+    assert.equal(raw, before);
+    assert.ok(store.data.semesters.every(s => s.courses.every(c => c.assessmentAreas.length === 0)));
+    store.save(parse(before)); store.load();
+    assert.ok(store.data.semesters.every(s => s.courses.every(c => c.assessmentAreas.length === 0)));
   }
 });

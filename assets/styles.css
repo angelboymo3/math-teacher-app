@@ -133,3 +133,40 @@ footer p { margin: 0; }
 #course-error:empty { display: none; }
 .course-tab-context { background: var(--paper); overflow-wrap: anywhere; margin: 0 0 var(--space-4); border-left: 3px solid var(--accent); padding-left: var(--space-3); }
 @media (max-width: 680px) { .course-fields { grid-template-columns: 1fr; } }
+
+/* 평가 계획: 줄로 구분한 노트 목록과 저장 전 입력창. */
+.assessment-summary, .assessment-empty, .assessment-list, #assessment-status { background: var(--paper); }
+.assessment-summary { border-top: 2px solid var(--green); padding: var(--space-4) 0; }
+#assessment-total { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+#assessment-warning { margin: var(--space-3) 0 0; border: 1px solid var(--green); border-left: 4px solid var(--accent); background: var(--surface-accent); padding: var(--space-3); overflow-wrap: anywhere; }
+.assessment-empty { margin: 0; border-block: 1px solid var(--line); padding: var(--space-5) var(--space-4); overflow-wrap: anywhere; }
+.assessment-list { list-style: none; margin: 0; padding: 0; }
+.assessment-row { display: grid; grid-template-columns: minmax(0, 1fr) 180px auto; gap: var(--space-5); align-items: start; border-bottom: 1px solid var(--line); padding: var(--space-5) 0; }
+.assessment-row:first-child { border-top: 1px solid var(--line); }
+.assessment-details { min-width: 0; }
+.assessment-name { font-family: var(--font-body); font-weight: 600; overflow-wrap: anywhere; }
+.assessment-notes { margin: var(--space-2) 0 0; font-size: var(--text-small); overflow-wrap: anywhere; white-space: pre-wrap; }
+.assessment-note-label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
+.assessment-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin: 0; }
+.assessment-numbers dt { font-size: var(--text-small); }
+.assessment-numbers dd { margin: var(--space-1) 0 0; font-weight: 600; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.assessment-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+#assessment-status { overflow-wrap: anywhere; }
+#assessment-status:empty, .assessment-field-error:empty { display: none; }
+#assessment-dialog { width: min(600px, calc(100% - 32px)); }
+#assessment-dialog-context { font-size: var(--text-small); border-left: 3px solid var(--accent); padding-left: var(--space-3); }
+.assessment-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+.assessment-fields > div { min-width: 0; }
+.assessment-wide { grid-column: 1 / -1; }
+.assessment-fields label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
+.assessment-fields input, .assessment-fields textarea { width: 100%; min-width: 0; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--green); border-radius: var(--radius-control); background: var(--paper); color: var(--ink); font: inherit; }
+.assessment-fields textarea { resize: vertical; }
+.assessment-hint { margin: var(--space-1) 0 0; font-size: var(--text-small); }
+.assessment-field-error { margin: var(--space-2) 0 0; padding-left: var(--space-2); border-left: 3px solid var(--green); font-size: var(--text-small); overflow-wrap: anywhere; }
+.assessment-fields [aria-invalid="true"] { border-width: 2px; background: var(--surface-accent); }
+#assessment-form .button-row { margin-top: var(--space-5); }
+@media (max-width: 680px) {
+  .assessment-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .assessment-numbers { max-width: 240px; }
+  .assessment-fields { grid-template-columns: minmax(0, 1fr); }
+}

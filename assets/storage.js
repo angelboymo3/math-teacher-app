@@ -10,7 +10,12 @@
     return { ...empty(), selectedSemesterId: 'example-semester', selectedCourseId: 'example-course', semesters: [
       { id: 'example-semester', name: '예시 학기', courses: [
         { id: 'example-course', name: '공통수학2 (예시)', grade: '1학년', classCount: 3,
-          units: ['도형의 방정식', '집합과 명제', '함수와 그래프'].map((name, i) => ({ id: 'example-unit-' + i, name })), assessmentAreas: [] }
+          units: ['도형의 방정식', '집합과 명제', '함수와 그래프'].map((name, i) => ({ id: 'example-unit-' + i, name })),
+          assessmentAreas: [
+            { id: 'example-area-written', name: '지필평가', weight: 60, maxScore: 100, achievementNotes: '', unitIds: [] },
+            { id: 'example-area-report', name: '수행평가1(탐구 보고서)', weight: 20, maxScore: 20, achievementNotes: '', unitIds: [] },
+            { id: 'example-area-presentation', name: '수행평가2(발표)', weight: 20, maxScore: 20, achievementNotes: '', unitIds: [] }
+          ] }
       ] }
     ] };
   }

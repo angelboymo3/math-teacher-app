@@ -50,7 +50,7 @@
   });
   byId('delete-course').addEventListener('click', () => {
     const course = selected(); editingId = course.id; view('delete', '과목을 삭제할까요?');
-    byId('course-delete-summary').textContent = `“${course.name}” 과목과 이 과목에 속한 단원 ${course.units.length}개를 삭제합니다. 삭제한 내용은 되돌릴 수 없습니다.`;
+    byId('course-delete-summary').textContent = `“${course.name}” 과목과 이 과목에 속한 단원 ${course.units.length}개, 평가영역 ${course.assessmentAreas.length}개를 삭제합니다. 삭제한 내용은 되돌릴 수 없습니다.`;
     byId('cancel-course-delete').focus();
   });
   byId('confirm-course-delete').addEventListener('click', () => {
