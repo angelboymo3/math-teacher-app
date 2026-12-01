@@ -26,7 +26,7 @@
     add(semesterId, input) {
       const { data, semester } = this.draft(semesterId);
       const fields = this.fields(semester, input), id = this.createId();
-      semester.courses.push({ id, ...fields, units: [] }); data.selectedCourseId = id;
+      semester.courses.push({ id, ...fields, units: [], assessmentAreas: [] }); data.selectedCourseId = id;
       return this.store.save(data);
     }
     edit(semesterId, id, input) {

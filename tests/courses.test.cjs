@@ -46,8 +46,8 @@ test('failed create/edit/delete/select keep storage and memory unchanged', () =>
     assert.throws(run); assert.equal(s.raw(), before); assert.equal(s.store.data, snapshot);
   }
 });
-test('only missing storage and initial valid v1 seed; deletion and v1/v2 imports stay empty', () => {
-  for (const initial of [null, { ...empty(), version: 1 }]) {
+test('only missing storage seeds examples; old stores and imports stay empty', () => {
+  for (const initial of [null]) {
     const s = setup(initial); assert.deepEqual(s.store.data, example());
     s.semesters.remove(s.store.data.selectedSemesterId); assert.deepEqual(s.store.load(), empty());
   }
@@ -56,4 +56,5 @@ test('only missing storage and initial valid v1 seed; deletion and v1/v2 imports
     assert.deepEqual(s.store.load(), empty());
   }
   assert.deepEqual(setup(empty()).store.data, empty());
+  assert.deepEqual(setup({ ...empty(), version: 1 }).store.data, empty());
 });

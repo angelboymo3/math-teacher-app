@@ -82,23 +82,23 @@ const fixture = () => ({
   ...empty(), selectedSemesterId: 's1', selectedCourseId: 'c1',
   semesters: [
     { id: 's1', name: '시험 학기 1', courses: [
-      { id: 'c1', name: '가상 과목 1', grade: '1학년', classCount: 2, units: [{ id: 'u1', name: '가상 단원' }] },
-      { id: 'c2', name: '가상 과목 2', grade: '2학년', classCount: 1, units: [] }
+      { id: 'c1', name: '가상 과목 1', grade: '1학년', classCount: 2, units: [{ id: 'u1', name: '가상 단원' }], assessmentAreas: [] },
+      { id: 'c2', name: '가상 과목 2', grade: '2학년', classCount: 1, units: [], assessmentAreas: [] }
     ] },
     { id: 's2', name: '시험 학기 2', courses: [
-      { id: 'c3', name: '가상 과목 1', grade: '1학년', classCount: 3, units: [] }
+      { id: 'c3', name: '가상 과목 1', grade: '1학년', classCount: 3, units: [], assessmentAreas: [] }
     ] }
   ]
 });
 
-test('v1 initial load seeds once and persists v2', () => {
+test('v1 load converts only in memory without seeding or writing', () => {
   const storage = memory(JSON.stringify(oldBackup())); const store = new Store(() => storage);
-  assert.deepEqual(store.load(), example());
-  assert.equal(JSON.parse(storage.getItem(KEY)).version, 2);
+  assert.deepEqual(store.load(), empty());
+  assert.equal(JSON.parse(storage.getItem(KEY)).version, 1);
   store.save(empty()); assert.deepEqual(store.load(), empty());
 });
 
-test('v1 import explicitly saved as v2 with no sample data', () => {
+test('v1 import explicitly saved as v3 with no sample data', () => {
   const storage = memory(JSON.stringify(fixture()));
   const store = new Store(() => storage);
   store.load();
@@ -108,7 +108,7 @@ test('v1 import explicitly saved as v2 with no sample data', () => {
   assert.deepEqual(JSON.parse(storage.getItem(KEY)), empty());
 });
 
-test('v2 roundtrip retains semesters, courses, units and selections', () => {
+test('v3 roundtrip retains semesters, courses, units and selections', () => {
   const storage = memory();
   const store = new Store(() => storage);
   store.load();
@@ -149,11 +149,11 @@ test('empty selections and empty lists are valid without invented defaults', () 
   assert.deepEqual(counts(empty()), { semesters: 0, courses: 0 });
 });
 
-test('failed initial v1 seed preserves original bytes', () => {
+test('v1 load needs no write permission and preserves original bytes', () => {
   const raw = JSON.stringify(oldBackup()); const storage = memory(raw), store = new Store(() => storage);
   storage.setItem = () => { throw new Error('blocked'); };
-  assert.throws(() => store.load()); assert.equal(store.raw, raw);
-  assert.equal(storage.getItem(KEY), raw); assert.equal(store.data, null);
+  assert.deepEqual(store.load(), empty()); assert.equal(store.raw, raw);
+  assert.equal(storage.getItem(KEY), raw);
 });
 
 test('shared state is one store and saved snapshots cannot be accidentally mutated', () => {
@@ -168,7 +168,7 @@ test('shared state is one store and saved snapshots cannot be accidentally mutat
   assert.throws(() => store.data.semesters.push({}));
 });
 
-test('oversized v2 save is rejected before any write', () => {
+test('oversized v3 save is rejected before any write', () => {
   const storage = memory(), store = new Store(() => storage);
   store.load();
   const raw = store.raw, data = fixture();

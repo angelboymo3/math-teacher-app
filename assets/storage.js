@@ -5,12 +5,12 @@
   class StorageError extends Error {
     constructor(code, message) { super(message); this.code = code; }
   }
-  const empty = () => ({ format: 'puli-process-backup', version: 2, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
+  const empty = () => ({ format: 'puli-process-backup', version: 3, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
   function example() {
     return { ...empty(), selectedSemesterId: 'example-semester', selectedCourseId: 'example-course', semesters: [
       { id: 'example-semester', name: '예시 학기', courses: [
         { id: 'example-course', name: '공통수학2 (예시)', grade: '1학년', classCount: 3,
-          units: ['도형의 방정식', '집합과 명제', '함수와 그래프'].map((name, i) => ({ id: 'example-unit-' + i, name })) }
+          units: ['도형의 방정식', '집합과 명제', '함수와 그래프'].map((name, i) => ({ id: 'example-unit-' + i, name })), assessmentAreas: [] }
       ] }
     ] };
   }
@@ -22,11 +22,17 @@
   }
   function text(value) { if (typeof value !== 'string' || !value.trim()) invalid('이름과 번호에는 빈 문자열을 사용할 수 없습니다.'); }
   function list(value) { if (!Array.isArray(value)) invalid(); }
+  function weightTenths(value) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100 || Math.round(value * 10) / 10 !== value) {
+      throw new Error('반영 비율은 0~100 사이의 수로 소수 첫째 자리까지 입력해 주세요.');
+    }
+    return Math.round(value * 10);
+  }
   function validate(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value) || value.format !== 'puli-process-backup') {
       throw new StorageError('format', '수학 쌤그리드 (SsamGrid) 백업 파일이 아닙니다. 이 앱에서 내보낸 JSON 파일을 선택해 주세요.');
     }
-    if (value.version !== 1 && value.version !== 2) throw new StorageError('version', '이 버전의 앱에서 지원하지 않는 백업입니다. 파일을 만든 앱 버전을 확인해 주세요.');
+    if (![1, 2, 3].includes(value.version)) throw new StorageError('version', '이 버전의 앱에서 지원하지 않는 백업입니다. 파일을 만든 앱 버전을 확인해 주세요.');
     objectWith(value, Object.keys(empty()));
     list(value.semesters);
     if (value.version === 1) {
@@ -42,7 +48,7 @@
       uniqueId(semester.id); uniqueName(semester.name, semesterNames); list(semester.courses);
       const courseNames = new Set();
       const courses = semester.courses.map(course => {
-        objectWith(course, ['id', 'name', 'grade', 'classCount', 'units']);
+        objectWith(course, ['id', 'name', 'grade', 'classCount', 'units', ...(value.version === 3 ? ['assessmentAreas'] : [])]);
         uniqueId(course.id); uniqueName(course.name, courseNames); text(course.grade);
         if (!Number.isSafeInteger(course.classCount) || course.classCount < 1) invalid('학급 수는 1 이상의 정수여야 합니다.');
         list(course.units);
@@ -51,7 +57,20 @@
           objectWith(unit, ['id', 'name']); uniqueId(unit.id); uniqueName(unit.name, unitNames);
           return { id: unit.id, name: unit.name };
         });
-        return { id: course.id, name: course.name, grade: course.grade, classCount: course.classCount, units };
+        const areaNames = new Set(), unitIds = new Set(units.map(unit => unit.id));
+        const sourceAreas = value.version === 3 ? course.assessmentAreas : [];
+        list(sourceAreas);
+        const assessmentAreas = sourceAreas.map(area => {
+          objectWith(area, ['id', 'name', 'weight', 'maxScore', 'achievementNotes', 'unitIds']);
+          uniqueId(area.id); uniqueName(area.name, areaNames);
+          try { weightTenths(area.weight); } catch (error) { invalid(error.message); }
+          if (!Number.isSafeInteger(area.maxScore) || area.maxScore < 1) invalid('만점은 1 이상의 정수여야 합니다.');
+          if (typeof area.achievementNotes !== 'string') invalid('성취수준 메모는 글자로 입력해 주세요.');
+          list(area.unitIds);
+          if (new Set(area.unitIds).size !== area.unitIds.length || area.unitIds.some(id => !unitIds.has(id))) invalid('연결 단원은 같은 과목의 단원 번호를 중복 없이 지정해 주세요.');
+          return { id: area.id, name: area.name, weight: area.weight, maxScore: area.maxScore, achievementNotes: area.achievementNotes, unitIds: [...area.unitIds] };
+        });
+        return { id: course.id, name: course.name, grade: course.grade, classCount: course.classCount, units, assessmentAreas };
       });
       return { id: semester.id, name: semester.name, courses };
     });
@@ -103,8 +122,7 @@
       this.hasRead = true;
       this.data = null;
       if (raw === null) return this.save(example());
-      const parsed = parse(raw); // Validate before seeding a normal v1 empty store.
-      if (JSON.parse(raw.replace(/^\uFEFF/, '')).version === 1) return this.save(example());
+      const parsed = parse(raw); // Migrate in memory only; opening an old store never rewrites it.
       this.data = freeze(parsed);
       return this.data;
       } finally { this.notify(); }
@@ -125,7 +143,7 @@
   }
   // All UI modules use this single store; Store remains injectable for isolated tests.
   const workspace = new Store();
-  const api = { KEY, LIMIT, empty, example, validate, parse, counts, Store, workspace };
+  const api = { KEY, LIMIT, empty, example, validate, parse, counts, weightTenths, Store, workspace };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PuliStorage = api;
 })(globalThis);
