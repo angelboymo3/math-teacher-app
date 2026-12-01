@@ -2,20 +2,55 @@
 const fs=require('node:fs'),http=require('node:http'),os=require('node:os'),path=require('node:path'),{spawn}=require('node:child_process');
 const mode=process.argv[2],pause=ms=>new Promise(r=>setTimeout(r,ms));let browser,ws,id=0;const pending=new Map();
 const root=path.resolve(__dirname,'..');
-const allowed=['index.html','assets/styles.css','assets/app.js','assets/storage.js','assets/backup.js','assets/semesters.js','assets/semester-ui.js'];
-const server=http.createServer((req,res)=>{const f=req.url==='/'?'index.html':req.url.slice(1);if(!allowed.includes(f)){res.writeHead(404);return res.end();}res.setHeader('Content-Type',f.endsWith('css')?'text/css':f.endsWith('js')?'text/javascript':'text/html;charset=utf-8');res.end(fs.readFileSync(path.join(root,f)));});
+let blockFonts=false;
+const requests=[];
+const allowed=['index.html','assets/styles.css','assets/fonts/gowun-dodum.css','assets/app.js','assets/storage.js','assets/backup.js','assets/semesters.js','assets/semester-ui.js'];
+const server=http.createServer((req,res)=>{const f=req.url==='/'?'index.html':req.url.slice(1);const font=/^assets\/fonts\/[a-zA-Z0-9_-]+\.woff2$/.test(f);if((!allowed.includes(f)&&!font)||(font&&blockFonts)){res.writeHead(404);return res.end();}res.setHeader('Content-Type',font?'font/woff2':f.endsWith('css')?'text/css':f.endsWith('js')?'text/javascript':'text/html;charset=utf-8');res.end(fs.readFileSync(path.join(root,f)));});
 function call(method,params={}){const n=++id;return new Promise((resolve,reject)=>{pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});}
 async function ev(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,replMode:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
 async function check(e,label){if(!await ev(e))throw Error(label);console.log('PASS '+label);}
-async function shot(file,width){await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});await ev('scrollTo(0,0)');await pause(100);fs.writeFileSync(path.join(root,file),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'));}
+async function shot(file,width){await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});await ev('document.fonts.ready');await ev('scrollTo(0,0)');await pause(100);if(process.env.SKIP_SCREENSHOTS==='1')return;fs.writeFileSync(path.join(root,file),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'));}
 (async()=>{try{
 await new Promise((r,j)=>{server.once('error',j);server.listen(4187,'127.0.0.1',r)});const profile=fs.mkdtempSync(path.join(os.tmpdir(),'ssam-semesters-'));
 browser=spawn(process.env.CHROME_PATH||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=9227','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:'ignore'});
 let tabs;for(let i=0;i<50;i++){try{tabs=await(await fetch('http://127.0.0.1:9227/json')).json();if(tabs.length)break;}catch{}await pause(200);}if(!tabs)throw Error('Chrome did not start');
 ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.addEventListener('open',r,{once:true});ws.addEventListener('error',j,{once:true})});ws.addEventListener('message',e=>{const m=JSON.parse(e.data),p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}});
+ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});await call('Network.enable');
 await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1100,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:'http://127.0.0.1:4187/'});
 for(let i=0;i<40;i++){if(await ev('document.readyState==="complete" && !!window.PuliStorage'))break;await pause(100);}
 if(mode==='before'){await shot('screenshots/07-before-semesters.png',1280);return;}
+if(mode==='notebook-before'){
+await shot('screenshots/08-before-notebook-base-desktop.png',1280);await shot('screenshots/08-before-notebook-base-360.png',360);return;
+}
+if(mode==='notebook-after'){
+await ev('document.fonts.ready');
+await check(`document.title.includes('수학 쌤그리드')&&!document.title.includes('풀이과정')`,'current browser tab title');
+await check(`getComputedStyle(document.documentElement).backgroundSize.split(',').every(s=>s.trim()==='24px 24px') && getComputedStyle(document.documentElement).backgroundImage.includes('0.05')`,'24px grid at 5 percent');
+await check(`[...document.fonts].every(f=>f.display==='swap')`,'all fonts use swap fallback');
+await call('DOM.enable');await call('CSS.enable');
+async function actualFont(selector,expected){const doc=await call('DOM.getDocument');const node=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector});const result=await call('CSS.getPlatformFontsForNode',{nodeId:node.nodeId});if(!result.fonts.some(f=>f.isCustomFont&&f.familyName.includes(expected)&&f.glyphCount>0))throw Error('Font not used: '+JSON.stringify(result));console.log('PASS rendered local font '+expected);}
+await actualFont('h1','Gowun Dodum');await actualFont('.notebook-heading p','Pretendard');
+await check(`getComputedStyle(document.querySelector('h1')).fontWeight==='400' && getComputedStyle(document.querySelector('h2')).fontWeight==='400'`,'regular heading weights');
+await check(`['.empty-state','dialog','#semester-name','#semester-select','.section-heading','.semester-controls'].every(s=>{const c=getComputedStyle(document.querySelector(s));return c.backgroundColor==='rgb(250, 246, 236)'&&c.backgroundImage==='none'})`,'opaque paper behind content and fields');
+await ev(`window.contrastAudit=()=>{const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=canvas.height=1;const rgb=c=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=c;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data];};const lum=c=>c.slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);let min=100;const failures=[];for(const el of document.querySelectorAll('button,input,select,p,label,h1,h2,h3,a,span')){if(!el.getClientRects().length||el.closest('[aria-hidden="true"]')||el.matches('.skip-link')||!el.textContent.trim()&&!el.matches('input'))continue;let parent=el,bg;while(parent){bg=rgb(getComputedStyle(parent).backgroundColor);if(bg[3]===255)break;parent=parent.parentElement;}const fg=rgb(getComputedStyle(el).color);const ratio=(Math.max(lum(fg),lum(bg))+.05)/(Math.min(lum(fg),lum(bg))+.05);min=Math.min(min,ratio);if(ratio<4.5)failures.push({tag:el.tagName,text:el.textContent.slice(0,30),ratio});}return {min,failures};};window.layoutAudit=()=>document.documentElement.scrollWidth<=innerWidth&&['h1','.brand p','.backup-tools','.semester-toolbar','.section-heading','.empty-state'].every(s=>{const el=document.querySelector(s),b=el.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth&&el.scrollWidth<=el.clientWidth+1});`);
+for(const width of [1280,360]){
+await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});await ev('document.fonts.ready');
+await check('layoutAudit()',width+'px no overflow or clipped text');const audit=await ev('contrastAudit()');if(audit.failures.length)throw Error(JSON.stringify(audit));console.log('PASS text contrast '+width+'px minimum '+audit.min.toFixed(2)+':1');
+await shot(width===1280?'screenshots/08-after-notebook-base-desktop.png':'screenshots/08-after-notebook-base-360.png',width);
+}
+await ev(`document.querySelector('#manage-semesters').click();document.querySelector('#new-semester').click()`);
+await check(`contrastAudit().failures.length===0 && document.querySelector('#semester-dialog').getBoundingClientRect().right<=360`,'mobile input dialog readability');
+await ev(`document.querySelector('#cancel-semester').click()`);
+if(requests.some(url=>!url.startsWith('http://127.0.0.1:4187/')&&!url.startsWith('data:')))throw Error('External request '+JSON.stringify(requests));
+const fontRequests=[...new Set(requests.filter(x=>x.endsWith('.woff2')))];if(!fontRequests.length)throw Error('No font requests');console.log('PASS only local requests; loaded font files '+fontRequests.length);
+const layoutSource=await ev('layoutAudit.toString()');
+blockFonts=true;await call('Network.setCacheDisabled',{cacheDisabled:true});await call('Network.clearBrowserCache');await call('Page.reload',{ignoreCache:true});
+for(let i=0;i<40;i++){if(await ev('document.readyState==="complete"'))break;await pause(100);}await ev('document.fonts.ready');
+await ev('window.layoutAudit='+layoutSource);
+await check(`[...document.fonts].some(f=>f.status==='error')&&document.querySelector('h1').getBoundingClientRect().height>0&&getComputedStyle(document.querySelector('h1')).visibility==='visible'&&layoutAudit()`,'missing fonts keep visible readable fallback');
+const doc=await call('DOM.getDocument');const title=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'h1'});const fallback=await call('CSS.getPlatformFontsForNode',{nodeId:title.nodeId});if(!fallback.fonts.some(f=>!f.isCustomFont&&f.glyphCount>0))throw Error('No fallback glyphs');console.log('PASS system fallback actually rendered');
+return;
+}
 await ev(`window.click=id=>document.getElementById(id).click();window.raw=()=>localStorage.getItem(PuliStorage.KEY);window.oldRaw=JSON.stringify({...PuliStorage.empty(),version:1},null,2);localStorage.setItem(PuliStorage.KEY,oldRaw);click('reload-storage')`);
 await check(`raw()===oldRaw && document.querySelector('#semester-empty').textContent==='등록된 학기가 없습니다. 학기를 먼저 만들어 주세요.'`,'v1 preserved and empty guidance');
 await shot('.semester-empty-desktop.png',1280);await shot('.semester-empty-mobile.png',360);

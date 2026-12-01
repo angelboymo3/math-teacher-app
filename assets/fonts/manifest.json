@@ -1,0 +1,497 @@
+[
+  {
+    "file": "Pretendard-Bold.woff2",
+    "bytes": 791156,
+    "sha256": "4609c3356e536fafe38f4add0daeceb3d8595d3057bce13c428c33ddbd43d362"
+  },
+  {
+    "file": "Pretendard-Regular.woff2",
+    "bytes": 765892,
+    "sha256": "fad853f7f47c6c8b103171e7193fa095708cdcd70850a71d93aa5379e8a61d63"
+  },
+  {
+    "file": "Pretendard-SemiBold.woff2",
+    "bytes": 785856,
+    "sha256": "c863f76a7de5c1ddc1ed8b2fa794964530774592c4f31407a84e2a2ae93f17f0"
+  },
+  {
+    "file": "gowun-dodum-0-400-normal.woff2",
+    "bytes": 7264,
+    "sha256": "ccb7d5b4b43611493ca4ab190e959466cb89aba09f80c306b07f074e7b5dbed5"
+  },
+  {
+    "file": "gowun-dodum-10-400-normal.woff2",
+    "bytes": 14600,
+    "sha256": "196199e89d19316cb524d7d4764c9bfc1166b7a6fee5dd9bec52f3ffc2458158"
+  },
+  {
+    "file": "gowun-dodum-100-400-normal.woff2",
+    "bytes": 10284,
+    "sha256": "8b273b745d5e3c2e3c7a1eca8d3ccc1980dbb3e2092ee4fa677cc2ff9963c650"
+  },
+  {
+    "file": "gowun-dodum-101-400-normal.woff2",
+    "bytes": 9780,
+    "sha256": "883a7b78ba36efedaf6d0327ddd28892812f25850ba8a1bed72b41803ea5c52b"
+  },
+  {
+    "file": "gowun-dodum-102-400-normal.woff2",
+    "bytes": 11640,
+    "sha256": "7ba056ce918e4755893db5f25b226d0dbbec548d6387bf4dfcb8076afeceae51"
+  },
+  {
+    "file": "gowun-dodum-103-400-normal.woff2",
+    "bytes": 11656,
+    "sha256": "4ae1fc041d9f9bc5125bb316e62089344b57b55f7b1d86a123e9711cbb03143a"
+  },
+  {
+    "file": "gowun-dodum-104-400-normal.woff2",
+    "bytes": 11612,
+    "sha256": "30a3980d85e457a05f045a88da4e940f8b4a03647868cce405211eadd3761135"
+  },
+  {
+    "file": "gowun-dodum-105-400-normal.woff2",
+    "bytes": 13140,
+    "sha256": "24b41f55dfc5ade4217ccbe6d661d1822e20c42bbabbcef2f4c0e2903feb3d40"
+  },
+  {
+    "file": "gowun-dodum-106-400-normal.woff2",
+    "bytes": 13876,
+    "sha256": "cca7f2c986e267894e045dbec7c3b90c812cd7c5131cdfa8851b841174a2f446"
+  },
+  {
+    "file": "gowun-dodum-107-400-normal.woff2",
+    "bytes": 16384,
+    "sha256": "175ebde1f412fe6f983d0e867d1fd7c56c205c2686d46fff48e3d0ad0e3e8f7e"
+  },
+  {
+    "file": "gowun-dodum-108-400-normal.woff2",
+    "bytes": 16648,
+    "sha256": "a84086fe278cd3cb0a91a36d7a39fc4772c2c234487bedad3768bc4219b3e24c"
+  },
+  {
+    "file": "gowun-dodum-109-400-normal.woff2",
+    "bytes": 16808,
+    "sha256": "6d9f35a694cb8d2f6eb2d4f742c448a9e0ba27faada6d82d713023b788ddbf83"
+  },
+  {
+    "file": "gowun-dodum-11-400-normal.woff2",
+    "bytes": 12660,
+    "sha256": "083546913370feb6fc9e6211c2c070e6fcf363993626388df854b88722da88b6"
+  },
+  {
+    "file": "gowun-dodum-110-400-normal.woff2",
+    "bytes": 17372,
+    "sha256": "dd1086e37ad5b39a6ecec6c69c56b3af2560df9423eb175af9cfab17783165ef"
+  },
+  {
+    "file": "gowun-dodum-111-400-normal.woff2",
+    "bytes": 16084,
+    "sha256": "83f2f7bac3e9d80b107d70d6d025a02bec20d0c0dde58cf52940f09c4405aab3"
+  },
+  {
+    "file": "gowun-dodum-112-400-normal.woff2",
+    "bytes": 15372,
+    "sha256": "8adc8f8cf3b97868a217d802317c4ef44569c81a92d37821de8bb25f385a248d"
+  },
+  {
+    "file": "gowun-dodum-113-400-normal.woff2",
+    "bytes": 16196,
+    "sha256": "bc69b7bbafe08c9486c3bd3954d3d8ceed13d909e4f3c82d711d2424eac93a9e"
+  },
+  {
+    "file": "gowun-dodum-114-400-normal.woff2",
+    "bytes": 15716,
+    "sha256": "01413dd5904ca22abc2050a75e0e78386cd1d56fca2f0c6791c731eb99be20c6"
+  },
+  {
+    "file": "gowun-dodum-115-400-normal.woff2",
+    "bytes": 15468,
+    "sha256": "66e324ff16036f6865b756d273135d13a82cc2d26c3af13cabfda9c8c62803eb"
+  },
+  {
+    "file": "gowun-dodum-116-400-normal.woff2",
+    "bytes": 14876,
+    "sha256": "2504b6c17cfd8b733f2692174b9491a7f058a2a7a121e222223f2243c41a5be8"
+  },
+  {
+    "file": "gowun-dodum-117-400-normal.woff2",
+    "bytes": 14716,
+    "sha256": "b3930150a43f4c2aba09db172585bb4ebf17b37108e1ca6bbdbb7b4b49771466"
+  },
+  {
+    "file": "gowun-dodum-118-400-normal.woff2",
+    "bytes": 13456,
+    "sha256": "97b127ae8c73c8fdb049f445ba020be5a421402d7e7ae416e911edd5c93e9862"
+  },
+  {
+    "file": "gowun-dodum-119-400-normal.woff2",
+    "bytes": 9520,
+    "sha256": "35a4fcd492022ae8db0fa27bdbeabe49a677bb5a20e00824dda98117c99ae540"
+  },
+  {
+    "file": "gowun-dodum-12-400-normal.woff2",
+    "bytes": 17284,
+    "sha256": "ad3d94cea64d5bdd247566ad0694cef1b168c049483ab1361c78fdc5361e0a3b"
+  },
+  {
+    "file": "gowun-dodum-13-400-normal.woff2",
+    "bytes": 16116,
+    "sha256": "4c005c7291d2a7ad8ca109d547c471e8e7bd904df91cb20e88d046a64cb2bef0"
+  },
+  {
+    "file": "gowun-dodum-14-400-normal.woff2",
+    "bytes": 14520,
+    "sha256": "db7bcef6484d799a1bbda9398c0239cee0b4d1551111bf1869de42c41ec8a5b0"
+  },
+  {
+    "file": "gowun-dodum-15-400-normal.woff2",
+    "bytes": 13708,
+    "sha256": "3c14b340c127c8f387e372641ff4a3052ed59afbfdbdce5962a4bf6dcd0a19ec"
+  },
+  {
+    "file": "gowun-dodum-16-400-normal.woff2",
+    "bytes": 17668,
+    "sha256": "00a2120fe95caa3ef0fd6f91fcb8fa4c0fbd246b56e93e9d7f30ae80e00ed36e"
+  },
+  {
+    "file": "gowun-dodum-17-400-normal.woff2",
+    "bytes": 16136,
+    "sha256": "622923459f316e05f930ae4773c5eea037ea85798008cf6a548735bc44ece77e"
+  },
+  {
+    "file": "gowun-dodum-18-400-normal.woff2",
+    "bytes": 12128,
+    "sha256": "f9a45d7a004c49a7d6bfc13921cf3d3f02a63b533708ce30c3007d738786a067"
+  },
+  {
+    "file": "gowun-dodum-19-400-normal.woff2",
+    "bytes": 19560,
+    "sha256": "7d774005d5d2b2afc849bd028f1c994a11655101bb1a9b4cd20c9b48a9a610c8"
+  },
+  {
+    "file": "gowun-dodum-2-400-normal.woff2",
+    "bytes": 15972,
+    "sha256": "6d01ac7ba998b0ffb1c48b2f17f313176724ce82d0971ef79ad9456d9a94ce32"
+  },
+  {
+    "file": "gowun-dodum-20-400-normal.woff2",
+    "bytes": 18668,
+    "sha256": "5ab1b475f7ec091ffe0548e67d67ac7545aa14aa5350fe08e9f19665a3566998"
+  },
+  {
+    "file": "gowun-dodum-21-400-normal.woff2",
+    "bytes": 16408,
+    "sha256": "083a44e4d720fa06a049d9ec1561bd0b6f7cf77f44ff94e303216273e206f66c"
+  },
+  {
+    "file": "gowun-dodum-22-400-normal.woff2",
+    "bytes": 15692,
+    "sha256": "e59a600b076db643924b479b2088dc5aa674290859a2c83f53e4c5bd907de89e"
+  },
+  {
+    "file": "gowun-dodum-23-400-normal.woff2",
+    "bytes": 16024,
+    "sha256": "a4542c63c64d306d05f2478c324ecadbf8dc32e878b1dea82779a406496e2178"
+  },
+  {
+    "file": "gowun-dodum-24-400-normal.woff2",
+    "bytes": 15396,
+    "sha256": "8a1f698669a513008770aa05937f928df102c2588fc3eb1ec9068f953824a1a7"
+  },
+  {
+    "file": "gowun-dodum-25-400-normal.woff2",
+    "bytes": 10732,
+    "sha256": "9a76a2477f0606a70b8e11bffa06f00e44037b6387a1259a757726957c73db03"
+  },
+  {
+    "file": "gowun-dodum-26-400-normal.woff2",
+    "bytes": 16492,
+    "sha256": "1a7319c4a69bde98c7fdaec314249fac276421c0ec4dcfbce652cc4b95c9c60b"
+  },
+  {
+    "file": "gowun-dodum-27-400-normal.woff2",
+    "bytes": 14460,
+    "sha256": "ad8dded54360245b0e83e914d6f73cccce6c5da397d09984735df619a1ab14dc"
+  },
+  {
+    "file": "gowun-dodum-28-400-normal.woff2",
+    "bytes": 12460,
+    "sha256": "c3eb76b3b59a23626e5b3a1b03fb41426575d83480c88e648f737a53db205cda"
+  },
+  {
+    "file": "gowun-dodum-29-400-normal.woff2",
+    "bytes": 17508,
+    "sha256": "82a4f3d49b79dc3e65e05077209108ee0b20f7c640fe7642fc5b71004ff33c44"
+  },
+  {
+    "file": "gowun-dodum-3-400-normal.woff2",
+    "bytes": 18768,
+    "sha256": "a6ed1ba13de7a98fcfe39b6266ec37b516a56d02d62cd5a93a7fd1205c94c071"
+  },
+  {
+    "file": "gowun-dodum-30-400-normal.woff2",
+    "bytes": 14836,
+    "sha256": "9e834823a155545c6efc0a4e27188f1bd7548951e7064f8a408555e0805fd868"
+  },
+  {
+    "file": "gowun-dodum-31-400-normal.woff2",
+    "bytes": 13040,
+    "sha256": "bf78ae490789d880623f328f0ecf97a6a66b05802b054a1c8fb94acb1a275937"
+  },
+  {
+    "file": "gowun-dodum-32-400-normal.woff2",
+    "bytes": 18500,
+    "sha256": "08677d1bf582af06ec713917fd69df44c7c46e5474f441e1708e6e4e0ac4c5b6"
+  },
+  {
+    "file": "gowun-dodum-33-400-normal.woff2",
+    "bytes": 15528,
+    "sha256": "ca5000c2b7ab1c5a42c01eb823a4a42a1ba741f8d2057a17ee1f6d97ccc09ee5"
+  },
+  {
+    "file": "gowun-dodum-34-400-normal.woff2",
+    "bytes": 13928,
+    "sha256": "b837bada7a298ede5ca973a8f678e1db60767203573a4a18c546911a19a66a83"
+  },
+  {
+    "file": "gowun-dodum-35-400-normal.woff2",
+    "bytes": 16836,
+    "sha256": "66779ea6c856af88f8a32e2f7a1a929eef130ad3ec55b577f3a2e3d6caafe5b4"
+  },
+  {
+    "file": "gowun-dodum-36-400-normal.woff2",
+    "bytes": 18188,
+    "sha256": "e828a9fd16cf2e4c12c5a5281decb63b1d0d4d289743cdc2dfa1ecfb383e9c62"
+  },
+  {
+    "file": "gowun-dodum-37-400-normal.woff2",
+    "bytes": 17144,
+    "sha256": "c4c4164504447bf4b1b32aa11710bb93eea4abd3d1d1c57565b32b2e069d9749"
+  },
+  {
+    "file": "gowun-dodum-38-400-normal.woff2",
+    "bytes": 12012,
+    "sha256": "e1c59f1049896e244e7c8291c678f0d0ef733476da4c12bffeee3c1ddfb1ec21"
+  },
+  {
+    "file": "gowun-dodum-39-400-normal.woff2",
+    "bytes": 19128,
+    "sha256": "2e683404d2b7364bfc4702ecc75300195c3d515fa613a06ffaaa8656cc2bf2ca"
+  },
+  {
+    "file": "gowun-dodum-4-400-normal.woff2",
+    "bytes": 14744,
+    "sha256": "733f886ac190973901726ef64e99a8d4d3b4e54e01e49aaa0527cb6af6439517"
+  },
+  {
+    "file": "gowun-dodum-40-400-normal.woff2",
+    "bytes": 15564,
+    "sha256": "d25208353b56d4ac94824981b89fe09b1f71abdb06736030e9389049bd3b5642"
+  },
+  {
+    "file": "gowun-dodum-41-400-normal.woff2",
+    "bytes": 11728,
+    "sha256": "230fa2644549303faf916e72c38165390d4620761e53a55df2421a18af401d17"
+  },
+  {
+    "file": "gowun-dodum-42-400-normal.woff2",
+    "bytes": 17880,
+    "sha256": "f1702e9866cab3cbb6a3b32e6770f9c689455fe8d8e1d92aa2d8dd3e8bc42ac4"
+  },
+  {
+    "file": "gowun-dodum-43-400-normal.woff2",
+    "bytes": 16564,
+    "sha256": "00c418948166c3ae704f8c557420b7ca78320d6e90619b9c11d0ceab2fb0d7c5"
+  },
+  {
+    "file": "gowun-dodum-44-400-normal.woff2",
+    "bytes": 14400,
+    "sha256": "69fe7aef140094217706ccfe19f00bece5344e99134ec3809d6b04b1d38b328f"
+  },
+  {
+    "file": "gowun-dodum-45-400-normal.woff2",
+    "bytes": 15796,
+    "sha256": "1799f789248da7d093a3abc4604461dd1ae512bb73bfbf2a8f9a4868bd7bdea4"
+  },
+  {
+    "file": "gowun-dodum-46-400-normal.woff2",
+    "bytes": 16984,
+    "sha256": "c92593b5546d283842881dfad189740512ecf05dc8b81095299c6bc86ebc2841"
+  },
+  {
+    "file": "gowun-dodum-47-400-normal.woff2",
+    "bytes": 14796,
+    "sha256": "ca0922ebf6d080cbd53943d4c4ad3954e2daea034ed7fc5d6614057cd6081e86"
+  },
+  {
+    "file": "gowun-dodum-48-400-normal.woff2",
+    "bytes": 12244,
+    "sha256": "350bd716a8a152b584c7ac4fdd0fc251134cf8c026edf541970c2c02215104ff"
+  },
+  {
+    "file": "gowun-dodum-49-400-normal.woff2",
+    "bytes": 16512,
+    "sha256": "e627e470a0b7a4f66fbda9857512563fde8f7a1bdc7558bf5740c87a1f0c6b18"
+  },
+  {
+    "file": "gowun-dodum-5-400-normal.woff2",
+    "bytes": 15672,
+    "sha256": "3dccbb4f8b318042b6ba8b8b9cb31335704dfb65b46836c7ed6026e467a21245"
+  },
+  {
+    "file": "gowun-dodum-50-400-normal.woff2",
+    "bytes": 14196,
+    "sha256": "a29e92dbe270906f3517811d2aa7c83903ffd66b794fb5530113f002319b1edc"
+  },
+  {
+    "file": "gowun-dodum-51-400-normal.woff2",
+    "bytes": 11276,
+    "sha256": "3c7107acabfe67179ef1cd3266f8f1973c2f999abe52a5c7390584b09b57019e"
+  },
+  {
+    "file": "gowun-dodum-52-400-normal.woff2",
+    "bytes": 17888,
+    "sha256": "68bad795f42ed5cca353ee1aa9bbd6bb702ad605cc0091e3866e1039bebc6060"
+  },
+  {
+    "file": "gowun-dodum-53-400-normal.woff2",
+    "bytes": 15416,
+    "sha256": "74d57860dc72ea77cedd63e6305f939b141875206eded2c9b586126f42bc2156"
+  },
+  {
+    "file": "gowun-dodum-54-400-normal.woff2",
+    "bytes": 13860,
+    "sha256": "23b3d11a5ab6ceb27acc8b00a3e8ab6acbb923586472b98a523cfefd665068a7"
+  },
+  {
+    "file": "gowun-dodum-55-400-normal.woff2",
+    "bytes": 14768,
+    "sha256": "0bbd4430cb825382e97313d8b324d8a4f2c28b77839de8b4079643f0b122e806"
+  },
+  {
+    "file": "gowun-dodum-56-400-normal.woff2",
+    "bytes": 15172,
+    "sha256": "ac6419f1c2e2ab86bdf0e8c2114f8a2f1fc9efd9013710204b52e5cd274215c8"
+  },
+  {
+    "file": "gowun-dodum-57-400-normal.woff2",
+    "bytes": 13700,
+    "sha256": "388af1c373cd05150bff9208e0dfd8f14522e08405a1a01c7199bb29fc997db5"
+  },
+  {
+    "file": "gowun-dodum-58-400-normal.woff2",
+    "bytes": 13684,
+    "sha256": "9ecbdb489da35fd4a276152d69c4dde464cfe6c29c5bdf8a7c86c304ba66a5a5"
+  },
+  {
+    "file": "gowun-dodum-59-400-normal.woff2",
+    "bytes": 16328,
+    "sha256": "d9a9851b36094e3473014de1a4ecd6a0ba02afd8b9329cecce032cd855967463"
+  },
+  {
+    "file": "gowun-dodum-6-400-normal.woff2",
+    "bytes": 16908,
+    "sha256": "c8e057da9c79d398a27fb589d2b2bbf0624c9a800f5b71c4443f49920f6a836e"
+  },
+  {
+    "file": "gowun-dodum-60-400-normal.woff2",
+    "bytes": 16148,
+    "sha256": "640a97d16a3e256e77ed362b5cfb8939020a1b36e6faf204f63bfa4656758908"
+  },
+  {
+    "file": "gowun-dodum-61-400-normal.woff2",
+    "bytes": 11768,
+    "sha256": "af8877e20528c43fb467cd02ff6a857060ee30c638d4137b27a4836ff85a7a88"
+  },
+  {
+    "file": "gowun-dodum-62-400-normal.woff2",
+    "bytes": 17840,
+    "sha256": "a6e0497138c96eee5449687dc88a0c60f8eaf571b74c3a15db68cff772ad2206"
+  },
+  {
+    "file": "gowun-dodum-63-400-normal.woff2",
+    "bytes": 15012,
+    "sha256": "f61cdace67b3c1fd6fbcc40168e6792c50e6d2ac8840e5775478a2a0d9fec5d7"
+  },
+  {
+    "file": "gowun-dodum-64-400-normal.woff2",
+    "bytes": 10116,
+    "sha256": "ad1ab0c74df772f138ddb6f9cd08fa4a5475353300580da5c544925f7a7f5535"
+  },
+  {
+    "file": "gowun-dodum-65-400-normal.woff2",
+    "bytes": 3960,
+    "sha256": "c283c3bddf874f30292e6733d240f89682e95444dfb1ad80c067f2a322712631"
+  },
+  {
+    "file": "gowun-dodum-7-400-normal.woff2",
+    "bytes": 16068,
+    "sha256": "50c6d4495eb955b2c804649c50923d45b62acfb66783c934a8c0b999ad2e440d"
+  },
+  {
+    "file": "gowun-dodum-8-400-normal.woff2",
+    "bytes": 11780,
+    "sha256": "b7d70eee47137efcf04308772006e90afb5498d29aa76edf3fafef94297a1986"
+  },
+  {
+    "file": "gowun-dodum-9-400-normal.woff2",
+    "bytes": 18540,
+    "sha256": "e55891322cff81ab23127f38358880740f54b64428eec5a49b0115d743b2a655"
+  },
+  {
+    "file": "gowun-dodum-93-400-normal.woff2",
+    "bytes": 5600,
+    "sha256": "f89de1846c54688533811049ffa94bf055c814a05c1aaffbba6b7fbbb20a091f"
+  },
+  {
+    "file": "gowun-dodum-94-400-normal.woff2",
+    "bytes": 13984,
+    "sha256": "413b12c351f42e7a1ec6658c1c3c5064ce1d441922c701b905b5ff91082fc351"
+  },
+  {
+    "file": "gowun-dodum-95-400-normal.woff2",
+    "bytes": 1488,
+    "sha256": "48efd102dc84c3db0c2f8ce2d5f1536497c3b8b2830c1b9c654cd622dd2f0ddd"
+  },
+  {
+    "file": "gowun-dodum-96-400-normal.woff2",
+    "bytes": 4132,
+    "sha256": "0245232bb1e1649c97032bbd91065dd861f8398694be7e253bb601998592d753"
+  },
+  {
+    "file": "gowun-dodum-97-400-normal.woff2",
+    "bytes": 7832,
+    "sha256": "8dee4fe4f6fae7f30b5029e02f76f582e90fbd7b0bf54d3bb02a28a433d113b1"
+  },
+  {
+    "file": "gowun-dodum-98-400-normal.woff2",
+    "bytes": 5948,
+    "sha256": "57324b93c839be829c1b33f2fdfe8f64fb05acfa8ea26140b6c7e48cdb3c42be"
+  },
+  {
+    "file": "gowun-dodum-99-400-normal.woff2",
+    "bytes": 7324,
+    "sha256": "c5908ffa6b5f68c7bd5d48e33a836e89c9315f46402bc0a950abde625a3d277c"
+  },
+  {
+    "file": "gowun-dodum-korean-400-normal.woff2",
+    "bytes": 406476,
+    "sha256": "349c098a6181952dab564bf891b8efcacfbf855adc28d40b4aa2e5937c101c56"
+  },
+  {
+    "file": "gowun-dodum-latin-400-normal.woff2",
+    "bytes": 13788,
+    "sha256": "7c677f41fbbb9be189e6f1081c1a8a236cb41a87fb7c48b16743d8e1d2e67562"
+  },
+  {
+    "file": "gowun-dodum-latin-ext-400-normal.woff2",
+    "bytes": 12268,
+    "sha256": "597d7b7818fb64d6a1fc94dd1416b7b803d611505473824fbc9e0d1899287737"
+  },
+  {
+    "file": "gowun-dodum-vietnamese-400-normal.woff2",
+    "bytes": 5072,
+    "sha256": "fea8fb6ade18832d8ca97160c5e7fce78b1f2a13462f36913990844a5943a835"
+  }
+]
