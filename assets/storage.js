@@ -5,7 +5,7 @@
   class StorageError extends Error {
     constructor(code, message) { super(message); this.code = code; }
   }
-  const empty = () => ({ format: 'puli-process-backup', version: 4, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
+  const empty = () => ({ format: 'puli-process-backup', version: 5, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
   function example() {
     return { ...empty(), selectedSemesterId: 'example-semester', selectedCourseId: 'example-course', semesters: [
       { id: 'example-semester', name: '예시 학기', courses: [
@@ -39,7 +39,7 @@
     if (!value || typeof value !== 'object' || Array.isArray(value) || value.format !== 'puli-process-backup') {
       throw new StorageError('format', '수학 쌤그리드 (SsamGrid) 백업 파일이 아닙니다. 이 앱에서 내보낸 JSON 파일을 선택해 주세요.');
     }
-    if (![1, 2, 3, 4].includes(value.version)) throw new StorageError('version', '이 버전의 앱에서 지원하지 않는 백업입니다. 파일을 만든 앱 버전을 확인해 주세요.');
+    if (![1, 2, 3, 4, 5].includes(value.version)) throw new StorageError('version', '이 버전의 앱에서 지원하지 않는 백업입니다. 파일을 만든 앱 버전을 확인해 주세요.');
     objectWith(value, Object.keys(empty()));
     list(value.semesters);
     if (value.version === 1) {
@@ -69,7 +69,7 @@
       uniqueId(semester.id); uniqueName(semester.name, semesterNames); list(semester.courses);
       const courseNames = new Set();
       const courses = semester.courses.map(course => {
-        objectWith(course, ['id', 'name', 'grade', 'classCount', 'units', ...(value.version >= 3 ? ['assessmentAreas'] : []), ...(value.version === 4 ? ['classes', 'progress', 'exams', 'questionIdeas'] : [])]);
+        objectWith(course, ['id', 'name', 'grade', 'classCount', 'units', ...(value.version >= 3 ? ['assessmentAreas'] : []), ...(value.version >= 4 ? ['classes', 'progress', 'exams', 'questionIdeas'] : [])]);
         uniqueId(course.id); uniqueName(course.name, courseNames); text(course.grade);
         if (!Number.isSafeInteger(course.classCount) || course.classCount < 1) invalid('학급 수는 1 이상의 정수여야 합니다.');
         list(course.units);
@@ -92,7 +92,7 @@
           return { id: area.id, name: area.name, weight: area.weight, maxScore: area.maxScore, achievementNotes: area.achievementNotes, unitIds: [...area.unitIds] };
         });
         if (course.classCount > LIMIT) invalid('학급 목록이 백업 가능한 크기를 넘습니다.');
-        const sourceClasses = value.version === 4 ? course.classes : Array.from({ length: course.classCount }, (_, i) => ({ id: migratedId(), name: `${i + 1}반` }));
+        const sourceClasses = value.version >= 4 ? course.classes : Array.from({ length: course.classCount }, (_, i) => ({ id: migratedId(), name: `${i + 1}반` }));
         list(sourceClasses);
         if (sourceClasses.length !== course.classCount) invalid('학급 수와 반 목록의 길이가 다릅니다.');
         const classes = sourceClasses.map(item => {
@@ -100,7 +100,7 @@
           return { id: item.id, name: item.name };
         });
         const classIds = new Set(classes.map(item => item.id)), pairs = new Set();
-        const sourceProgress = value.version === 4 ? course.progress : [];
+        const sourceProgress = value.version >= 4 ? course.progress : [];
         list(sourceProgress);
         const progress = sourceProgress.map(item => {
           objectWith(item, ['classId', 'unitId', 'status', 'note']);
@@ -112,16 +112,18 @@
           if (typeof item.note !== 'string' || [...item.note].length > 200) invalid('진도 메모는 200자 이내로 입력해 주세요.');
           return { ...item };
         });
-        const sourceExams = value.version === 4 ? course.exams : [];
+        const sourceExams = value.version >= 4 ? course.exams : [];
         list(sourceExams);
         const exams = sourceExams.map(item => {
-          objectWith(item, ['id', 'name', 'date', 'unitIds']); uniqueId(item.id); text(item.name);
+          objectWith(item, ['id', 'name', 'date', 'unitIds', ...(value.version >= 5 ? ['rangeNote'] : [])]); uniqueId(item.id); text(item.name);
           if (typeof item.date !== 'string') invalid('시험 날짜는 글자여야 합니다.');
           list(item.unitIds);
           if (new Set(item.unitIds).size !== item.unitIds.length || item.unitIds.some(id => !unitIds.has(id))) invalid('시험 단원은 같은 과목의 단원 번호를 중복 없이 지정해 주세요.');
-          return { ...item, unitIds: [...item.unitIds] };
+          const rangeNote = value.version >= 5 ? item.rangeNote : '';
+          if (typeof rangeNote !== 'string' || [...rangeNote].length > 100) invalid('범위 메모는 100자 이내의 글자로 입력해 주세요.');
+          return { ...item, unitIds: [...item.unitIds], rangeNote };
         });
-        const sourceIdeas = value.version === 4 ? course.questionIdeas : [];
+        const sourceIdeas = value.version >= 4 ? course.questionIdeas : [];
         list(sourceIdeas);
         const questionIdeas = sourceIdeas.map(item => {
           objectWith(item, ['id', 'text']); uniqueId(item.id); text(item.text);

@@ -7,7 +7,7 @@ const course = d => d.semesters[0].courses[0];
 function fixture() {
   const d = example(), c = course(d);
   c.progress = c.classes.map((item, i) => ({ classId: item.id, unitId: c.units[0].id, status: ['not_started','in_progress','completed'][i], note: '가상 복습 메모' }));
-  c.exams = [{ id: 'exam-a', name: '가상 중간고사', date: '', unitIds: c.units.slice(0,2).map(u => u.id) }];
+  c.exams = [{ id: 'exam-a', name: '가상 중간고사', date: '', rangeNote: '', unitIds: c.units.slice(0,2).map(u => u.id) }];
   c.questionIdeas = [{ id: 'idea-a', text: '그래프 해석 문항' }];
   return d;
 }
@@ -25,7 +25,7 @@ test('v1/v2/v3 migrate only in memory, preserve old fields, and restore as v4', 
       c.units[0].id = 'migrated-class-1';
     }
     const original = structuredClone(d), s = setup(d), raw = s.raw();
-    assert.equal(s.store.data.version, 4); assert.equal(s.writes(), 0);
+    assert.equal(s.store.data.version, 5); assert.equal(s.writes(), 0);
     assert.deepEqual(d, original);
     const exported = parse(JSON.stringify(validate(s.store.data)));
     assert.equal(s.raw(), raw); assert.equal(s.writes(), 0);

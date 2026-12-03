@@ -214,3 +214,5 @@ button.progress-cell[data-status="completed"] { background: var(--surface-soft);
 #exam-units input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--green); }
 #exam-units span { min-width: 0; }
 @media (max-width: 680px) { .exam-row { grid-template-columns: minmax(0, 1fr); } }
+
+.exam-range-note { color: var(--green); overflow-wrap: anywhere; }

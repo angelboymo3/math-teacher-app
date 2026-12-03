@@ -28,7 +28,7 @@ test('v1/v2 load, export and import preserve content and original bytes until ex
     const original = JSON.stringify(value, null, 2), s = setup(value);
     assert.equal(s.writes(), 0); assert.equal(s.raw(), original);
     const upgraded = parse(original);
-    assert.equal(upgraded.version, 4);
+    assert.equal(upgraded.version, 5);
     assert.deepEqual(s.store.data, upgraded);
     const restoredOldShape = structuredClone(upgraded); restoredOldShape.version = value.version;
     for (const semester of restoredOldShape.semesters) for (const c of semester.courses) for (const key of ['assessmentAreas', 'classes', 'progress', 'exams', 'questionIdeas']) delete c[key];

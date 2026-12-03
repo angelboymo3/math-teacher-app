@@ -133,6 +133,9 @@
               <div class="assessment-wide"><label for="exam-date">날짜 (선택)</label><input id="exam-date" type="text" placeholder="YYYY-MM-DD" autocomplete="off" aria-describedby="exam-date-hint exam-error"><p id="exam-date-hint" class="assessment-hint">예: 2026-12-15 · 비워 두면 날짜 미정</p></div>
             </div>
             <fieldset class="exam-range"><legend>시험 범위 (복수 선택)</legend><div id="exam-units"></div></fieldset>
+            <label for="exam-rangeNote">범위 메모 (선택, 최대 100자)</label>
+            <input id="exam-rangeNote" type="text" placeholder="예: 교과서 p.30~55, 프린트 3장" autocomplete="off" aria-describedby="exam-rangeNote-error">
+            <p id="exam-rangeNote-error" class="assessment-field-error" role="alert"></p>
             <div class="button-row"><button id="cancel-exam" type="button">취소</button><button id="save-exam" type="submit">저장</button></div>
           </form>
           <div id="exam-delete" hidden><p id="exam-delete-summary"></p><div class="button-row"><button id="cancel-exam-delete" type="button">취소</button><button id="confirm-exam-delete" type="button">시험 삭제</button></div></div>

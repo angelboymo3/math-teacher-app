@@ -18,6 +18,8 @@ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new P
 ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});await call('Network.enable');
 await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1100,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:'http://127.0.0.1:4187/'});
 for(let i=0;i<40;i++){if(await ev('document.readyState==="complete" && !!window.PuliStorage'))break;await pause(100);}
+if(mode==='range-note-before'){await ev("PuliStorage.workspace.save(PuliStorage.example());document.getElementById('tab-exams').click();document.getElementById('add-exam').click()");await shot('screenshots/19-before-range-note-desktop.png',1280);await shot('screenshots/19-before-range-note-360.png',360);return;}
+if(mode==='range-note-after'){await require('./range-note-browser.cjs')({ev,check,shot,call,pause,profile});return;}
 if(mode==='exams-before'){await ev("PuliStorage.workspace.save(PuliStorage.example());document.getElementById('tab-exams').click()");await shot('screenshots/18-before-exams-desktop.png',1280);await shot('screenshots/18-before-exams-360.png',360);return;}
 if(mode==='exams-after'){await require('./exams-browser.cjs')({ev,check,shot,call,pause,profile});return;}
 if(mode==='progress-before'){await ev("PuliStorage.workspace.save(PuliStorage.example());document.getElementById('tab-exams').click()");await shot('screenshots/17-before-progress-desktop.png',1280);await shot('screenshots/17-before-progress-360.png',360);return;}
@@ -71,7 +73,7 @@ await shot('.semester-empty-desktop.png',1280);await shot('.semester-empty-mobil
 await ev(`click('manage-semesters');click('new-semester');document.querySelector('#semester-name').value='취소할 학기';click('cancel-semester')`);
 await check(`raw()===emptyRaw && PuliStorage.workspace.data.semesters.length===0`,'cancel creates nothing');
 await ev(`window.create=async name=>{click('manage-semesters');click('new-semester');document.querySelector('#semester-name').value=name;click('save-semester');await new Promise(r=>setTimeout(r,30));};await create('  2026학년도 2학기  ')`);
-await check(`JSON.parse(raw()).version===4 && PuliStorage.workspace.data.semesters[0].name==='2026학년도 2학기'`,'semester save keeps v4 and trims');
+await check(`JSON.parse(raw()).version===5 && PuliStorage.workspace.data.semesters[0].name==='2026학년도 2학기'`,'semester save keeps v4 and trims');
 await ev(`window.firstId=PuliStorage.workspace.data.selectedSemesterId;await create('2027학년도 1학기');window.secondId=PuliStorage.workspace.data.selectedSemesterId`);
 await check(`PuliStorage.workspace.data.semesters.length===2 && firstId!==secondId`,'two semesters created');
 await ev(`document.querySelector('#semester-select').value=firstId;document.querySelector('#semester-select').dispatchEvent(new Event('change'))`);

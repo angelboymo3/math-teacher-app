@@ -23,7 +23,9 @@
       if ([...name].length > 30) fail('name', '시험 이름은 30자 이내로 입력해 주세요.');
       if (!validDate(input.date)) fail('date', '존재하는 날짜를 YYYY-MM-DD 형식으로 입력하거나 비워 주세요.');
       if (!Array.isArray(input.unitIds) || input.unitIds.some(id => !course.units.some(u => u.id === id))) fail('units', '현재 과목의 단원을 선택해 주세요.');
-      return { name, date: input.date, unitIds: course.units.filter(u => input.unitIds.includes(u.id)).map(u => u.id) };
+      const rangeNote = input.rangeNote === undefined ? '' : input.rangeNote;
+      if (typeof rangeNote !== 'string' || [...rangeNote].length > 100) fail('rangeNote', '범위 메모는 100자 이내로 입력해 주세요.');
+      return { name, rangeNote, date: input.date, unitIds: course.units.filter(u => input.unitIds.includes(u.id)).map(u => u.id) };
     }
     add(semesterId, courseId, input) {
       const { data, course } = this.draft(semesterId, courseId);
