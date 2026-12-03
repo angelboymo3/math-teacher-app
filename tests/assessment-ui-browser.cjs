@@ -7,6 +7,7 @@ module.exports = async ({ ev, check, shot, call, pause }) => {
     await ev(helpers);
   }
   async function capture(label, width, full = false) {
+    if (process.env.SKIP_SCREENSHOTS === '1') { await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false}); return; }
     await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});
     await ev('document.fonts.ready');
     await ev('scrollTo(0,0)');

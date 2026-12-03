@@ -182,3 +182,20 @@ footer p { margin: 0; }
 #unit-form .button-row { margin-top: var(--space-5); }
 #unit-dialog-context { border-left: 3px solid var(--accent); padding-left: var(--space-3); font-size: var(--text-small); }
 @media (max-width: 680px) { .unit-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }
+
+/* 반별 진도: 표 안에서만 이동하는 노트 모눈 */
+.progress-scroll { max-width: 100%; overflow-x: auto; margin: var(--space-4) 0; border: 1px solid var(--line); }
+#progress-table { border-spacing: 0; table-layout: fixed; width: max-content; min-width: 100%; background: var(--paper); }
+#progress-table caption { text-align: left; padding: var(--space-2); font-size: var(--text-small); }
+#progress-table th, #progress-table td { width: 180px; min-width: 180px; max-width: 180px; padding: var(--space-2); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+#progress-table th { background: var(--surface-soft); text-align: left; }
+#progress-table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 88px; min-width: 88px; max-width: 88px; background: var(--paper); box-shadow: 1px 0 var(--line); }
+button.progress-cell { display: block; width: 100%; min-height: 70px; padding: var(--space-2); text-align: left; border-color: transparent; background: var(--paper); }
+button.progress-cell[data-status="in_progress"] { background: var(--surface-accent); }
+button.progress-cell[data-status="completed"] { background: var(--surface-soft); }
+.progress-cell:focus-visible { outline-offset: 0; }
+.progress-note { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-small); }
+.progress-fields { display: grid; gap: var(--space-4); }
+.progress-fields label { display: block; margin-bottom: var(--space-2); }
+.progress-fields select, .progress-fields textarea { width: 100%; min-width: 0; padding: var(--space-3); font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-control); }
+.progress-fields textarea { resize: vertical; overflow-wrap: anywhere; }

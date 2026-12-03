@@ -1,6 +1,6 @@
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 module.exports = async ({ev,check,shot,call,pause,profile}) => {
-  const helpers = `window.el=id=>document.getElementById(id);window.click=id=>el(id).click();window.raw=()=>localStorage.getItem(PuliStorage.KEY);window.c=()=>PuliStorage.workspace.data.semesters[0].courses[0];window.editCount=n=>{click('manage-courses');click('edit-course');el('course-count').value=n;};window.inject=async value=>{const dt=new DataTransfer();dt.items.add(new File([JSON.stringify(value)],'backup.json'));el('backup-file').files=dt.files;el('backup-file').dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,100));};`;
+  const helpers = `window.el=id=>document.getElementById(id);window.click=id=>el(id).click();window.raw=()=>localStorage.getItem(PuliStorage.KEY);window.c=()=>PuliStorage.workspace.data.semesters[0].courses[0];window.editCount=n=>{click('manage-courses');click('edit-course');el('course-count').value=n;};window.inject=async value=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const dt=new DataTransfer();dt.items.add(new File([JSON.stringify(value)],'backup.json'));el('backup-file').files=dt.files;el('backup-file').dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,100));};`;
   await ev(helpers);
   for (const width of [1280,360]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});
