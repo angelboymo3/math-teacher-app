@@ -20,7 +20,7 @@ module.exports=async({ev,check,call,pause})=>{
   await ev(`Storage.prototype.setItem=originalSet;click('save-unit')`);
   await check(`c().units[3].id===savedId && c().units[3].name==='가'.repeat(30) && document.documentElement.scrollWidth<=innerWidth`,width+' rename stable ID and 30 character layout');
   await ev(`window.d=structuredClone(PuliStorage.workspace.data);d.semesters[0].courses[0].assessmentAreas[0].unitIds=[savedId,'example-unit-0'];d.semesters[0].courses[0].assessmentAreas[1].unitIds=[savedId];PuliStorage.workspace.save(d);window.before=raw();action(3,'delete')`);
-  await check(`el('unit-delete-summary').textContent.includes('연결된 평가영역 2개') && document.activeElement.id==='cancel-unit-delete' && el('unit-dialog').getBoundingClientRect().right<=innerWidth`,width+' delete count and dialog fits');await shot('delete',width);
+  await check(`el('unit-delete-summary').textContent.includes('평가영역 2개') && document.activeElement.id==='cancel-unit-delete' && el('unit-dialog').getBoundingClientRect().right<=innerWidth`,width+' delete count and dialog fits');await shot('delete',width);
   await ev(`click('cancel-unit-delete')`);await check(`raw()===before`,width+' delete cancellation');
   await ev(`action(3,'delete');Storage.prototype.setItem=()=>{throw Error('blocked')};click('confirm-unit-delete')`);await check(`raw()===before && c().units.length===4 && el('unit-dialog').open`,width+' failed delete preserves links');
   await ev(`Storage.prototype.setItem=originalSet;click('confirm-unit-delete')`);

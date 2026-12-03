@@ -41,7 +41,7 @@
     el('unit-dialog-title').textContent = deleting ? '단원을 삭제할까요?' : unit ? '단원 이름 수정' : '단원 추가';
     if (deleting) {
       const count = course.assessmentAreas.filter(area => area.unitIds.includes(unit.id)).length;
-      el('unit-delete-summary').textContent = `“${unit.name}” 단원을 삭제합니다. 연결된 평가영역 ${count}개. 진도 ${course.progress.filter(item => item.unitId === unit.id).length}칸도 함께 지워져요. 평가영역은 남고 이 단원과의 연결만 해제됩니다. 삭제한 단원은 되돌릴 수 없습니다.`;
+      el('unit-delete-summary').textContent = `“${unit.name}” 단원을 삭제합니다. 평가영역 ${count}개, 진도 ${course.progress.filter(item => item.unitId === unit.id).length}칸, 시험 ${course.exams.filter(exam => exam.unitIds.includes(unit.id)).length}개 범위에서 빠져요. 평가영역과 시험은 남고, 해당 진도 기록은 지워집니다. 삭제한 단원은 되돌릴 수 없습니다.`;
     } else el('unit-name').value = unit?.name ?? '';
     dialog.showModal(); el(deleting ? 'cancel-unit-delete' : 'unit-name').focus();
   }

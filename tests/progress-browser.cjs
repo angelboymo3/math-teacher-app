@@ -31,7 +31,7 @@ for(const width of [1280,360]){
  await ev("new PuliUnits.Units(PuliStorage.workspace).edit('example-semester','example-course','example-unit-0','이름 변경')");
  await check("cell().getAttribute('aria-label').includes('이름 변경') && c().progress.length===3",width+' rename keeps progress');
  await ev("el('unit-list').children[0].querySelector('[data-action=delete]').click()");
- await check("el('unit-delete-summary').textContent.includes('진도 2칸도 함께 지워져요')",width+' delete count');
+ await check("el('unit-delete-summary').textContent.includes('진도 2칸')",width+' delete count');
  await ev("click('confirm-unit-delete')");
  await check("c().progress.length===1 && c().progress[0].unitId==='example-unit-1'",width+' delete cleans matching cells');
  const saved=await ev('raw()');await call('Page.reload');await pause(300);await ev(helpers);

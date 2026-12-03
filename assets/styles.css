@@ -199,3 +199,18 @@ button.progress-cell[data-status="completed"] { background: var(--surface-soft);
 .progress-fields label { display: block; margin-bottom: var(--space-2); }
 .progress-fields select, .progress-fields textarea { width: 100%; min-width: 0; padding: var(--space-3); font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-control); }
 .progress-fields textarea { resize: vertical; overflow-wrap: anywhere; }
+
+/* 시험 일정: 종이 노트 목록과 세로 입력창 */
+#exam-list { list-style: none; margin: 0; padding: 0; background: var(--paper); }
+.exam-row { align-items: start; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.exam-row h4 { margin: 0; font-size: 1rem; }
+.exam-row p { margin: var(--space-2) 0 0; }
+.exam-row > div, #exam-context, #exam-delete-summary { min-width: 0; overflow-wrap: anywhere; }
+#exam-status { background: var(--paper); }
+#exam-status:empty { display: none; }
+#exam-dialog { width: min(560px, calc(100% - 32px)); }
+.exam-range { min-width: 0; margin: var(--space-4) 0; padding: var(--space-3); border: 1px solid var(--line); }
+#exam-units label { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; overflow-wrap: anywhere; }
+#exam-units input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--green); }
+#exam-units span { min-width: 0; }
+@media (max-width: 680px) { .exam-row { grid-template-columns: minmax(0, 1fr); } }
