@@ -16,6 +16,8 @@
   <script defer src="./assets/courses.js"></script>
   <script defer src="./assets/course-ui.js"></script>
   <script defer src="./assets/assessment-plan-ui.js"></script>
+  <script defer src="./assets/units.js"></script>
+  <script defer src="./assets/units-ui.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -115,7 +117,19 @@
       <section id="exams" role="tabpanel" aria-labelledby="tab-exams" tabindex="0" hidden>
         <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">배움의 점검</p><h2>정기고사</h2><p>시험 범위와 문항의 구성을 정리하는 공간입니다.</p></div><span class="stage">첫 버전 · 준비 중</span></div>
-        <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>등록된 정기고사 계획이 없습니다.</h3><p>시험 범위와 문항 계획 관리 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">평가의 기준을 담을 자리</span></div>
+        <div class="unit-heading"><h3>단원 편집</h3><button id="add-unit" type="button" disabled>단원 추가</button></div>
+        <p id="unit-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
+        <ul id="unit-list" aria-label="단원 목록"></ul>
+        <p id="unit-status" role="status" aria-live="polite"></p>
+        <dialog id="unit-dialog" aria-labelledby="unit-dialog-title">
+          <h2 id="unit-dialog-title">단원 추가</h2><p id="unit-dialog-context"></p>
+          <form id="unit-form" novalidate>
+            <div class="assessment-fields"><div class="assessment-wide"><label for="unit-name">단원 이름</label><input id="unit-name" type="text" autocomplete="off" required aria-describedby="unit-name-hint unit-name-error"><p id="unit-name-hint" class="assessment-hint">최대 30자</p><p id="unit-name-error" class="assessment-field-error" role="alert"></p></div></div>
+            <div class="button-row"><button id="cancel-unit" type="button">취소</button><button id="save-unit" type="submit">저장</button></div>
+          </form>
+          <div id="unit-delete" hidden><p id="unit-delete-summary"></p><div class="button-row"><button id="cancel-unit-delete" type="button">취소</button><button id="confirm-unit-delete" type="button">단원 삭제</button></div></div>
+          <p id="unit-error" class="assessment-field-error" role="alert"></p>
+        </dialog>
       </section>
       <section id="records" role="tabpanel" aria-labelledby="tab-records" tabindex="0" hidden>
         <p class="course-tab-context"></p>

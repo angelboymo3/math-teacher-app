@@ -170,3 +170,15 @@ footer p { margin: 0; }
   .assessment-numbers { max-width: 240px; }
   .assessment-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 단원 편집: 기존 모눈 노트의 종이색, 녹색, 간격을 재사용합니다. */
+.unit-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4) 0; border-top: 2px solid var(--green); background: var(--paper); }
+.unit-heading h3 { margin: 0; }
+#unit-list { list-style: none; margin: 0; padding: 0; background: var(--paper); }
+.unit-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.unit-name { overflow-wrap: anywhere; font-weight: 600; }
+#unit-status { background: var(--paper); overflow-wrap: anywhere; }
+#unit-status:empty { display: none; }
+#unit-form .button-row { margin-top: var(--space-5); }
+#unit-dialog-context { border-left: 3px solid var(--accent); padding-left: var(--space-3); font-size: var(--text-small); }
+@media (max-width: 680px) { .unit-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); } }
