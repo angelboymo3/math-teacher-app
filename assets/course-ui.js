@@ -44,7 +44,12 @@
     event.preventDefault();
     const input = { name: byId('course-name').value, grade: byId('course-grade').value, classCount: byId('course-count').value };
     try {
-      if (editingId) courses.edit(semesterId, editingId, input); else courses.add(semesterId, input);
+      if (editingId) {
+        const saved = courses.edit(semesterId, editingId, input, ({ classes, progressCount }) => window.confirm(
+          `끝 반 ${classes.map(item => item.name).join(', ')}과 해당 반의 진도 ${progressCount}개를 삭제합니다. 계속할까요? 취소하면 과목 수정도 저장하지 않습니다.`
+        ));
+        if (!saved) return;
+      } else courses.add(semesterId, input);
       dialog.close(); status('과목이 저장되었습니다.');
     } catch (error) { byId('course-error').textContent = error.message; }
   });

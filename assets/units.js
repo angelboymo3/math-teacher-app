@@ -1,10 +1,12 @@
 (function (root) {
   'use strict';
-  // All unit deletion cleanup belongs here so future progress/exam links can join it.
+  // Keep all unit deletion cleanup together.
   function removeUnit(course, id) {
     if (!course.units.some(unit => unit.id === id)) throw new Error('단원을 찾을 수 없습니다.');
     course.units = course.units.filter(unit => unit.id !== id);
     for (const area of course.assessmentAreas) area.unitIds = area.unitIds.filter(unitId => unitId !== id);
+    course.progress = course.progress.filter(item => item.unitId !== id);
+    for (const exam of course.exams) exam.unitIds = exam.unitIds.filter(unitId => unitId !== id);
   }
   class Units {
     constructor(store, createId = () => root.crypto.randomUUID()) { this.store = store; this.createId = createId; }

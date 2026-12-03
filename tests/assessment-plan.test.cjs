@@ -20,7 +20,7 @@ function legacy() {
   value.semesters.push({ id: 'virtual-semester', name: '가상 학기', courses: [
     { id: 'virtual-course', name: '가상 과목', grade: '2학년', classCount: 2, units: [] }
   ] });
-  delete value.semesters[0].courses[0].assessmentAreas;
+  for (const key of ['assessmentAreas', 'classes', 'progress', 'exams', 'questionIdeas']) delete value.semesters[0].courses[0][key];
   return value;
 }
 test('v1/v2 load, export and import preserve content and original bytes until explicit save', () => {
@@ -28,10 +28,10 @@ test('v1/v2 load, export and import preserve content and original bytes until ex
     const original = JSON.stringify(value, null, 2), s = setup(value);
     assert.equal(s.writes(), 0); assert.equal(s.raw(), original);
     const upgraded = parse(original);
-    assert.equal(upgraded.version, 3);
+    assert.equal(upgraded.version, 4);
     assert.deepEqual(s.store.data, upgraded);
     const restoredOldShape = structuredClone(upgraded); restoredOldShape.version = value.version;
-    for (const semester of restoredOldShape.semesters) for (const c of semester.courses) delete c.assessmentAreas;
+    for (const semester of restoredOldShape.semesters) for (const c of semester.courses) for (const key of ['assessmentAreas', 'classes', 'progress', 'exams', 'questionIdeas']) delete c[key];
     assert.deepEqual(restoredOldShape, value);
     assert.deepEqual(parse(JSON.stringify(validate(s.store.data))), upgraded);
     assert.equal(s.raw(), original); assert.equal(s.writes(), 0);
@@ -41,7 +41,7 @@ test('v1/v2 load, export and import preserve content and original bytes until ex
   }
   assert.deepEqual(counts(legacy()), { semesters: 2, courses: 2 });
 });
-test('create/edit retains ID and links; delete removes only the area; v3 roundtrip', () => {
+test('create/edit retains ID and links; delete removes only the area; v4 roundtrip', () => {
   const s = setup();
   s.plan.add(sid, cid, { ...input(' 가상 평가 '), unitIds: ['example-unit-0'], achievementNotes: '가상 성취수준\n설명' });
   const id = course(s).assessmentAreas[0].id;
@@ -79,7 +79,7 @@ test('invalid fields, duplicates and links never write or change shared data', (
 });
 test('unselected and cross-course contexts are rejected; same names in other courses allowed', () => {
   const s = setup(); s.plan.add(sid, cid, input());
-  const courses = new Courses(s.store, () => 'virtual-course');
+  let n = 0; const courses = new Courses(s.store, () => n++ ? 'virtual-class' : 'virtual-course');
   courses.add(sid, { name: '가상 과목', grade: '1학년', classCount: 1 });
   for (const run of [() => s.plan.add(sid, cid, input('새 영역')), () => s.plan.edit(sid, cid, 'virtual-area-1', input()), () => s.plan.remove(sid, cid, 'virtual-area-1')]) assert.throws(run);
   assert.throws(() => s.plan.add(sid, 'virtual-course', { ...input(), unitIds: ['example-unit-0'] }));
@@ -103,7 +103,7 @@ test('save failures preserve data for create/edit/delete and old-store migration
   const old = setup(legacy()), oldRaw = old.raw(); old.block();
   assert.throws(() => old.plan.add(sid, cid, input())); assert.equal(old.raw(), oldRaw);
 });
-test('v3 backup strictly rejects invalid areas and cross-course, duplicate or missing unit links', () => {
+test('v4 backup strictly rejects invalid areas and cross-course, duplicate or missing unit links', () => {
   const s = setup(parse(JSON.stringify(legacy()))); s.plan.add(sid, cid, input());
   const edits = [
     d => { delete d.semesters[0].courses[0].assessmentAreas; },

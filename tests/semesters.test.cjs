@@ -57,13 +57,13 @@ test('v1 initial store remains empty until an explicit save', () => {
   const s = setup({ ...empty(), version: 1 });
   assert.equal(JSON.parse(s.raw()).version, 1);
   s.semesters.add('첫 학기'); assert.equal(s.store.data.semesters.length, 1);
-  assert.equal(JSON.parse(s.raw()).version, 3);
+  assert.equal(JSON.parse(s.raw()).version, 4);
   assert.equal(s.store.data.semesters[0].courses.length, 0);
 });
 test('renaming preserves nested courses; selection never points to another semester course', () => {
   const s = setup(); s.semesters.add('학기 1');
   const data = s.semesters.draft();
-  data.semesters[0].courses = [{ id: 'virtual-course', name: '가상 과목', grade: '1학년', classCount: 1, units: [], assessmentAreas: [] }];
+  data.semesters[0].courses = [{ id: 'virtual-course', name: '가상 과목', grade: '1학년', classCount: 1, units: [], assessmentAreas: [], classes: [{ id: 'virtual-class', name: '1반' }], progress: [], exams: [], questionIdeas: [] }];
   data.selectedCourseId = 'virtual-course'; s.store.save(data);
   s.semesters.rename('semester-1', '이름 수정');
   assert.equal(s.store.data.selectedCourseId, 'virtual-course');

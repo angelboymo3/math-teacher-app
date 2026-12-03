@@ -18,6 +18,8 @@ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new P
 ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});await call('Network.enable');
 await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1100,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:'http://127.0.0.1:4187/'});
 for(let i=0;i<40;i++){if(await ev('document.readyState==="complete" && !!window.PuliStorage'))break;await pause(100);}
+if(mode==='v4-before'){await shot('screenshots/16-before-storage-v4-desktop.png',1280);await shot('screenshots/16-before-storage-v4-360.png',360);return;}
+if(mode==='v4-after'){await require('./storage-v4-browser.cjs')({ev,check,shot,call,pause,profile});return;}
 if(mode==='units-before'){await ev("document.getElementById('tab-exams').click()");await shot('screenshots/15-before-units-desktop.png',1280);await shot('screenshots/15-before-units-360.png',360);return;}
 if(mode==='units-after'){await require('./units-browser.cjs')({ev,check,shot,call,pause,profile});return;}
 if(mode==='assessment-ui-before'){await shot('screenshots/14-before-assessment-ui-desktop.png',1280);await shot('screenshots/14-before-assessment-ui-360.png',360);return;}
@@ -65,7 +67,7 @@ await shot('.semester-empty-desktop.png',1280);await shot('.semester-empty-mobil
 await ev(`click('manage-semesters');click('new-semester');document.querySelector('#semester-name').value='취소할 학기';click('cancel-semester')`);
 await check(`raw()===emptyRaw && PuliStorage.workspace.data.semesters.length===0`,'cancel creates nothing');
 await ev(`window.create=async name=>{click('manage-semesters');click('new-semester');document.querySelector('#semester-name').value=name;click('save-semester');await new Promise(r=>setTimeout(r,30));};await create('  2026학년도 2학기  ')`);
-await check(`JSON.parse(raw()).version===3 && PuliStorage.workspace.data.semesters[0].name==='2026학년도 2학기'`,'semester save keeps v3 and trims');
+await check(`JSON.parse(raw()).version===4 && PuliStorage.workspace.data.semesters[0].name==='2026학년도 2학기'`,'semester save keeps v4 and trims');
 await ev(`window.firstId=PuliStorage.workspace.data.selectedSemesterId;await create('2027학년도 1학기');window.secondId=PuliStorage.workspace.data.selectedSemesterId`);
 await check(`PuliStorage.workspace.data.semesters.length===2 && firstId!==secondId`,'two semesters created');
 await ev(`document.querySelector('#semester-select').value=firstId;document.querySelector('#semester-select').dispatchEvent(new Event('change'))`);
@@ -93,7 +95,7 @@ await ev(`window.inject=async text=>{const dt=new DataTransfer();dt.items.add(ne
 await check(`document.querySelector('#semester-select').disabled&&!document.querySelector('#semester-empty').hidden`,'backup restoration updates semester UI');
 await ev('inject('+JSON.stringify(exported)+')');await ev(`click('confirm-restore')`);
 await check(`document.querySelector('#semester-select').options.length===2 && PuliStorage.workspace.data.selectedSemesterId===secondId`,'semester backup restore and selection');
-await ev(`window.data=structuredClone(PuliStorage.workspace.data);data.semesters[1].courses=[{id:'virtual-course',name:'가상 과목',grade:'1학년',classCount:1,units:[],assessmentAreas:[]}];PuliStorage.workspace.save(data);click('manage-semesters');click('delete-semester')`);
+await ev(`window.data=structuredClone(PuliStorage.workspace.data);data.semesters[1].courses=[{id:'virtual-course',name:'가상 과목',grade:'1학년',classCount:1,units:[],assessmentAreas: [], classes: [{ id: 'virtual-class', name: '1반' }], progress: [], exams: [], questionIdeas: []}];PuliStorage.workspace.save(data);click('manage-semesters');click('delete-semester')`);
 await check(`document.querySelector('#semester-delete-summary').textContent.includes('함께 삭제되는 과목 수: 1개')`,'delete shows course count');
 await shot('.semester-delete-desktop.png',1280);await shot('.semester-delete-mobile.png',360);
 await ev(`window.before=raw();click('cancel-semester-delete')`);await check(`raw()===before`,'delete cancellation');

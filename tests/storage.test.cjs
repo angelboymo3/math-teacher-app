@@ -78,8 +78,8 @@ test('invalid replacement never changes existing storage', () => {
 });
 
 const oldBackup = () => ({ ...empty(), version: 1 });
-const fixture = () => ({
-  ...empty(), selectedSemesterId: 's1', selectedCourseId: 'c1',
+const fixture = () => require('../assets/storage.js').validate({
+  ...empty(), version: 3, selectedSemesterId: 's1', selectedCourseId: 'c1',
   semesters: [
     { id: 's1', name: '시험 학기 1', courses: [
       { id: 'c1', name: '가상 과목 1', grade: '1학년', classCount: 2, units: [{ id: 'u1', name: '가상 단원' }], assessmentAreas: [] },
@@ -98,7 +98,7 @@ test('v1 load converts only in memory without seeding or writing', () => {
   store.save(empty()); assert.deepEqual(store.load(), empty());
 });
 
-test('v1 import explicitly saved as v3 with no sample data', () => {
+test('v1 import explicitly saved as v4 with no sample data', () => {
   const storage = memory(JSON.stringify(fixture()));
   const store = new Store(() => storage);
   store.load();
@@ -108,7 +108,7 @@ test('v1 import explicitly saved as v3 with no sample data', () => {
   assert.deepEqual(JSON.parse(storage.getItem(KEY)), empty());
 });
 
-test('v3 roundtrip retains semesters, courses, units and selections', () => {
+test('v4 roundtrip retains semesters, courses, units and selections', () => {
   const storage = memory();
   const store = new Store(() => storage);
   store.load();
@@ -168,7 +168,7 @@ test('shared state is one store and saved snapshots cannot be accidentally mutat
   assert.throws(() => store.data.semesters.push({}));
 });
 
-test('oversized v3 save is rejected before any write', () => {
+test('oversized v4 save is rejected before any write', () => {
   const storage = memory(), store = new Store(() => storage);
   store.load();
   const raw = store.raw, data = fixture();

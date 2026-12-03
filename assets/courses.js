@@ -16,6 +16,7 @@
       if (semester.courses.some(c => c.id !== exceptId && c.name.trim() === name)) throw new Error('같은 이름의 과목이 있습니다. 다른 이름을 입력해 주세요.');
       const classCount = Number(input.classCount);
       if (!Number.isSafeInteger(classCount) || classCount < 1) throw new Error('학급 수는 1 이상의 정수로 입력해 주세요.');
+      if (classCount > 2 * 1024 * 1024) throw new Error('학급 목록이 백업 가능한 크기인 2MB를 넘습니다.');
       return { name, grade, classCount };
     }
     find(semester, id) {
@@ -26,12 +27,21 @@
     add(semesterId, input) {
       const { data, semester } = this.draft(semesterId);
       const fields = this.fields(semester, input), id = this.createId();
-      semester.courses.push({ id, ...fields, units: [], assessmentAreas: [] }); data.selectedCourseId = id;
+      semester.courses.push({ id, ...fields, units: [], assessmentAreas: [], classes: Array.from({ length: fields.classCount }, (_, i) => ({ id: this.createId(), name: `${i + 1}반` })), progress: [], exams: [], questionIdeas: [] }); data.selectedCourseId = id;
       return this.store.save(data);
     }
-    edit(semesterId, id, input) {
+    edit(semesterId, id, input, confirmReduction = () => false) {
       const { data, semester } = this.draft(semesterId);
-      Object.assign(this.find(semester, id), this.fields(semester, input, id));
+      const course = this.find(semester, id), fields = this.fields(semester, input, id);
+      if (fields.classCount < course.classes.length) {
+        const removed = course.classes.slice(fields.classCount), ids = new Set(removed.map(item => item.id));
+        const progressCount = course.progress.filter(item => ids.has(item.classId)).length;
+        if (!confirmReduction({ classes: removed, progressCount })) return null;
+        course.classes = course.classes.slice(0, fields.classCount);
+        course.progress = course.progress.filter(item => !ids.has(item.classId));
+      }
+      while (course.classes.length < fields.classCount) course.classes.push({ id: this.createId(), name: `${course.classes.length + 1}반` });
+      Object.assign(course, fields);
       return this.store.save(data);
     }
     select(semesterId, id) {

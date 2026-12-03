@@ -26,7 +26,7 @@ test('two semesters isolate courses, permit cross-semester names and roundtrip a
 test('duplicate and blank fields and invalid class counts are rejected without changes', () => {
   const s = setup(); s.semesters.add('가상 학기'); const id = s.store.data.selectedSemesterId;
   s.courses.add(id, input()); const before = s.raw();
-  for (const value of [input(' 가상 과목 '), input(' '), { ...input('새 과목'), grade: ' ' }, ...['', 0, -1, 1.5, 'abc', Infinity, Number.MAX_SAFE_INTEGER + 1].map(classCount => ({ ...input('새 과목'), classCount }))]) {
+  for (const value of [input(' 가상 과목 '), input(' '), { ...input('새 과목'), grade: ' ' }, ...['', 0, -1, 1.5, 'abc', 2 ** 32, Infinity, Number.MAX_SAFE_INTEGER + 1].map(classCount => ({ ...input('새 과목'), classCount }))]) {
     assert.throws(() => s.courses.add(id, value)); assert.equal(s.raw(), before);
   }
 });
