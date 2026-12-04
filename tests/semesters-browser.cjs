@@ -4,7 +4,7 @@ const mode=process.argv[2],pause=ms=>new Promise(r=>setTimeout(r,ms));let browse
 const root=path.resolve(__dirname,'..');
 let blockFonts=false;
 const requests=[];
-const allowed=['index.html','assets/styles.css','assets/fonts/gowun-dodum.css','assets/app.js','assets/storage.js','assets/assessment-plan.js','assets/assessment-plan-ui.js','assets/backup.js','assets/semesters.js','assets/semester-ui.js','assets/courses.js','assets/course-ui.js','assets/units.js','assets/units-ui.js','assets/progress.js','assets/progress-ui.js','assets/exams.js','assets/exams-ui.js'];
+const allowed=['index.html','assets/styles.css','assets/fonts/gowun-dodum.css','assets/app.js','assets/storage.js','assets/assessment-plan.js','assets/assessment-plan-ui.js','assets/backup.js','assets/semesters.js','assets/semester-ui.js','assets/courses.js','assets/course-ui.js','assets/units.js','assets/units-ui.js','assets/progress.js','assets/progress-ui.js','assets/exams.js','assets/exams-ui.js','assets/performance.js','assets/performance-ui.js'];
 const server=http.createServer((req,res)=>{const f=req.url==='/'?'index.html':req.url.slice(1);const font=/^assets\/fonts\/[a-zA-Z0-9_-]+\.woff2$/.test(f);if((!allowed.includes(f)&&!font)||(font&&blockFonts)){res.writeHead(404);return res.end();}res.setHeader('Content-Type',font?'font/woff2':f.endsWith('css')?'text/css':f.endsWith('js')?'text/javascript':'text/html;charset=utf-8');res.end(fs.readFileSync(path.join(root,f)));});
 function call(method,params={}){const n=++id;return new Promise((resolve,reject)=>{pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});}
 async function ev(expression){const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true,replMode:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
@@ -18,6 +18,8 @@ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new P
 ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});await call('Network.enable');
 await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1100,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:'http://127.0.0.1:4187/'});
 for(let i=0;i<40;i++){if(await ev('document.readyState==="complete" && !!window.PuliStorage'))break;await pause(100);}
+if(mode==='performance-before'){await ev("document.getElementById('tab-performance').click()");await shot('screenshots/21-before-performance-desktop.png',1280);await shot('screenshots/21-before-performance-360.png',360);return;}
+if(mode==='performance-after'){await require('./performance-browser.cjs')({ev,check,shot,call,pause,profile});return;}
 if(mode==='v6-before'){await shot('screenshots/20-before-storage-v6-desktop.png',1280);await shot('screenshots/20-before-storage-v6-360.png',360);return;}
 if(mode==='v6-after'){await require('./storage-v6-browser.cjs')({ev,check,shot,call,pause,profile});return;}
 if(mode==='range-note-before'){await ev("PuliStorage.workspace.save(PuliStorage.example());document.getElementById('tab-exams').click();document.getElementById('add-exam').click()");await shot('screenshots/19-before-range-note-desktop.png',1280);await shot('screenshots/19-before-range-note-360.png',360);return;}

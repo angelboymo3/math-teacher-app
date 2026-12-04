@@ -22,6 +22,8 @@
   <script defer src="./assets/progress-ui.js"></script>
   <script defer src="./assets/exams.js"></script>
   <script defer src="./assets/exams-ui.js"></script>
+  <script defer src="./assets/performance.js"></script>
+  <script defer src="./assets/performance-ui.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -110,8 +112,15 @@
       </section>
       <section id="performance" role="tabpanel" aria-labelledby="tab-performance" tabindex="0" hidden>
         <p class="course-tab-context"></p>
-        <div class="section-heading"><div><p class="eyebrow">배움의 과정</p><h2>수행평가</h2><p>학생의 사고 과정과 배움을 살펴보는 평가를 준비합니다.</p></div><span class="stage">첫 버전 · 준비 중</span></div>
-        <div class="empty-state"><span class="empty-symbol" aria-hidden="true">∅</span><h3>등록된 수행평가가 없습니다.</h3><p>과제와 평가 기준 관리 기능은 다음 단계에서 제공합니다.</p><div class="empty-rule" aria-hidden="true"></div><span class="empty-caption">배움의 과정을 담을 자리</span></div>
+        <div class="section-heading"><div><p class="eyebrow">배움의 과정</p><h2>수행평가</h2><p>반별 학생과 점수를 기록합니다. 입력한 점수는 저장 버튼으로 확정합니다.</p></div></div>
+        <div class="semester-toolbar"><div class="semester-field"><label for="performance-class">반 선택</label><select id="performance-class" disabled></select></div><button id="add-student" type="button" disabled>학생 추가</button></div>
+        <p id="performance-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
+        <form id="performance-form" novalidate>
+          <div id="performance-scroll" class="progress-scroll" role="region" aria-label="학생과 점수 표, 가로로 스크롤할 수 있습니다" tabindex="0" hidden><table id="performance-table"></table></div>
+          <p class="assessment-hint">빈칸은 미입력, 0은 0점입니다. 저장하지 않고 반·과목·탭을 바꾸면 입력이 사라집니다.</p>
+          <div class="button-row"><button id="save-performance" type="submit" disabled>점수 저장</button></div>
+        </form>
+        <p id="performance-status" role="status" aria-live="polite"></p>
       </section>
       <section id="materials" role="tabpanel" aria-labelledby="tab-materials" tabindex="0" hidden>
         <p class="course-tab-context"></p>

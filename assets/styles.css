@@ -216,3 +216,18 @@ button.progress-cell[data-status="completed"] { background: var(--surface-soft);
 @media (max-width: 680px) { .exam-row { grid-template-columns: minmax(0, 1fr); } }
 
 .exam-range-note { color: var(--green); overflow-wrap: anywhere; }
+
+/* 수행평가: 가로 이동은 격자 안에서만, 학생 번호는 고정합니다. */
+#performance-table { border-spacing: 0; table-layout: fixed; width: max-content; min-width: 100%; background: var(--paper); }
+#performance-table caption { text-align: left; padding: var(--space-3); }
+#performance-table th, #performance-table td { width: 180px; min-width: 180px; max-width: 180px; padding: var(--space-3); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
+#performance-table th { text-align: left; background: var(--surface-soft); }
+#performance-table small { display: block; margin-top: var(--space-2); font-weight: 400; }
+#performance-table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 100px; min-width: 100px; max-width: 100px; background: var(--paper); box-shadow: 1px 0 var(--line); }
+#performance-table th button { display: block; margin-top: var(--space-2); }
+#performance-table input { width: 100%; min-width: 0; min-height: 44px; padding: var(--space-2); font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--green); border-radius: var(--radius-control); }
+#performance-table [aria-invalid="true"] { border-width: 2px; background: var(--surface-accent); }
+#performance-status { background: var(--paper); overflow-wrap: anywhere; }
+#performance-status:empty { display: none; }
+#performance .semester-toolbar { margin-bottom: var(--space-4); }
+#performance-class { display: block; width: 100%; min-height: 44px; margin-top: var(--space-2); padding: var(--space-2) var(--space-3); font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--green); border-radius: var(--radius-control); }
