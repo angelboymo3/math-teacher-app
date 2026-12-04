@@ -5,7 +5,7 @@ module.exports = async ({ ev, check, shot, call, pause }) => {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 1100, deviceScaleFactor: 1, mobile: false });
     await ev(`PuliStorage.workspace.save(PuliStorage.empty());click('tab-performance')`); await pause(50);
     await check(`el('performance-empty').textContent.includes('과목을 먼저') && el('add-student').disabled`, width+' no course');
-    await ev(`PuliStorage.workspace.save(PuliStorage.example())`);
+    await ev(`(()=>{const d=PuliStorage.example();d.semesters[0].courses[0].students=[];d.semesters[0].courses[0].scores=[];PuliStorage.workspace.save(d);})()`);
     await check(`el('performance-empty').textContent.includes('학생 추가를 눌러')`, width+' no students');
     await ev(`click('add-student');click('add-student');inputs()[0].value='15.5';inputs()[1].value='0';inputs()[2].value='20';click('save-performance')`);
     await check(`c().scores.length===3 && c().scores[0].score===15.5 && c().scores[1].score===0 && c().scores[2].score===20`, width+' decimal zero maximum and blank');
@@ -53,7 +53,7 @@ module.exports = async ({ ev, check, shot, call, pause }) => {
     await check(`document.documentElement.scrollWidth<=innerWidth && (innerWidth>360 || el('performance-scroll').scrollWidth>el('performance-scroll').clientWidth) && el('performance-table').querySelector('thead th:nth-child(2)').scrollWidth<=el('performance-table').querySelector('thead th:nth-child(2)').clientWidth`, width+' only grid scrolls and long header wraps');
     await shot('screenshots/21-after-performance-'+(width===360?'360':'desktop')+'.png',width);
     await ev(`el('performance').scrollIntoView()`);
-    require('node:fs').writeFileSync(require('node:path').join(__dirname,'../screenshots/21-grid-performance-'+width+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    if (process.env.SKIP_SCREENSHOTS !== '1') require('node:fs').writeFileSync(require('node:path').join(__dirname,'../screenshots/21-grid-performance-'+width+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'));
     await ev(`window.d=structuredClone(PuliStorage.workspace.data);d.semesters[0].courses[0].assessmentAreas=[];d.semesters[0].courses[0].scores=[];PuliStorage.workspace.save(d)`);
     await check(`el('performance-empty').textContent==='평가 계획 탭에서 영역을 먼저 추가해 주세요'`, width+' no areas');
   }

@@ -11,7 +11,15 @@
       { id: 'example-semester', name: '예시 학기', courses: [
         { id: 'example-course', name: '공통수학2 (예시)', grade: '1학년', classCount: 3,
           classes: Array.from({ length: 3 }, (_, i) => ({ id: 'example-class-' + i, name: `${i + 1}반` })),
-          progress: [], exams: [], questionIdeas: [], students: [], scores: [],
+          progress: [], exams: [], questionIdeas: [],
+          // 첫 방문에만 만드는 가상 학생과 점수. 빈칸은 점수 항목을 만들지 않는다.
+          students: [1, 2, 3].map(n => ({ id: 'example-student-' + n, classId: 'example-class-0', name: `학생${n}` })),
+          scores: [
+            { studentId: 'example-student-1', assessmentAreaId: 'example-area-written', score: 80 },
+            { studentId: 'example-student-1', assessmentAreaId: 'example-area-report', score: 15.5 },
+            { studentId: 'example-student-2', assessmentAreaId: 'example-area-report', score: 0 },
+            { studentId: 'example-student-3', assessmentAreaId: 'example-area-presentation', score: 20 }
+          ],
           units: ['도형의 방정식', '집합과 명제', '함수와 그래프'].map((name, i) => ({ id: 'example-unit-' + i, name })),
           assessmentAreas: [
             { id: 'example-area-written', name: '지필평가', weight: 60, maxScore: 100, achievementNotes: '', unitIds: [] },

@@ -63,7 +63,7 @@ test('v4 rejects duplicate IDs, bad links, statuses, pairs and long notes atomic
   const d = fixture(), foreign = structuredClone(course(d));
   foreign.id = 'foreign-course'; foreign.name = '가상 다른 과목'; foreign.units = [{id:'foreign-unit',name:'다른 단원'}];
   foreign.classes = [{id:'foreign-class',name:'1반'}]; foreign.classCount = 1;
-  foreign.progress = []; foreign.exams = []; foreign.questionIdeas = []; foreign.assessmentAreas = [];
+  foreign.students = []; foreign.scores = []; foreign.progress = []; foreign.exams = []; foreign.questionIdeas = []; foreign.assessmentAreas = [];
   d.semesters[0].courses.push(foreign);
   for (const [key,id] of [['classId','foreign-class'],['unitId','foreign-unit']]) {
     const changed = structuredClone(d); course(changed).progress[0][key] = id; assert.throws(() => validate(changed));

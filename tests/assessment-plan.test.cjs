@@ -5,7 +5,7 @@ const { Courses } = require('../assets/courses.js');
 const { Semesters } = require('../assets/semesters.js');
 const sid = 'example-semester', cid = 'example-course';
 const input = (name = '가상 평가', weight = '33.3') => ({ name, weight, maxScore: '100' });
-function blankExample() { const d = example(); d.semesters[0].courses[0].assessmentAreas = []; return d; }
+function blankExample() { const d = example(); d.semesters[0].courses[0].assessmentAreas = []; d.semesters[0].courses[0].scores = []; return d; }
 function setup(initial = blankExample(), createId) {
   let raw = JSON.stringify(initial, null, 2), writes = 0, blocked = false, id = 0;
   const store = new Store(() => ({ getItem: () => raw, setItem: (key, value) => {

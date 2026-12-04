@@ -59,7 +59,7 @@ test('invalid students, links, duplicate pairs and scores reject without changin
   const s=setup(), raw=s.raw(), snapshot=s.store.data;
   for (const edit of edits) {const d=fixture();edit(course(d));assert.throws(()=>s.store.save(d));assert.throws(()=>parse(JSON.stringify(d)));assert.equal(s.raw(),raw);assert.equal(s.store.data,snapshot);}
   const d=fixture(), foreign=course(example());
-  foreign.id='foreign';foreign.name='가상 다른 과목';foreign.units=[];foreign.assessmentAreas=[{id:'foreign-area',name:'가상 영역',weight:100,maxScore:100,achievementNotes:'',unitIds:[]}];
+  foreign.scores=[];foreign.id='foreign';foreign.name='가상 다른 과목';foreign.units=[];foreign.assessmentAreas=[{id:'foreign-area',name:'가상 영역',weight:100,maxScore:100,achievementNotes:'',unitIds:[]}];
   foreign.classes=[{id:'foreign-class',name:'1반'}];foreign.classCount=1;foreign.students=[{id:'foreign-student',classId:'foreign-class',name:'학생1'}];
   d.semesters[0].courses.push(foreign);
   validate(d);

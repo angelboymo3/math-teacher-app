@@ -2,7 +2,8 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const { Store, example, parse } = require('../assets/storage.js');
 const { Performance } = require('../assets/performance.js');
 function setup() {
-  let raw = JSON.stringify(example()), blocked = false, id = 0;
+  const initial = example(); initial.semesters[0].courses[0].students = []; initial.semesters[0].courses[0].scores = [];
+  let raw = JSON.stringify(initial), blocked = false, id = 0;
   const store = new Store(() => ({ getItem: () => raw, setItem: (_, v) => { if (blocked) throw Error('blocked'); raw = v; } })); store.load();
   const service = new Performance(store, () => `student-${++id}`), course = () => store.data.semesters[0].courses[0];
   const args = [store.data.selectedSemesterId, store.data.selectedCourseId, course().classes[0].id];

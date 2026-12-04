@@ -18,6 +18,8 @@ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new P
 ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});await call('Network.enable');
 await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1100,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:'http://127.0.0.1:4187/'});
 for(let i=0;i<40;i++){if(await ev('document.readyState==="complete" && !!window.PuliStorage'))break;await pause(100);}
+if(mode==='example-before'){await ev("document.getElementById('tab-performance').click()");await shot('screenshots/22-before-example-desktop.png',1280);await shot('screenshots/22-before-example-360.png',360);return;}
+if(mode==='example-after'){await require('./example-browser.cjs')({ev,check,shot,call,pause});return;}
 if(mode==='performance-before'){await ev("document.getElementById('tab-performance').click()");await shot('screenshots/21-before-performance-desktop.png',1280);await shot('screenshots/21-before-performance-360.png',360);return;}
 if(mode==='performance-after'){await require('./performance-browser.cjs')({ev,check,shot,call,pause,profile});return;}
 if(mode==='v6-before'){await shot('screenshots/20-before-storage-v6-desktop.png',1280);await shot('screenshots/20-before-storage-v6-360.png',360);return;}
