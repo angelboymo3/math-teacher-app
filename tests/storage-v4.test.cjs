@@ -20,12 +20,12 @@ test('v1/v2/v3 migrate only in memory, preserve old fields, and restore as v4', 
   for (const version of [1,2,3]) {
     const d = version === 1 ? empty() : example(); d.version = version;
     for (const s of d.semesters) for (const c of s.courses) {
-      for (const key of ['classes','progress','exams','questionIdeas', 'students', 'scores']) delete c[key];
+      for (const key of ['classes','progress','exams','questionIdeas', 'students', 'scores', 'materialLinks']) delete c[key];
       if (version === 2) delete c.assessmentAreas;
       c.units[0].id = 'migrated-class-1';
     }
     const original = structuredClone(d), s = setup(d), raw = s.raw();
-    assert.equal(s.store.data.version, 6); assert.equal(s.writes(), 0);
+    assert.equal(s.store.data.version, 7); assert.equal(s.writes(), 0);
     assert.deepEqual(d, original);
     const exported = parse(JSON.stringify(validate(s.store.data)));
     assert.equal(s.raw(), raw); assert.equal(s.writes(), 0);

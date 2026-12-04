@@ -27,7 +27,7 @@
     add(semesterId, input) {
       const { data, semester } = this.draft(semesterId);
       const fields = this.fields(semester, input), id = this.createId();
-      semester.courses.push({ id, ...fields, units: [], assessmentAreas: [], classes: Array.from({ length: fields.classCount }, (_, i) => ({ id: this.createId(), name: `${i + 1}반` })), progress: [], exams: [], questionIdeas: [], students: [], scores: [] }); data.selectedCourseId = id;
+      semester.courses.push({ id, ...fields, units: [], assessmentAreas: [], classes: Array.from({ length: fields.classCount }, (_, i) => ({ id: this.createId(), name: `${i + 1}반` })), progress: [], exams: [], questionIdeas: [], students: [], scores: [], materialLinks: [] }); data.selectedCourseId = id;
       return this.store.save(data);
     }
     edit(semesterId, id, input, confirmReduction = () => false) {

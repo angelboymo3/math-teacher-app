@@ -18,7 +18,7 @@ module.exports = async ({ ev, check, shot, call, pause }) => {
     for (let i=0;i<3;i++) { const deleting=ev(`el('performance-table').querySelector('button').click()`); await pause(100); await call('Page.handleJavaScriptDialog',{accept:true}); await deleting; }
     await reload(); await check(`c().students.length===0 && c().scores.length===0`,width+' 삭제 후 재방문에도 비어 있음');
     for (const version of [1,2,3,4,5,6]) for (const blank of [true,false]) {
-      await ev(`window.d=${blank || version===1} ? PuliStorage.empty() : PuliStorage.example();d.version=${version};for(const s of d.semesters)for(const c of s.courses){c.students=[];c.scores=[];if(d.version<6){delete c.students;delete c.scores;}if(d.version<4)for(const k of ['classes','progress','exams','questionIdeas'])delete c[k];if(d.version<3)delete c.assessmentAreas;}await inject(d);`);
+      await ev(`window.d=${blank || version===1} ? PuliStorage.empty() : PuliStorage.example();d.version=${version};for(const s of d.semesters)for(const c of s.courses){c.students=[];c.scores=[];if(d.version<7)delete c.materialLinks;if(d.version<6){delete c.students;delete c.scores;}if(d.version<4)for(const k of ['classes','progress','exams','questionIdeas'])delete c[k];if(d.version<3)delete c.assessmentAreas;}await inject(d);`);
       await check(`el('restore-dialog').open`, width+' 버전 '+version+' 가져오기 확인창');
       await ev(`click('confirm-restore')`); await reload();
       await check(`PuliStorage.workspace.data.semesters.every(s=>s.courses.every(c=>!c.students.length&&!c.scores.length))`,width+' 버전 '+version+(blank?' 빈 백업':' 과목 백업')+' 예시 추가 없음');

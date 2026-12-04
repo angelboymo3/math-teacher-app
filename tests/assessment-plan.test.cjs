@@ -20,7 +20,7 @@ function legacy() {
   value.semesters.push({ id: 'virtual-semester', name: '가상 학기', courses: [
     { id: 'virtual-course', name: '가상 과목', grade: '2학년', classCount: 2, units: [] }
   ] });
-  for (const key of ['assessmentAreas', 'classes', 'progress', 'exams', 'questionIdeas', 'students', 'scores']) delete value.semesters[0].courses[0][key];
+  for (const key of ['assessmentAreas', 'classes', 'progress', 'exams', 'questionIdeas', 'students', 'scores', 'materialLinks']) delete value.semesters[0].courses[0][key];
   return value;
 }
 test('v1/v2 load, export and import preserve content and original bytes until explicit save', () => {
@@ -28,10 +28,10 @@ test('v1/v2 load, export and import preserve content and original bytes until ex
     const original = JSON.stringify(value, null, 2), s = setup(value);
     assert.equal(s.writes(), 0); assert.equal(s.raw(), original);
     const upgraded = parse(original);
-    assert.equal(upgraded.version, 6);
+    assert.equal(upgraded.version, 7);
     assert.deepEqual(s.store.data, upgraded);
     const restoredOldShape = structuredClone(upgraded); restoredOldShape.version = value.version;
-    for (const semester of restoredOldShape.semesters) for (const c of semester.courses) for (const key of ['assessmentAreas', 'classes', 'progress', 'exams', 'questionIdeas', 'students', 'scores']) delete c[key];
+    for (const semester of restoredOldShape.semesters) for (const c of semester.courses) for (const key of ['assessmentAreas', 'classes', 'progress', 'exams', 'questionIdeas', 'students', 'scores', 'materialLinks']) delete c[key];
     assert.deepEqual(restoredOldShape, value);
     assert.deepEqual(parse(JSON.stringify(validate(s.store.data))), upgraded);
     assert.equal(s.raw(), original); assert.equal(s.writes(), 0);

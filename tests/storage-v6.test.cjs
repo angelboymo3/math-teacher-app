@@ -13,7 +13,7 @@ function fixture() {
 function legacy(version) {
   const d = version === 1 ? empty() : fixture(); d.version = version;
   for (const s of d.semesters) for (const c of s.courses) {
-    delete c.students; delete c.scores;
+    delete c.materialLinks; delete c.students; delete c.scores;
     if (version < 4) for (const key of ['classes','progress','exams','questionIdeas']) delete c[key];
     else c.exams = [{id:'old-exam',name:'가상 시험',date:'',unitIds:[],...(version >= 5 ? {rangeNote:'가상 범위'} : {})}];
     if (version < 3) delete c.assessmentAreas;
@@ -29,7 +29,7 @@ test('v1–5 opening/export never writes; restore preserves all old fields and a
   for (const version of [1,2,3,4,5]) {
     const d = legacy(version), before = structuredClone(d), s = setup(d), raw = s.raw();
     const exported = parse(JSON.stringify(s.store.data));
-    assert.equal(exported.version,6); assert.equal(s.raw(),raw); assert.equal(s.writes(),0); assert.deepEqual(d,before);
+    assert.equal(exported.version,7); assert.equal(s.raw(),raw); assert.equal(s.writes(),0); assert.deepEqual(d,before);
     if (version > 1) {
       const c = course(exported); assert.deepEqual(c.students,[]); assert.deepEqual(c.scores,[]);
       for (const [key,value] of Object.entries(course(d))) {

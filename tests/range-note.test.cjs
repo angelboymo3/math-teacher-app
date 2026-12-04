@@ -11,14 +11,14 @@ test('v1–4 migrate in memory and export without overwriting; explicit restore 
   for (const version of [1, 2, 3, 4]) {
     const d = version === 1 ? empty() : example(); d.version = version;
     if (version > 1) {
-      const c = course(d); delete c.students; delete c.scores;
-      if (version < 4) for (const key of ['classes', 'progress', 'exams', 'questionIdeas', 'students', 'scores']) delete c[key];
+      const c = course(d); delete c.materialLinks; delete c.students; delete c.scores;
+      if (version < 4) for (const key of ['classes', 'progress', 'exams', 'questionIdeas', 'students', 'scores', 'materialLinks']) delete c[key];
       else c.exams = [{id:'old-exam', name:'가상 시험', date:'', unitIds:[c.units[0].id]}];
       if (version === 2) delete c.assessmentAreas;
     }
     const original = JSON.stringify(d), s = setup(d), raw = s.raw();
     const exported = parse(JSON.stringify(s.store.data));
-    assert.equal(exported.version, 6); assert.equal(s.raw(), raw); assert.equal(s.writes(), 0);
+    assert.equal(exported.version, 7); assert.equal(s.raw(), raw); assert.equal(s.writes(), 0);
     assert.equal(JSON.stringify(d), original);
     if (version === 4) assert.equal(course(exported).exams[0].rangeNote, '');
     else if (version > 1) assert.deepEqual(course(exported).exams, []);

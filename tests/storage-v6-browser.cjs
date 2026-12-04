@@ -27,14 +27,14 @@ module.exports=async({ev,check,shot,call,pause,profile})=>{
     saving=ev(`click('save-course')`);await pause(150);await call('Page.handleJavaScriptDialog',{accept:true});await saving;
     await check(`c().students.length===1 && c().scores.length===1 && c().scores[0].score===15.5 && c().classes.length===2`,width+' native confirmed reduction');
     for(const version of [1,2,3,4,5,6]){
-      const d=await ev(`(()=>{const d=${version}===1?PuliStorage.empty():PuliStorage.example();d.version=${version};for(const s of d.semesters)for(const c of s.courses){if(d.version<6){delete c.students;delete c.scores;}if(d.version<4)for(const k of ['classes','progress','exams','questionIdeas'])delete c[k];if(d.version<3)delete c.assessmentAreas;}return d;})()`);
+      const d=await ev(`(()=>{const d=${version}===1?PuliStorage.empty():PuliStorage.example();d.version=${version};for(const s of d.semesters)for(const c of s.courses){if(d.version<7)delete c.materialLinks;if(d.version<6){delete c.students;delete c.scores;}if(d.version<4)for(const k of ['classes','progress','exams','questionIdeas'])delete c[k];if(d.version<3)delete c.assessmentAreas;}return d;})()`);
       await ev(`localStorage.setItem(PuliStorage.KEY,${JSON.stringify(JSON.stringify(d,null,2))});PuliStorage.workspace.load();window.before=raw()`);
       const folder=path.join(profile,`v6-${width}-${version}`);fs.mkdirSync(folder);await call('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:folder});await ev(`click('export-backup')`);
       let file;for(let i=0;i<40;i++){file=fs.readdirSync(folder).find(f=>f.endsWith('.json'));if(file)break;await pause(100);}assert.ok(file);
-      const backup=JSON.parse(fs.readFileSync(path.join(folder,file),'utf8'));assert.equal(backup.version,6);
+      const backup=JSON.parse(fs.readFileSync(path.join(folder,file),'utf8'));assert.equal(backup.version,7);
       await check(`raw()===before`,width+` v${version} opening/export preserves bytes`);
       await ev(`await inject(${JSON.stringify(d)});click('cancel-restore')`);await check('raw()===before',width+` v${version} restore cancel`);
-      await ev(`await inject(${JSON.stringify(d)});click('confirm-restore')`);await check('PuliStorage.workspace.data.version===6',width+` v${version} restore confirmed`);
+      await ev(`await inject(${JSON.stringify(d)});click('confirm-restore')`);await check('PuliStorage.workspace.data.version===7',width+` v${version} restore confirmed`);
     }
     await ev(`seed();window.backup=JSON.parse(raw());await inject(PuliStorage.empty());click('confirm-restore');await inject(backup);click('confirm-restore')`);
     await check(`JSON.stringify(PuliStorage.workspace.data)===JSON.stringify(backup) && c().scores[1].score===0`,width+' populated v6 replacement roundtrip');

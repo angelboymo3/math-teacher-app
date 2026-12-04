@@ -13,6 +13,7 @@ function legacy(version, blank = false) {
   const d = blank || version === 1 ? empty() : example(); d.version = version;
   for (const s of d.semesters) for (const c of s.courses) {
     c.students = []; c.scores = [];
+    if (version < 7) delete c.materialLinks;
     if (version < 6) { delete c.students; delete c.scores; }
     if (version < 4) for (const key of ['classes', 'progress', 'exams', 'questionIdeas']) delete c[key];
     if (version < 3) delete c.assessmentAreas;

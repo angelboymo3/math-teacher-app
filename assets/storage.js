@@ -5,13 +5,13 @@
   class StorageError extends Error {
     constructor(code, message) { super(message); this.code = code; }
   }
-  const empty = () => ({ format: 'puli-process-backup', version: 6, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
+  const empty = () => ({ format: 'puli-process-backup', version: 7, selectedSemesterId: null, selectedCourseId: null, semesters: [] });
   function example() {
     return { ...empty(), selectedSemesterId: 'example-semester', selectedCourseId: 'example-course', semesters: [
       { id: 'example-semester', name: '예시 학기', courses: [
         { id: 'example-course', name: '공통수학2 (예시)', grade: '1학년', classCount: 3,
           classes: Array.from({ length: 3 }, (_, i) => ({ id: 'example-class-' + i, name: `${i + 1}반` })),
-          progress: [], exams: [], questionIdeas: [],
+          progress: [], exams: [], questionIdeas: [], materialLinks: [],
           // 첫 방문에만 만드는 가상 학생과 점수. 빈칸은 점수 항목을 만들지 않는다.
           students: [1, 2, 3].map(n => ({ id: 'example-student-' + n, classId: 'example-class-0', name: `학생${n}` })),
           scores: [
@@ -47,7 +47,7 @@
     if (!value || typeof value !== 'object' || Array.isArray(value) || value.format !== 'puli-process-backup') {
       throw new StorageError('format', '수학 쌤그리드 (SsamGrid) 백업 파일이 아닙니다. 이 앱에서 내보낸 JSON 파일을 선택해 주세요.');
     }
-    if (![1, 2, 3, 4, 5, 6].includes(value.version)) throw new StorageError('version', '이 버전의 앱에서 지원하지 않는 백업입니다. 파일을 만든 앱 버전을 확인해 주세요.');
+    if (![1, 2, 3, 4, 5, 6, 7].includes(value.version)) throw new StorageError('version', '이 버전의 앱에서 지원하지 않는 백업입니다. 파일을 만든 앱 버전을 확인해 주세요.');
     objectWith(value, Object.keys(empty()));
     list(value.semesters);
     if (value.version === 1) {
@@ -77,7 +77,7 @@
       uniqueId(semester.id); uniqueName(semester.name, semesterNames); list(semester.courses);
       const courseNames = new Set();
       const courses = semester.courses.map(course => {
-        objectWith(course, ['id', 'name', 'grade', 'classCount', 'units', ...(value.version >= 3 ? ['assessmentAreas'] : []), ...(value.version >= 4 ? ['classes', 'progress', 'exams', 'questionIdeas'] : []), ...(value.version >= 6 ? ['students', 'scores'] : [])]);
+        objectWith(course, ['id', 'name', 'grade', 'classCount', 'units', ...(value.version >= 3 ? ['assessmentAreas'] : []), ...(value.version >= 4 ? ['classes', 'progress', 'exams', 'questionIdeas'] : []), ...(value.version >= 6 ? ['students', 'scores'] : []), ...(value.version >= 7 ? ['materialLinks'] : [])]);
         uniqueId(course.id); uniqueName(course.name, courseNames); text(course.grade);
         if (!Number.isSafeInteger(course.classCount) || course.classCount < 1) invalid('학급 수는 1 이상의 정수여야 합니다.');
         list(course.units);
@@ -163,7 +163,27 @@
           if (typeof item.score !== 'number' || !Number.isFinite(item.score) || item.score < 0 || item.score > area.maxScore) invalid('점수는 0 이상 해당 평가영역 만점 이하의 유한한 숫자여야 합니다.');
           return { ...item };
         });
-        return { id: course.id, name: course.name, grade: course.grade, classCount: classes.length, units, assessmentAreas, classes, progress, exams, questionIdeas, students, scores };
+        const sourceLinks = value.version >= 7 ? course.materialLinks : [];
+        list(sourceLinks);
+        const materialLinks = sourceLinks.map(item => {
+          objectWith(item, ['id', 'title', 'url', 'unitId', 'memo']);
+          uniqueId(item.id);
+          function trimmed(value, limit, required, label) {
+            if (typeof value !== 'string') invalid(`${label}는 글자로 입력해 주세요.`);
+            const result = value.trim();
+            if ((required && !result) || [...result].length > limit) invalid(`${label}는 ${limit}자 이내로 입력해 주세요.`);
+            return result;
+          }
+          const title = trimmed(item.title, 100, true, '자료 제목');
+          const url = trimmed(item.url, 2048, true, '자료 주소');
+          const memo = trimmed(item.memo, 500, false, '자료 메모');
+          if (!url.startsWith('https://') || /[\s\\\u0000-\u001f\u007f]/u.test(url)) invalid('자료 주소는 올바른 https:// 주소여야 합니다.');
+          try { const parsed = new URL(url); if (parsed.protocol !== 'https:' || !parsed.hostname) invalid(); }
+          catch { invalid('자료 주소는 올바른 https:// 주소여야 합니다.'); }
+          if (item.unitId !== null && !unitIds.has(item.unitId)) invalid('자료는 같은 과목의 단원 번호에 연결하거나 미연결(null)로 지정해 주세요.');
+          return { id: item.id, title, url, unitId: item.unitId, memo };
+        });
+        return { id: course.id, name: course.name, grade: course.grade, classCount: classes.length, units, assessmentAreas, classes, progress, exams, questionIdeas, students, scores, materialLinks };
       });
       return { id: semester.id, name: semester.name, courses };
     });

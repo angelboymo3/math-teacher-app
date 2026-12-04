@@ -81,7 +81,7 @@ module.exports = async ({ ev, check, shot, call, pause }) => {
     await ev(`for(let i=0;i<3;i++){rowAction(0,'delete');click('confirm-assessment-delete')}`); await reload();
     await check(`areas().length===0 && el('assessment-list').children.length===0 && !el('assessment-empty').hidden`, width+' deleted examples never regenerate');
     // A saved v3 course without areas is not seeded on load or backup import.
-    await ev(`window.older=PuliStorage.example();older.version=3;for(const key of ['classes','progress','exams','questionIdeas', 'students', 'scores'])delete older.semesters[0].courses[0][key];older.semesters[0].courses[0].assessmentAreas=[];localStorage.setItem(PuliStorage.KEY,JSON.stringify(older))`); await reload();
+    await ev(`window.older=PuliStorage.example();older.version=3;for(const key of ['classes','progress','exams','questionIdeas', 'students', 'scores', 'materialLinks'])delete older.semesters[0].courses[0][key];older.semesters[0].courses[0].assessmentAreas=[];localStorage.setItem(PuliStorage.KEY,JSON.stringify(older))`); await reload();
     await check(`areas().length===0`, width+' existing v3 never gains example areas');
     await ev(`window.before=raw();await inject(JSON.parse(raw()));click('confirm-restore')`);
     await check(`areas().length===0 && JSON.stringify(PuliStorage.parse(raw()))===JSON.stringify(PuliStorage.parse(before))`, width+' import never adds examples');
