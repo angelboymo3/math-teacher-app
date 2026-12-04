@@ -56,7 +56,7 @@
     const deleting = action === 'delete';
     el('assessment-form').hidden = deleting; el('assessment-delete').hidden = !deleting;
     el('assessment-dialog-title').textContent = deleting ? '평가영역을 삭제할까요?' : area ? '평가영역 수정' : '영역 추가';
-    if (deleting) el('assessment-delete-summary').textContent = `“${area.name}” 평가영역을 삭제합니다. 연결 단원 정보도 함께 지워지며, 단원 자체는 남습니다. 삭제한 내용은 되돌릴 수 없습니다.`;
+    if (deleting) el('assessment-delete-summary').textContent = `“${area.name}” 평가영역과 점수 ${course.scores.filter(item => item.assessmentAreaId === area.id).length}칸(0점 포함)을 삭제합니다. 연결 단원 정보도 함께 지워지며, 단원 자체는 남습니다. 삭제한 내용은 되돌릴 수 없습니다.`;
     else for (const field of fields) el(`assessment-${field}`).value = area?.[field] ?? '';
     dialog.showModal(); el(deleting ? 'cancel-assessment-delete' : 'assessment-name').focus();
   }

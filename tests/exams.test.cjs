@@ -12,7 +12,7 @@ test('calendar rejects impossible dates and accepts real leap days and unknown d
 test('unknown date/range, multiple units in course order, date sorting and editing',()=>{
  const s=setup();s.e.add(sid,cid,{name:' 미정 ',date:'',unitIds:[]});s.e.add(sid,cid,{name:'늦은 시험',date:'2026-12-20',unitIds:[u+2,u+0]});s.e.add(sid,cid,{name:'이른 시험',date:'2026-12-01',unitIds:[]});
  assert.deepEqual(sorted(course(s)).map(e=>e.name),['이른 시험','늦은 시험','미정']);assert.deepEqual(course(s).exams[1].unitIds,[u+0,u+2]);
- s.e.edit(sid,cid,'exam-1',{name:'수정',date:'2026-11-01',unitIds:[u+1]});assert.equal(sorted(course(s))[0].name,'수정');assert.equal(s.store.data.version, 5);
+ s.e.edit(sid,cid,'exam-1',{name:'수정',date:'2026-11-01',unitIds:[u+1]});assert.equal(sorted(course(s))[0].name,'수정');assert.equal(s.store.data.version, 6);
  assert.deepEqual(parse(s.raw()),s.store.load());
 });
 test('invalid input and failed add/edit/delete keep memory and stored data',()=>{

@@ -17,7 +17,7 @@ test('unit validation, stable ID and isolated edits',()=>{
  assert.throws(()=>s.units.edit(sid,cid,'virtual-unit','집합과 명제'));
  assert.throws(()=>s.units.edit(sid,'missing','virtual-unit','수정'));
  assert.throws(()=>s.units.remove(sid,cid,'missing'));
- assert.equal(s.store.data.version, 5);
+ assert.equal(s.store.data.version, 6);
 });
 test('remove cleans only matching links and retains areas and other courses',()=>{
  const d=example(), c=d.semesters[0].courses[0];c.assessmentAreas[0].unitIds=['example-unit-0','example-unit-1'];c.assessmentAreas[1].unitIds=['example-unit-0'];
@@ -32,9 +32,9 @@ test('every failed mutation retains stored and in-memory data',()=>{
 });
 test('v1/v2/v3 opening never writes; old long names remain readable',()=>{
  for(const version of [1,2,3]){const d=version===1?empty():example();d.version=version;if(version===2)delete d.semesters[0].courses[0].assessmentAreas;
- if(version!==1)for(const key of ['classes','progress','exams','questionIdeas'])delete d.semesters[0].courses[0][key];
+ if(version!==1)for(const key of ['classes','progress','exams','questionIdeas', 'students', 'scores'])delete d.semesters[0].courses[0][key];
  if(version!==1)d.semesters[0].courses[0].units[0].name='가'.repeat(40);
- const s=setup(d);assert.equal(s.raw(),JSON.stringify(d));assert.equal(s.store.data.version, 5);
+ const s=setup(d);assert.equal(s.raw(),JSON.stringify(d));assert.equal(s.store.data.version, 6);
  if(version!==1){s.units.add(sid,cid,'가상 새 단원');assert.equal(course(s).units[0].name.length,40);}
  }
 });

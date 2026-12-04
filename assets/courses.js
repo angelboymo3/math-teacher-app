@@ -27,7 +27,7 @@
     add(semesterId, input) {
       const { data, semester } = this.draft(semesterId);
       const fields = this.fields(semester, input), id = this.createId();
-      semester.courses.push({ id, ...fields, units: [], assessmentAreas: [], classes: Array.from({ length: fields.classCount }, (_, i) => ({ id: this.createId(), name: `${i + 1}반` })), progress: [], exams: [], questionIdeas: [] }); data.selectedCourseId = id;
+      semester.courses.push({ id, ...fields, units: [], assessmentAreas: [], classes: Array.from({ length: fields.classCount }, (_, i) => ({ id: this.createId(), name: `${i + 1}반` })), progress: [], exams: [], questionIdeas: [], students: [], scores: [] }); data.selectedCourseId = id;
       return this.store.save(data);
     }
     edit(semesterId, id, input, confirmReduction = () => false) {
@@ -36,9 +36,13 @@
       if (fields.classCount < course.classes.length) {
         const removed = course.classes.slice(fields.classCount), ids = new Set(removed.map(item => item.id));
         const progressCount = course.progress.filter(item => ids.has(item.classId)).length;
-        if (!confirmReduction({ classes: removed, progressCount })) return null;
+        const studentIds = new Set(course.students.filter(item => ids.has(item.classId)).map(item => item.id));
+        const scoreCount = course.scores.filter(item => studentIds.has(item.studentId)).length;
+        if (!confirmReduction({ classes: removed, progressCount, studentCount: studentIds.size, scoreCount })) return null;
         course.classes = course.classes.slice(0, fields.classCount);
         course.progress = course.progress.filter(item => !ids.has(item.classId));
+        course.students = course.students.filter(item => !studentIds.has(item.id));
+        course.scores = course.scores.filter(item => !studentIds.has(item.studentId));
       }
       while (course.classes.length < fields.classCount) course.classes.push({ id: this.createId(), name: `${course.classes.length + 1}반` });
       Object.assign(course, fields);

@@ -1,6 +1,7 @@
 const fs=require('fs'), path=require('path');
 module.exports = async ({ev, check, call, pause}) => {
   async function shot(file,width) {
+    if(process.env.SKIP_SCREENSHOTS==='1')return;
     await ev('document.fonts.ready');
     const m=await call('Page.getLayoutMetrics');
     const result=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.ceil(m.cssContentSize.height),scale:1}});

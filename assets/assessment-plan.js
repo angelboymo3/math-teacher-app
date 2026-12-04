@@ -25,6 +25,7 @@
       const weight = numeric(input.weight), maxScore = numeric(input.maxScore);
       try { storage.weightTenths(weight); } catch (error) { fieldError('weight', error.message); }
       if (!Number.isSafeInteger(maxScore) || maxScore < 1) fieldError('maxScore', '만점은 1 이상의 정수로 입력해 주세요.');
+      if (existing && course.scores.some(item => item.assessmentAreaId === existing.id && item.score > maxScore)) fieldError('maxScore', '이미 입력된 점수보다 만점을 낮출 수 없습니다. 해당 영역의 점수를 먼저 확인해 주세요.');
       const achievementNotes = input.achievementNotes ?? existing?.achievementNotes ?? '';
       if (typeof achievementNotes !== 'string') fieldError('achievementNotes', '성취수준 메모는 글자로 입력해 주세요.');
       const unitIds = input.unitIds ?? existing?.unitIds ?? [];
@@ -55,6 +56,7 @@
       const { data, course } = this.draft(semesterId, courseId);
       this.find(course, id);
       course.assessmentAreas = course.assessmentAreas.filter(area => area.id !== id);
+      course.scores = course.scores.filter(item => item.assessmentAreaId !== id);
       return this.save(semesterId, courseId, data);
     }
     total(semesterId, courseId) {

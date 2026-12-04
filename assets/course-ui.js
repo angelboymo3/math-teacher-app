@@ -45,8 +45,8 @@
     const input = { name: byId('course-name').value, grade: byId('course-grade').value, classCount: byId('course-count').value };
     try {
       if (editingId) {
-        const saved = courses.edit(semesterId, editingId, input, ({ classes, progressCount }) => window.confirm(
-          `끝 반 ${classes.map(item => item.name).join(', ')}과 해당 반의 진도 ${progressCount}개를 삭제합니다. 계속할까요? 취소하면 과목 수정도 저장하지 않습니다.`
+        const saved = courses.edit(semesterId, editingId, input, ({ classes, progressCount, studentCount, scoreCount }) => window.confirm(
+          `끝 반 ${classes.map(item => item.name).join(', ')}과 해당 반의 진도 ${progressCount}개, 학생 ${studentCount}명, 점수 ${scoreCount}칸(0점 포함)을 삭제합니다. 계속할까요? 취소하면 과목 수정도 저장하지 않습니다.`
         ));
         if (!saved) return;
       } else courses.add(semesterId, input);

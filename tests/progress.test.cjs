@@ -11,7 +11,7 @@ test('progress defaults and independent cells, repeated save replaces pair',()=>
  const s=setup();assert.deepEqual(cell(course(s),cl+0,un+0),{classId:cl+0,unitId:un+0,status:'not_started',note:''});assert.equal(s.writes(),0);
  for(const [c,u] of [[0,0],[0,1],[1,0]])s.p.save(sid,cid,cl+c,un+u,'in_progress',c+':'+u);
  s.p.save(sid,cid,cl+0,un+0,'completed','완료');assert.equal(course(s).progress.length,3);assert.equal(cell(course(s),cl+0,un+1).note,'0:1');assert.equal(cell(course(s),cl+1,un+0).note,'1:0');
- assert.deepEqual(s.store.load(),parse(s.raw()));assert.equal(s.store.data.version, 5);
+ assert.deepEqual(s.store.load(),parse(s.raw()));assert.equal(s.store.data.version, 6);
 });
 test('invalid progress and failed storage preserve original data',()=>{
  const s=setup(),before=s.raw(),original=s.store.data;
