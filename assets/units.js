@@ -3,6 +3,7 @@
   // Keep all unit deletion cleanup together.
   function removeUnit(course, id) {
     if (!course.units.some(unit => unit.id === id)) throw new Error('단원을 찾을 수 없습니다.');
+    for (const link of course.materialLinks ?? []) if (link.unitId === id) link.unitId = null;
     course.units = course.units.filter(unit => unit.id !== id);
     for (const area of course.assessmentAreas) area.unitIds = area.unitIds.filter(unitId => unitId !== id);
     course.progress = course.progress.filter(item => item.unitId !== id);

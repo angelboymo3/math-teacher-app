@@ -43,6 +43,23 @@
     }
     return Math.round(value * 10);
   }
+  function validateMaterialLink(item, unitIds) {
+    function fail(message, field) { const error = new Error(message); error.field = field; throw error; }
+    function trimmed(value, limit, required, label, field) {
+      if (typeof value !== 'string') fail(`${label}는 글자로 입력해 주세요.`, field);
+      const result = value.trim();
+      if ((required && !result) || [...result].length > limit) fail(`${label}는 ${limit}자 이내로 입력해 주세요.`, field);
+      return result;
+    }
+    const title = trimmed(item.title, 100, true, '자료 제목', 'title');
+    const url = trimmed(item.url, 2048, true, '자료 주소', 'url');
+    const memo = trimmed(item.memo, 500, false, '자료 메모', 'memo');
+    if (!url.startsWith('https://') || /[\s\\\u0000-\u001f\u007f]/u.test(url)) fail('자료 주소는 올바른 https:// 주소여야 합니다.', 'url');
+    try { const parsed = new URL(url); if (parsed.protocol !== 'https:' || !parsed.hostname) fail(); }
+    catch { fail('자료 주소는 올바른 https:// 주소여야 합니다.', 'url'); }
+    if (item.unitId !== null && !unitIds.has(item.unitId)) fail('자료는 같은 과목의 단원 번호에 연결하거나 미연결(null)로 지정해 주세요.', 'unitId');
+    return { title, url, unitId: item.unitId, memo };
+  }
   function validate(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value) || value.format !== 'puli-process-backup') {
       throw new StorageError('format', '수학 쌤그리드 (SsamGrid) 백업 파일이 아닙니다. 이 앱에서 내보낸 JSON 파일을 선택해 주세요.');
@@ -168,20 +185,8 @@
         const materialLinks = sourceLinks.map(item => {
           objectWith(item, ['id', 'title', 'url', 'unitId', 'memo']);
           uniqueId(item.id);
-          function trimmed(value, limit, required, label) {
-            if (typeof value !== 'string') invalid(`${label}는 글자로 입력해 주세요.`);
-            const result = value.trim();
-            if ((required && !result) || [...result].length > limit) invalid(`${label}는 ${limit}자 이내로 입력해 주세요.`);
-            return result;
-          }
-          const title = trimmed(item.title, 100, true, '자료 제목');
-          const url = trimmed(item.url, 2048, true, '자료 주소');
-          const memo = trimmed(item.memo, 500, false, '자료 메모');
-          if (!url.startsWith('https://') || /[\s\\\u0000-\u001f\u007f]/u.test(url)) invalid('자료 주소는 올바른 https:// 주소여야 합니다.');
-          try { const parsed = new URL(url); if (parsed.protocol !== 'https:' || !parsed.hostname) invalid(); }
-          catch { invalid('자료 주소는 올바른 https:// 주소여야 합니다.'); }
-          if (item.unitId !== null && !unitIds.has(item.unitId)) invalid('자료는 같은 과목의 단원 번호에 연결하거나 미연결(null)로 지정해 주세요.');
-          return { id: item.id, title, url, unitId: item.unitId, memo };
+          try { return { id: item.id, ...validateMaterialLink(item, unitIds) }; }
+          catch (error) { invalid(error.message); }
         });
         return { id: course.id, name: course.name, grade: course.grade, classCount: classes.length, units, assessmentAreas, classes, progress, exams, questionIdeas, students, scores, materialLinks };
       });
@@ -256,7 +261,7 @@
   }
   // All UI modules use this single store; Store remains injectable for isolated tests.
   const workspace = new Store();
-  const api = { KEY, LIMIT, empty, example, validate, parse, counts, weightTenths, Store, workspace };
+  const api = { KEY, LIMIT, empty, example, validate, parse, counts, weightTenths, validateMaterialLink, Store, workspace };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PuliStorage = api;
 })(globalThis);
