@@ -18,7 +18,7 @@ module.exports=async ctx=>{
     await check("raw()===before && !el('restore-dialog').open",width+' 위험한 주소 가져오기 거절');
     await call('Page.reload');await pause(300);
     await check("PuliStorage.workspace.data.semesters[0].courses[0].materialLinks.length===2",width+' 재열기 링크 보존');
-    for(const tab of ['assessment-plan','performance','materials','exams','records']){
+    for(const tab of ['assessment-plan','performance','materials','exams']){
       await ev(`document.getElementById('tab-${tab}').click()`);
       await check(`!document.getElementById('${tab}').hidden && document.documentElement.scrollWidth<=innerWidth`,width+' '+tab+' 화면 정상');
     }

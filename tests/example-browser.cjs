@@ -11,7 +11,7 @@ module.exports = async ({ ev, check, shot, call, pause }) => {
     await check(`document.documentElement.scrollWidth<=innerWidth`, width+' 화면 가로 넘침 없음');
     await shot('screenshots/22-after-example-'+(width===360?'360':'desktop')+'.png', width);
     await ev("el('performance').scrollIntoView()"); await pause(50);
-    require('node:fs').writeFileSync(require('node:path').join(__dirname,'../screenshots/22-grid-example-'+width+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    if(process.env.SKIP_SCREENSHOTS!=='1') require('node:fs').writeFileSync(require('node:path').join(__dirname,'../screenshots/22-grid-example-'+width+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'));
     await ev(`el('performance-class').selectedIndex=1;el('performance-class').dispatchEvent(new Event('change'))`);
     await check(`inputs().length===0 && !el('performance-empty').hidden`, width+' 2반은 비어 있음');
     await ev(`el('performance-class').selectedIndex=0;el('performance-class').dispatchEvent(new Event('change'))`);

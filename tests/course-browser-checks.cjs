@@ -22,7 +22,7 @@ module.exports = async ({ ev, check, shot, call, pause }) => {
   await check(`raw()===before && el('course-select').value===second`, 'failed selection reverts');
   await ev(`choose('example-course')`); await reload();
   await check(`el('course-select').value==='example-course'`, 'reload retains course selection');
-  for (const tab of ['assessment-plan','performance','materials','exams','records']) {
+  for (const tab of ['assessment-plan','performance','materials','exams']) {
     await ev(`click('tab-${tab}')`);
     await check(`!el('${tab}').hidden && el('${tab}').querySelector('.course-tab-context').textContent.includes('공통수학2 (예시)')`, 'selected course in '+tab);
   }

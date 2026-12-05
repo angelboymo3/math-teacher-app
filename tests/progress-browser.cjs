@@ -3,10 +3,11 @@ const fs=require('fs'),path=require('path');
 module.exports=async({ev,check,shot,call,pause,profile})=>{
 const helpers="window.el=id=>document.getElementById(id);window.click=id=>el(id).click();window.raw=()=>localStorage.getItem(PuliStorage.KEY);window.c=()=>PuliStorage.workspace.data.semesters[0].courses[0];window.cell=(i=0)=>el('progress-table').querySelectorAll('button')[i];";
 await ev(helpers);
-async function capture(name,width){await ev('document.fonts.ready');const m=await call('Page.getLayoutMetrics');const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.ceil(m.cssContentSize.height),scale:1}});fs.writeFileSync(path.join(__dirname,'..','screenshots','17-'+name+'-'+(width===360?'360':'desktop')+'.png'),Buffer.from(r.data,'base64'));}
+async function capture(name,width){if(process.env.SKIP_SCREENSHOTS==='1')return;await ev('document.fonts.ready');const m=await call('Page.getLayoutMetrics');const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.ceil(m.cssContentSize.height),scale:1}});fs.writeFileSync(path.join(__dirname,'..','screenshots','17-'+name+'-'+(width===360?'360':'desktop')+'.png'),Buffer.from(r.data,'base64'));}
 for(const width of [1280,360]){
  await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});
  await ev("PuliStorage.workspace.save(PuliStorage.example());click('tab-exams');window.before=raw();cell().click();el('progress-note').value='취소 초안';click('cancel-progress')");
+ await pause(100);
  await check("raw()===before && document.activeElement===cell() && cell().textContent==='미시작'",width+' cancel and defaults');
  await pause(100);await ev("cell().focus()");
  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:'\r'});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});

@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path');
 module.exports=async({ev,check,call,pause})=>{
  const helpers=`window.el=id=>document.getElementById(id);window.click=id=>el(id).click();window.raw=()=>localStorage.getItem(PuliStorage.KEY);window.c=()=>PuliStorage.workspace.data.semesters[0].courses[0];window.action=(i,a)=>el('unit-list').children[i].querySelector('[data-action="'+a+'"]').click();window.fill=name=>el('unit-name').value=name;`;
  async function reload(){await call('Page.reload');await pause(300);await ev(helpers);}
- async function shot(label,width){await ev('document.fonts.ready');await ev('scrollTo(0,0)');const m=await call('Page.getLayoutMetrics');const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.ceil(m.cssContentSize.height),scale:1}});fs.writeFileSync(path.join(__dirname,'..','screenshots',`15-${label}-${width===360?'360':'desktop'}.png`),Buffer.from(r.data,'base64'));}
+ async function shot(label,width){if(process.env.SKIP_SCREENSHOTS==='1')return;await ev('document.fonts.ready');await ev('scrollTo(0,0)');const m=await call('Page.getLayoutMetrics');const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:Math.ceil(m.cssContentSize.height),scale:1}});fs.writeFileSync(path.join(__dirname,'..','screenshots',`15-${label}-${width===360?'360':'desktop'}.png`),Buffer.from(r.data,'base64'));}
  await ev(helpers);
  for(const width of [1280,360]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:1100,deviceScaleFactor:1,mobile:false});

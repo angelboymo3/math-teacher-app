@@ -4,7 +4,7 @@
 
 ## 첫 버전
 
-평가 계획 / 수행평가 / 수업자료 / 정기고사 / 세특 기록의 5개 탭과 빈 화면을 제공합니다. 탭을 클릭하거나 키보드 방향키, Home, End로 이동할 수 있습니다. 주소 끝에 선택한 탭이 남아 새로고침·뒤로 가기에도 사용할 수 있습니다.
+평가 계획 / 수행평가 / 수업자료 / 정기고사의 4개 탭과 빈 화면을 제공합니다. 탭을 클릭하거나 키보드 방향키, Home, End로 이동할 수 있습니다. 주소 끝에 선택한 탭이 남아 새로고침·뒤로 가기에도 사용할 수 있습니다.
 
 현재는 **수업자료 1단계 — 저장 구조 버전 7 준비**까지 제공합니다. 기존 평가 계획·정기고사·수행평가 화면을 유지하고, 과목마다 수업자료 링크 목록을 저장할 수 있도록 준비했습니다. 수업자료 화면은 아직 비어 있으며 새 화면은 추가하지 않았습니다.
 
@@ -73,7 +73,7 @@
 
 ## 구성과 확인 항목
 
-- `index.html`: 5개 탭, 빈 화면, JavaScript 비활성 안내
+- `index.html`: 4개 탭, 빈 화면, JavaScript 비활성 안내
 - `assets/`: 스타일, 탭 이동, 저장·검사(`storage.js`), 백업 화면(`backup.js`), 학기 처리(`semesters.js`), 학기 화면(`semester-ui.js`), 과목 처리(`courses.js`), 과목 화면(`course-ui.js`)
 - `screenshots/01-first-version.png`: 첫 화면 캡처
 - `screenshots/03-before-storage.png`: 저장·백업 추가 전 화면
@@ -84,7 +84,7 @@
 
 컴퓨터와 너비 360px 모바일 화면, 백업 내보내기·복원·취소, 실제 학기·과목 수, 잘못된 파일, 저장 공간 부족, 저장 차단, 손상된 저장 내용, 저장 직전 원본 비교를 확인합니다. JavaScript가 꺼져 있으면 백업 버튼은 비활성화됩니다.
 
-과목은 선택한 학기의 **과목 관리**에서 만들기·수정·삭제합니다. 과목명과 학년은 앞뒤 공백을 제거하며 빈 값은 저장하지 않습니다. 학급 수는 1 이상의 정수여야 합니다. 같은 학기 안에서는 과목 이름이 중복될 수 없으며 다른 학기에는 같은 이름을 쓸 수 있습니다. 입력은 **저장**으로 확정하고 취소하면 기존 내용을 유지합니다. 삭제는 확인 창을 거치며 남은 첫 과목을 선택합니다. 목록에서 선택하면 바로 저장되고 5개 탭에 선택한 과목 이름이 표시됩니다. 저장에 실패하면 초안과 기존 자료를 유지합니다.
+과목은 선택한 학기의 **과목 관리**에서 만들기·수정·삭제합니다. 과목명과 학년은 앞뒤 공백을 제거하며 빈 값은 저장하지 않습니다. 학급 수는 1 이상의 정수여야 합니다. 같은 학기 안에서는 과목 이름이 중복될 수 없으며 다른 학기에는 같은 이름을 쓸 수 있습니다. 입력은 **저장**으로 확정하고 취소하면 기존 내용을 유지합니다. 삭제는 확인 창을 거치며 남은 첫 과목을 선택합니다. 목록에서 선택하면 바로 저장되고 4개 탭에 선택한 과목 이름이 표시됩니다. 저장에 실패하면 초안과 기존 자료를 유지합니다.
 
 수정 전후 캡처는 screenshots/12-before-courses-desktop.png, 12-before-courses-360.png, 12-after-courses-desktop.png, 12-after-courses-360.png입니다. 12-form, 12-confirm, 12-empty, 12-long-name으로 시작하는 캡처는 입력창·확인창·빈 상태·긴 이름 점검용입니다. CHECKLIST는 수정하지 않았습니다.
 
@@ -92,7 +92,7 @@
 
 Windows에 Chrome이 설치되어 있다면 `node tests/semesters-browser.cjs after`로 브라우저 검사를 재현할 수 있습니다. 독립된 임시 프로필과 localhost 서버(4187번)를 사용하고 종료하며, 수정 후 캡처를 다시 저장합니다. 다른 경로에 Chrome이 설치된 경우 `CHROME_PATH`로 실행 파일을 지정합니다. 브라우저 검사 20개는 실제 파일 다운로드·복원, 입력 취소, 중복·빈 이름, 저장 실패 시 초안·선택 유지, 삭제 확인과 빈 상태, 컴퓨터·360px 화면을 포함합니다. 임시 점검 이미지는 `.semester-*.png` 이름으로 프로젝트 폴더에 생성되며 제출용 캡처와 구분합니다.
 
-과목 브라우저 검사는 `node tests/semesters-browser.cjs courses-after`로 실행합니다. 예시 최초 제공, 5개 탭 표시, 중복·빈 값·잘못된 학급 수, 저장 실패, 긴 이름, 360px 세로 입력, 삭제 확인, 새로고침, 학기별 분리와 백업 복원을 확인합니다. `SKIP_SCREENSHOTS=1` 환경 변수를 설정하면 캡처를 덮어쓰지 않습니다.
+과목 브라우저 검사는 `node tests/semesters-browser.cjs courses-after`로 실행합니다. 예시 최초 제공, 4개 탭 표시, 중복·빈 값·잘못된 학급 수, 저장 실패, 긴 이름, 360px 세로 입력, 삭제 확인, 새로고침, 학기별 분리와 백업 복원을 확인합니다. `SKIP_SCREENSHOTS=1` 환경 변수를 설정하면 캡처를 덮어쓰지 않습니다.
 
 ## 버전 4의 과목 자료
 
@@ -111,7 +111,7 @@ Windows에 Chrome이 설치되어 있다면 `node tests/semesters-browser.cjs af
 
 진도는 같은 과목의 반·단원 조합당 하나만 허용하며 상태는 `not_started`, `in_progress`, `completed` 중 하나입니다. 메모는 최대 200자입니다. 시험의 단원 번호도 같은 과목에 있어야 하고 중복될 수 없습니다. 반·시험·문항 아이디어의 번호는 기존 학기·과목·단원·평가영역 번호와도 중복되지 않아야 합니다. 단원을 삭제하면 연결된 진도와 시험 단원 연결을 함께 정리합니다.
 
-버전 4 화면 확인: `node tests/semesters-browser.cjs v4-after`. 컴퓨터·360px에서 실제 학급 감소 확인/취소, 증가, JSON 다운로드·전체 교체·취소, 새로고침, 5개 탭을 확인합니다. 이전 버전 1·2·3의 실제 백업 다운로드와 복원은 `node tests/semesters-browser.cjs assessment-after`로 확인합니다. 수정 전후 캡처는 `screenshots/16-before-storage-v4-desktop.png`, `16-before-storage-v4-360.png`, `16-after-storage-v4-desktop.png`, `16-after-storage-v4-360.png`입니다.
+버전 4 화면 확인: `node tests/semesters-browser.cjs v4-after`. 컴퓨터·360px에서 실제 학급 감소 확인/취소, 증가, JSON 다운로드·전체 교체·취소, 새로고침, 4개 탭을 확인합니다. 이전 버전 1·2·3의 실제 백업 다운로드와 복원은 `node tests/semesters-browser.cjs assessment-after`로 확인합니다. 수정 전후 캡처는 `screenshots/16-before-storage-v4-desktop.png`, `16-before-storage-v4-360.png`, `16-after-storage-v4-desktop.png`, `16-after-storage-v4-360.png`입니다.
 
 ## 버전 7 수업자료 저장 구조
 
@@ -128,3 +128,5 @@ Windows에 Chrome이 설치되어 있다면 `node tests/semesters-browser.cjs af
 링크 `id`는 다른 고유 번호와 중복될 수 없습니다. `unitId`는 같은 과목에 실제로 존재하는 단원 번호이며 미연결은 `null`입니다. 제목과 주소가 같아도 서로 다른 고유 번호를 가진 링크는 허용합니다. 저장 키·백업 이름·전체 교체 확인은 유지합니다.
 
 브라우저 검사: `node tests/semesters-browser.cjs v7-after`. 버전 1~6 원본 보존과 복원 취소·확정, 버전 7 실제 JSON 다운로드·전체 교체 왕복, 위험한 주소 거절, 재열기와 컴퓨터·360px의 모든 탭을 확인합니다. 수정 전후 캡처는 `screenshots/23-before-material-links-*.png`, `23-after-material-links-*.png`입니다.
+
+탭 이동 검사: `SKIP_SCREENSHOTS=1`을 설정하고 `node tests/semesters-browser.cjs tabs-after`를 실행합니다. 컴퓨터·360px의 4개 탭, 방향키·Home·End, 새로고침·뒤로/앞으로 이동, 이전 `#records` 주소의 첫 탭 전환과 저장 원본 유지를 확인합니다. 수정 전후 캡처는 `screenshots/24-before-tabs-5-{desktop|360}.png`, `screenshots/24-after-tabs-4-{desktop|360}.png`입니다.

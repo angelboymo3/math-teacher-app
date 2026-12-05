@@ -21,7 +21,7 @@ module.exports = async ({ev,check,shot,call,pause,profile}) => {
     await check('raw()===before',width+' populated lists survive actual backup replacement');
     await call('Page.reload');await pause(300);await ev(helpers);
     await check(`c().exams.length===1 && c().questionIdeas.length===1`,width+' reload retains new lists');
-    for(const tab of ['assessment-plan','performance','materials','exams','records']) {
+    for(const tab of ['assessment-plan','performance','materials','exams']) {
       await ev(`click('tab-${tab}')`);await check(`!el('${tab}').hidden && document.documentElement.scrollWidth<=innerWidth`,width+' '+tab+' fits');
     }
     await ev(`PuliStorage.workspace.save(PuliStorage.example());click('tab-assessment-plan')`);

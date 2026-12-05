@@ -40,7 +40,7 @@ module.exports=async({ev,check,shot,call,pause,profile})=>{
     await check(`JSON.stringify(PuliStorage.workspace.data)===JSON.stringify(backup) && c().scores[1].score===0`,width+' populated v6 replacement roundtrip');
     await call('Page.reload');await pause(300);await ev(helpers);
     await check(`c().scores[0].score===15.5 && c().scores[1].score===0`,width+' reload preserves scores');
-    for(const tab of ['assessment-plan','performance','materials','exams','records']){await ev(`click('tab-${tab}')`);await check(`!el('${tab}').hidden && document.documentElement.scrollWidth<=innerWidth`,width+' '+tab+' fits');}
+    for(const tab of ['assessment-plan','performance','materials','exams']){await ev(`click('tab-${tab}')`);await check(`!el('${tab}').hidden && document.documentElement.scrollWidth<=innerWidth`,width+' '+tab+' fits');}
     await ev(`click('tab-assessment-plan')`);await shot('screenshots/20-after-storage-v6-'+(width===360?'360':'desktop')+'.png',width);
   }
 };

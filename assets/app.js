@@ -5,7 +5,7 @@
   try {
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    if (tabs.length !== 5 || panels.some(panel => !panel)) throw new Error('Missing tab panel');
+    if (tabs.length === 0 || panels.some(panel => !panel)) throw new Error('Missing tab panel');
     function render() {
       try {
         let index = tabs.findIndex(tab => tab.hash === location.hash);
