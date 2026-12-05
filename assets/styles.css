@@ -254,10 +254,19 @@ button:is([id^="save-"], #confirm-restore):not(:disabled) {
 button:is([id^="save-"], #confirm-restore):not(:disabled):hover {
   background: var(--paper); color: var(--green); box-shadow: inset 0 -4px var(--accent);
 }
-button:is([data-action="delete"], [id^="delete-"], [id^="confirm-"][id$="-delete"], #reset-storage),
-#performance-table th button {
+button:is([id^="delete-"], [id^="confirm-"][id$="-delete"], #reset-storage) {
   border: 3px double var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
   background: var(--surface-accent); color: var(--green);
+}
+button[data-action="delete"], #performance-table th button {
+  border: 1px dashed var(--green); font-weight: 600; text-decoration: none;
+  background: var(--paper); color: var(--green);
+}
+button[data-action="delete"]:is(:hover, :focus-visible), #performance-table th button:is(:hover, :focus-visible) {
+  background: var(--surface-accent);
+}
+button[data-action="delete"]:focus-visible, #performance-table th button:focus-visible {
+  border-width: 2px; padding: 8px 14px;
 }
 button:not(:disabled):active { box-shadow: inset 0 0 0 2px var(--green), inset 0 -5px var(--accent); }
 button:is([id^="save-"], #confirm-restore):not(:disabled):active { background: var(--green); color: var(--paper); }
