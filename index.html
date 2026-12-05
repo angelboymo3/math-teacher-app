@@ -78,7 +78,7 @@
       <div id="course-delete" hidden><p id="course-delete-summary"></p><div class="button-row"><button id="cancel-course-delete" type="button">취소</button><button id="confirm-course-delete" type="button">과목 삭제</button></div></div>
       <p id="course-error" class="backup-error" role="alert"></p>
     </dialog>
-    <div class="notebook-heading"><p>수학 교사를 위한 한 학기 운영 노트</p><span>교사용 수업 공간</span></div>
+    <div class="notebook-heading"><span>교사용 수업 공간</span></div>
     <nav aria-label="수업 관리 메뉴"><div class="tabs" role="tablist" aria-label="수업 관리" aria-orientation="horizontal">
       <a id="tab-assessment-plan" role="tab" aria-selected="true" aria-controls="assessment-plan" href="#assessment-plan">평가 계획</a>
       <a id="tab-performance" role="tab" aria-selected="false" aria-controls="performance" tabindex="-1" href="#performance">수행평가</a>
@@ -168,9 +168,9 @@
           <div id="exam-delete" hidden><p id="exam-delete-summary"></p><div class="button-row"><button id="cancel-exam-delete" type="button">취소</button><button id="confirm-exam-delete" type="button">시험 삭제</button></div></div>
           <p id="exam-error" class="assessment-field-error" role="alert"></p>
         </dialog>
-        <h3>반별 진도 격자</h3>
+        <h3 id="progress-heading">반별 진도 격자</h3>
         <p id="progress-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
-        <div id="progress-scroll" class="progress-scroll" role="region" aria-label="반별 진도 표, 가로로 스크롤할 수 있습니다" tabindex="0" hidden><table id="progress-table"></table></div>
+        <div id="progress-scroll" class="progress-scroll" role="region" aria-label="반별 진도 표, 가로로 스크롤할 수 있습니다" tabindex="0" hidden><table id="progress-table" aria-labelledby="progress-heading"></table></div>
         <p id="progress-status" role="status" aria-live="polite"></p>
         <dialog id="progress-dialog" aria-labelledby="progress-title" aria-describedby="progress-context">
           <h2 id="progress-title">진도 편집</h2><p id="progress-context"></p>

@@ -1,4 +1,4 @@
-/* 디자인 설정표: ①은 색·글꼴·바탕만 변경합니다. 크기·간격·모서리는 기존 값입니다. */
+/* 모눈 노트 공통 설정: 색·글꼴·간격은 아래 변수를 함께 사용합니다. */
 :root {
   color-scheme: light;
   --paper: #FAF6EC;
@@ -244,3 +244,79 @@ button.progress-cell[data-status="completed"] { background: var(--surface-soft);
 .material-fields textarea { resize: vertical; overflow-wrap: anywhere; }
 #material-dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
 @media (max-width: 600px) { .material-row { padding: var(--space-4); } }
+
+/* 디자인 ②: 책갈피, 종이 목록, 쓰는 칸과 동작의 구분 */
+button:not(:disabled) { background: var(--paper); }
+button { font-weight: 600; }
+button:is([id^="save-"], #confirm-restore):not(:disabled) {
+  border: 2px solid var(--green); background: var(--green); color: var(--paper); font-weight: 700;
+}
+button:is([id^="save-"], #confirm-restore):not(:disabled):hover {
+  background: var(--paper); color: var(--green); box-shadow: inset 0 -4px var(--accent);
+}
+button:is([data-action="delete"], [id^="delete-"], [id^="confirm-"][id$="-delete"], #reset-storage),
+#performance-table th button {
+  border: 3px double var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px;
+  background: var(--surface-accent); color: var(--green);
+}
+button:not(:disabled):active { box-shadow: inset 0 0 0 2px var(--green), inset 0 -5px var(--accent); }
+button:is([id^="save-"], #confirm-restore):not(:disabled):active { background: var(--green); color: var(--paper); }
+button:disabled { border-style: dashed; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+/* 브라우저 기본 확인창·입력창은 기존 표시를 유지합니다. */
+input:not([type="checkbox"]):not([type="file"]), select, textarea {
+  font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--green);
+  border-radius: var(--radius-control); min-height: 44px; min-width: 0; padding: var(--space-2) var(--space-3);
+}
+#exam-rangeNote { width: 100%; }
+input::placeholder, textarea::placeholder { color: var(--green); opacity: 1; }
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid var(--green); outline-offset: 2px; box-shadow: 0 0 0 5px var(--surface-accent);
+}
+input:hover, select:hover, textarea:hover { box-shadow: inset 0 -2px var(--green); }
+:is(#semester-name, input, textarea, select)[aria-invalid="true"],
+#course-form:has(~ .backup-error:not(:empty)) input {
+  border-style: dashed; border-width: 2px; font-weight: 700; background: var(--surface-accent);
+}
+.assessment-field-error:not(:empty), .backup-error:not(:empty) {
+  padding: var(--space-2) var(--space-3); border-left: 4px double var(--green);
+  background: var(--surface-accent); font-weight: 700;
+}
+dialog { border-top: 4px solid var(--accent); box-shadow: 0 4px 16px color-mix(in srgb, var(--green) 10%, transparent); }
+dialog h2 { padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+dialog .button-row { margin-top: var(--space-5); gap: var(--space-3); }
+.assessment-list, #unit-list, #exam-list { border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.assessment-list:empty, #unit-list:empty, #exam-list:empty { border: 0; }
+.assessment-row, .unit-row, .exam-row { padding-inline: var(--space-4); }
+.assessment-row:first-child { border-top: 0; }
+.assessment-row:last-child, .unit-row:last-child, .exam-row:last-child { border-bottom: 0; }
+.material-row { border-top: 3px solid var(--accent); box-shadow: 0 2px 4px color-mix(in srgb, var(--green) 4%, transparent); }
+.assessment-summary { border-top-color: var(--accent); padding-inline: var(--space-4); }
+.unit-heading { border-top: 1px solid var(--line); margin-top: var(--space-5); }
+.unit-heading h3 { border-left: 4px solid var(--accent); padding-left: var(--space-3); }
+.notebook-heading { justify-content: flex-end; padding: var(--space-3) 0; }
+.tabs { gap: var(--space-2); padding-top: var(--space-2); }
+.tabs a { border: 1px solid var(--line); border-bottom: 5px solid transparent; border-radius: var(--radius-card) var(--radius-card) 0 0; }
+.tabs a[aria-selected="true"] { background: var(--surface-accent); border-color: var(--green); border-bottom-color: var(--green); box-shadow: inset 0 4px var(--accent); }
+.tabs a:focus-visible { outline-offset: -5px; }
+.tabs a:active { background: var(--surface-hover); }
+button.progress-cell { position: relative; border: 1px dashed var(--line); padding-right: var(--space-4); }
+button.progress-cell::after { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-top: 2px solid var(--green); border-right: 2px solid var(--green); }
+button.progress-cell[data-status="completed"] { background: var(--surface-hover); }
+button.progress-cell:hover, button.progress-cell:focus-visible { border: 1px solid var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+button.progress-cell[data-status="not_started"]:hover { background: var(--paper); }
+button.progress-cell[data-status="in_progress"]:hover { background: var(--surface-accent); }
+button.progress-cell[data-status="completed"]:hover { background: var(--surface-hover); }
+#performance-table td { position: relative; }
+#performance-table td::after { content: ""; position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-top: 1px solid var(--green); border-right: 1px solid var(--green); pointer-events: none; }
+#performance-table input:hover { box-shadow: inset 0 0 0 1px var(--green); }
+@media (max-width: 680px) {
+  .notebook-heading { display: none; }
+  .tabs a { padding-inline: var(--space-3); }
+  dialog { padding: var(--space-4); }
+}
+@media (max-width: 440px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
+  .tabs a { min-width: 0; }
+}

@@ -12,7 +12,6 @@
     el('progress-empty').textContent = course ? '단원을 추가해 주세요' : '과목을 먼저 선택해 주세요.';
     el('progress-scroll').hidden = !course?.units.length;
     if (!course?.units.length) return;
-    table.append(node('caption', '반별 진도 격자'));
     const head = node('thead'), header = node('tr');
     for (const name of ['반 / 단원', ...course.units.map(u => u.name)]) { const th = node('th', name); th.scope = 'col'; header.append(th); }
     head.append(header); table.append(head);
