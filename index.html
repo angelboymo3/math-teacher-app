@@ -26,6 +26,7 @@
   <script defer src="./assets/performance-ui.js"></script>
   <script defer src="./assets/material-links.js"></script>
   <script defer src="./assets/material-links-ui.js"></script>
+  <script defer src="./assets/materials-prompt.js"></script>
 </head>
 <body>
   <!-- 직접 그린 네모 친구: 빈 안내와 오류 안내에만 사용하는 장식 -->
@@ -135,6 +136,82 @@
         <div class="notebook-empty"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-smile"/></svg><p id="material-empty" class="assessment-empty">과목을 먼저 선택해 주세요</p><span class="empty-symbol" aria-hidden="true">π</span></div>
         <ul id="material-list" aria-label="수업자료 링크 목록"></ul>
         <p id="material-status" role="status" aria-live="polite"></p>
+        <section class="materials-prompt" aria-labelledby="prompt-heading">
+          <h3 id="prompt-heading">수업자료 요청문 만들기</h3>
+          <p>수업 아이디어를 적어 요청문을 만든 뒤 Claude나 Codex에 붙여 넣으세요. AI에 직접 연결하지 않습니다.</p>
+          <p id="prompt-hint" class="assessment-hint">입력 내용은 저장되지 않으며 과목 전환·가져오기·새로고침 시 지워집니다.</p>
+          <form id="prompt-form" novalidate autocomplete="off" aria-describedby="prompt-hint">
+            <div class="material-fields prompt-fields">
+              <div>
+                <label for="prompt-unit">단원 (필수)</label>
+                <select id="prompt-unit" aria-describedby="prompt-unit-error">
+                  <option value="">단원 선택 안내</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+                <p id="prompt-unit-error" class="assessment-field-error" role="alert"></p>
+                <div id="prompt-unit-custom-wrap" hidden>
+                  <label for="prompt-unit-custom">단원 직접 입력 (필수, 최대 100자)</label>
+                  <input id="prompt-unit-custom" type="text" autocomplete="off" aria-describedby="prompt-unit-custom-error">
+                  <p id="prompt-unit-custom-error" class="assessment-field-error" role="alert"></p>
+                </div>
+              </div>
+              <div>
+                <label for="prompt-goal">학습 목표 (필수, 최대 1,000자)</label>
+                <textarea id="prompt-goal" rows="4" required aria-describedby="prompt-goal-error"></textarea>
+                <p id="prompt-goal-error" class="assessment-field-error" role="alert"></p>
+              </div>
+              <div>
+                <label for="prompt-format">형식 (필수)</label>
+                <select id="prompt-format" aria-describedby="prompt-format-error">
+                  <option value="개념 퀴즈">개념 퀴즈</option>
+                  <option value="게임형 웹페이지">게임형 웹페이지</option>
+                  <option value="문제풀이 연습">문제풀이 연습</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+                <p id="prompt-format-error" class="assessment-field-error" role="alert"></p>
+                <div id="prompt-format-custom-wrap" hidden>
+                  <label for="prompt-format-custom">형식 직접 입력 (필수, 최대 100자)</label>
+                  <input id="prompt-format-custom" type="text" autocomplete="off" aria-describedby="prompt-format-custom-error">
+                  <p id="prompt-format-custom-error" class="assessment-field-error" role="alert"></p>
+                </div>
+              </div>
+              <div>
+                <label for="prompt-level">난이도 (필수)</label>
+                <select id="prompt-level" aria-describedby="prompt-level-error">
+                  <option value="표준">표준</option>
+                  <option value="기초">기초</option>
+                  <option value="심화">심화</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+                <p id="prompt-level-error" class="assessment-field-error" role="alert"></p>
+                <div id="prompt-level-custom-wrap" hidden>
+                  <label for="prompt-level-custom">난이도 직접 입력 (필수, 최대 50자)</label>
+                  <input id="prompt-level-custom" type="text" autocomplete="off" aria-describedby="prompt-level-custom-error">
+                  <p id="prompt-level-custom-error" class="assessment-field-error" role="alert"></p>
+                </div>
+              </div>
+              <div>
+                <label for="prompt-tool">만들 도구</label>
+                <select id="prompt-tool">
+                  <option>아무 도구나</option>
+                  <option>Claude 대화</option>
+                  <option>Codex</option>
+                </select>
+              </div>
+            </div>
+            <div class="button-row">
+              <button type="submit">요청문 만들기</button>
+            </div>
+          </form>
+          <div id="prompt-result" class="material-fields" hidden>
+            <label for="prompt-output">완성된 요청문</label>
+            <textarea id="prompt-output" rows="10" readonly></textarea>
+            <div class="button-row">
+              <button id="prompt-copy" type="button">복사</button>
+            </div>
+          </div>
+          <p id="prompt-status" role="status" aria-live="polite"></p>
+        </section>
         <dialog id="material-dialog" aria-labelledby="material-dialog-title" aria-describedby="material-dialog-context">
           <h2 id="material-dialog-title">링크 추가</h2><p id="material-dialog-context"></p>
           <form id="material-form" novalidate>

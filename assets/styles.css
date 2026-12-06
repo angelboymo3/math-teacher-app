@@ -31,6 +31,14 @@
   background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
 }
+.materials-prompt { margin-top: var(--space-6); padding: var(--space-4); border: 1px dashed var(--green); border-radius: var(--radius-card); background: var(--paper); }
+.materials-prompt h3 { margin-top: 0; }
+.prompt-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.prompt-fields label { display: block; margin-bottom: var(--space-2); }
+.prompt-fields [id$="-custom-wrap"] { margin-top: var(--space-3); }
+#prompt-result { margin-top: var(--space-4); }
+#prompt-result[hidden] { display: none; }
+@media (max-width: 600px) { .prompt-fields { grid-template-columns: minmax(0, 1fr); } }
 @font-face { font-family: "Pretendard"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/Pretendard-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/Pretendard-SemiBold.woff2") format("woff2"); }
 @font-face { font-family: "Pretendard"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/Pretendard-Bold.woff2") format("woff2"); }
