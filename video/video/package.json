@@ -1,0 +1,18 @@
+{
+  "name": "ssamgrid-video",
+  "version": "1.0.0",
+  "description": "수학 쌤그리드 과정 소개 영상(Remotion)",
+  "scripts": {
+    "sync": "node scripts/sync.cjs",
+    "verify": "node scripts/verify.cjs",
+    "start": "npm run sync && remotion studio src/index.jsx",
+    "render:process": "npm run sync && npm run verify && remotion render src/index.jsx ProcessVideo out/process.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "private": true
+}
