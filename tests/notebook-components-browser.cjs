@@ -6,7 +6,7 @@ module.exports = async ({ ev, check, call, pause, mode }) => {
     const ctx=document.createElement('canvas').getContext('2d');
     const rgb=c=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=c;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data]};
     const lum=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-    return [...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&(e.matches('input,select,textarea')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))).every(e=>{
+    return [...document.querySelectorAll('body *')].filter(e=>!e.closest('[aria-hidden="true"]')&&e.getClientRects().length&&(e.matches('input,select,textarea')||[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))).every(e=>{
       let p=e,bg;do{bg=rgb(getComputedStyle(p).backgroundColor);p=p.parentElement}while(bg[3]<255&&p);
       const f=lum(rgb(getComputedStyle(e).color)),b=lum(bg);return (Math.max(f,b)+.05)/(Math.min(f,b)+.05)>=4.5;
     });

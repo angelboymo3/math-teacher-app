@@ -28,6 +28,11 @@
   <script defer src="./assets/material-links-ui.js"></script>
 </head>
 <body>
+  <!-- 직접 그린 네모 친구: 빈 안내와 오류 안내에만 사용하는 장식 -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" hidden><defs>
+<symbol id="square-friend-smile" viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="30" rx="8" class="friend-face"/><circle cx="19" cy="23" r="1.5"/><circle cx="29" cy="23" r="1.5"/><ellipse cx="15" cy="28" rx="3" ry="2" class="friend-cheek"/><ellipse cx="33" cy="28" rx="3" ry="2" class="friend-cheek"/><path d="M21 29 Q24 32 27 29" class="friend-mouth"/></symbol>
+<symbol id="square-friend-tilt" viewBox="0 0 48 48"><g transform="rotate(-12 24 24)"><rect x="9" y="9" width="30" height="30" rx="8" class="friend-face"/><circle cx="19" cy="23" r="1.5"/><circle cx="29" cy="23" r="1.5"/><ellipse cx="15" cy="28" rx="3" ry="2" class="friend-cheek"/><ellipse cx="33" cy="28" rx="3" ry="2" class="friend-cheek"/><path d="M22 30 L27 29" class="friend-mouth"/></g></symbol>
+</defs></svg>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <div class="workspace">
     <header class="masthead">
@@ -35,7 +40,7 @@
       <div class="backup-tools"><div class="button-row"><button id="export-backup" disabled aria-describedby="backup-note">JSON 내보내기</button><button id="import-backup" disabled aria-describedby="backup-note">JSON 가져오기</button></div><p id="backup-note">이 브라우저의 보관함을 파일로 저장하거나 복원합니다.</p><input id="backup-file" type="file" accept=".json,application/json" hidden></div>
     </header>
     <div class="backup-feedback">
-      <p id="backup-status" role="status" aria-live="polite">저장 기능을 준비하고 있습니다. 안내가 바뀌지 않으면 JavaScript 설정을 확인하거나 새로고침해 주세요.</p>
+      <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="backup-status" role="status" aria-live="polite">저장 기능을 준비하고 있습니다. 안내가 바뀌지 않으면 JavaScript 설정을 확인하거나 새로고침해 주세요.</p></div>
       <div id="backup-recovery" class="button-row" hidden>
         <button id="reload-storage" type="button">저장 상태 다시 확인</button>
         <button id="export-original" type="button">현재 저장 원본 보관</button>
@@ -51,18 +56,18 @@
       <div class="semester-toolbar"><div class="semester-field"><label for="semester-select">학기 선택</label><select id="semester-select" disabled><option>등록된 학기 없음</option></select></div><button id="manage-semesters" type="button" disabled>학기 관리</button></div>
       <p id="semester-context"></p>
       <p id="semester-empty" hidden>등록된 학기가 없습니다. 학기를 먼저 만들어 주세요.</p>
-      <p id="semester-status" role="status" aria-live="polite"></p>
+      <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="semester-status" role="status" aria-live="polite"></p></div>
     </section>
     <dialog id="semester-dialog" aria-labelledby="semester-dialog-title">
       <h2 id="semester-dialog-title">학기 관리</h2>
       <div id="semester-menu"><p id="semester-manage-current"></p><div class="semester-actions"><button id="new-semester" type="button">학기 만들기</button><button id="rename-semester" type="button">이름 고치기</button><button id="delete-semester" type="button">학기 삭제</button><button id="close-semester-manager" type="button">닫기</button></div></div>
       <form id="semester-form" hidden novalidate><label for="semester-name">학기 이름</label><input id="semester-name" name="semester-name" type="text" placeholder="예: 2026학년도 2학기" autocomplete="off" aria-describedby="semester-error"><div class="button-row"><button id="cancel-semester" type="button">취소</button><button id="save-semester" type="submit">저장</button></div></form>
       <div id="semester-delete" hidden><p id="semester-delete-summary"></p><div class="button-row"><button id="cancel-semester-delete" type="button">취소</button><button id="confirm-semester-delete" type="button">학기 삭제</button></div></div>
-      <p id="semester-error" class="backup-error" role="alert"></p>
+      <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="semester-error" class="backup-error" role="alert"></p></div>
     </dialog>
     <section class="semester-controls course-controls" aria-label="과목 선택과 관리">
       <div class="semester-toolbar"><div class="semester-field"><label for="course-select">과목 선택</label><select id="course-select" disabled><option>등록된 과목 없음</option></select></div><button id="manage-courses" type="button" disabled>과목 관리</button></div>
-      <p id="course-context"></p><p id="course-empty" hidden>이 학기에 등록된 과목이 없어요. 과목을 추가해 주세요.</p><p id="course-status" role="status" aria-live="polite"></p>
+      <p id="course-context"></p><p id="course-empty" hidden>이 학기에 등록된 과목이 없어요. 과목을 추가해 주세요.</p><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="course-status" role="status" aria-live="polite"></p></div>
     </section>
     <dialog id="course-dialog" aria-labelledby="course-dialog-title">
       <h2 id="course-dialog-title">과목 관리</h2>
@@ -76,7 +81,7 @@
         <div class="button-row"><button id="cancel-course" type="button">취소</button><button id="save-course" type="submit">저장</button></div>
       </form>
       <div id="course-delete" hidden><p id="course-delete-summary"></p><div class="button-row"><button id="cancel-course-delete" type="button">취소</button><button id="confirm-course-delete" type="button">과목 삭제</button></div></div>
-      <p id="course-error" class="backup-error" role="alert"></p>
+      <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="course-error" class="backup-error" role="alert"></p></div>
     </dialog>
     <div class="notebook-heading"><span>교사용 수업 공간</span></div>
     <nav aria-label="수업 관리 메뉴"><div class="tabs" role="tablist" aria-label="수업 관리" aria-orientation="horizontal">
@@ -86,13 +91,13 @@
       <a id="tab-exams" role="tab" aria-selected="false" aria-controls="exams" tabindex="-1" href="#exams">정기고사</a>
     </div></nav>
     <noscript><div class="notice">탭을 이동하려면 브라우저의 JavaScript를 켜 주세요. 현재는 평가 계획 안내만 볼 수 있습니다.</div></noscript>
-    <div id="app-error" class="notice error" role="alert" hidden>화면을 불러오지 못했습니다. 새로고침해 주세요.</div>
+    <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><div id="app-error" class="notice error" role="alert" hidden>화면을 불러오지 못했습니다. 새로고침해 주세요.</div></div>
     <main id="main" tabindex="-1">
       <section id="assessment-plan" role="tabpanel" aria-labelledby="tab-assessment-plan" tabindex="0">
         <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">학기의 밑그림</p><h2>평가 계획</h2><p>평가영역과 반영 비율, 성취수준을 함께 정리합니다.</p></div><button id="add-assessment" type="button" disabled>영역 추가</button></div>
         <div class="assessment-summary" aria-live="polite"><p id="assessment-total">반영 비율 합계: 0%</p><p id="assessment-warning" hidden></p></div>
-        <p id="assessment-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
+        <div class="notebook-empty"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-smile"/></svg><p id="assessment-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p><span class="empty-symbol" aria-hidden="true">%</span></div>
         <ul id="assessment-list" class="assessment-list" aria-label="평가영역 목록"></ul>
         <p id="assessment-status" role="status" aria-live="polite"></p>
         <dialog id="assessment-dialog" aria-labelledby="assessment-dialog-title">
@@ -100,56 +105,56 @@
           <p id="assessment-dialog-context"></p>
           <form id="assessment-form" novalidate>
             <div class="assessment-fields">
-              <div class="assessment-wide"><label for="assessment-name">영역 이름</label><input id="assessment-name" type="text" autocomplete="off" required aria-describedby="assessment-name-error"><p id="assessment-name-error" class="assessment-field-error" role="alert"></p></div>
-              <div><label for="assessment-weight">반영 비율 (%)</label><input id="assessment-weight" type="text" inputmode="decimal" required aria-describedby="assessment-weight-hint assessment-weight-error"><p id="assessment-weight-hint" class="assessment-hint">0~100, 소수 첫째 자리까지</p><p id="assessment-weight-error" class="assessment-field-error" role="alert"></p></div>
-              <div><label for="assessment-maxScore">만점</label><input id="assessment-maxScore" type="text" inputmode="numeric" required aria-describedby="assessment-maxScore-hint assessment-maxScore-error"><p id="assessment-maxScore-hint" class="assessment-hint">1 이상의 정수</p><p id="assessment-maxScore-error" class="assessment-field-error" role="alert"></p></div>
-              <div class="assessment-wide"><label for="assessment-achievementNotes">성취수준 메모 (선택)</label><textarea id="assessment-achievementNotes" rows="4" aria-describedby="assessment-achievementNotes-hint assessment-achievementNotes-error"></textarea><p id="assessment-achievementNotes-hint" class="assessment-hint">비워 두어도 저장할 수 있어요.</p><p id="assessment-achievementNotes-error" class="assessment-field-error" role="alert"></p></div>
+              <div class="assessment-wide"><label for="assessment-name">영역 이름</label><input id="assessment-name" type="text" autocomplete="off" required aria-describedby="assessment-name-error"><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="assessment-name-error" class="assessment-field-error" role="alert"></p></div></div>
+              <div><label for="assessment-weight">반영 비율 (%)</label><input id="assessment-weight" type="text" inputmode="decimal" required aria-describedby="assessment-weight-hint assessment-weight-error"><p id="assessment-weight-hint" class="assessment-hint">0~100, 소수 첫째 자리까지</p><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="assessment-weight-error" class="assessment-field-error" role="alert"></p></div></div>
+              <div><label for="assessment-maxScore">만점</label><input id="assessment-maxScore" type="text" inputmode="numeric" required aria-describedby="assessment-maxScore-hint assessment-maxScore-error"><p id="assessment-maxScore-hint" class="assessment-hint">1 이상의 정수</p><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="assessment-maxScore-error" class="assessment-field-error" role="alert"></p></div></div>
+              <div class="assessment-wide"><label for="assessment-achievementNotes">성취수준 메모 (선택)</label><textarea id="assessment-achievementNotes" rows="4" aria-describedby="assessment-achievementNotes-hint assessment-achievementNotes-error"></textarea><p id="assessment-achievementNotes-hint" class="assessment-hint">비워 두어도 저장할 수 있어요.</p><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="assessment-achievementNotes-error" class="assessment-field-error" role="alert"></p></div></div>
             </div>
             <div class="button-row"><button id="cancel-assessment" type="button">취소</button><button id="save-assessment" type="submit">저장</button></div>
           </form>
           <div id="assessment-delete" hidden><p id="assessment-delete-summary"></p><div class="button-row"><button id="cancel-assessment-delete" type="button">취소</button><button id="confirm-assessment-delete" type="button">영역 삭제</button></div></div>
-          <p id="assessment-error" class="assessment-field-error" role="alert"></p>
+          <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="assessment-error" class="assessment-field-error" role="alert"></p></div>
         </dialog>
       </section>
       <section id="performance" role="tabpanel" aria-labelledby="tab-performance" tabindex="0" hidden>
         <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">배움의 과정</p><h2>수행평가</h2><p>반별 학생과 점수를 기록합니다. 입력한 점수는 저장 버튼으로 확정합니다.</p></div></div>
         <div class="semester-toolbar"><div class="semester-field"><label for="performance-class">반 선택</label><select id="performance-class" disabled></select></div><button id="add-student" type="button" disabled>학생 추가</button></div>
-        <p id="performance-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
+        <div class="notebook-empty"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-smile"/></svg><p id="performance-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p><span class="empty-symbol" aria-hidden="true">∑</span></div>
         <form id="performance-form" novalidate>
           <div id="performance-scroll" class="progress-scroll" role="region" aria-label="학생과 점수 표, 가로로 스크롤할 수 있습니다" tabindex="0" hidden><table id="performance-table"></table></div>
           <p class="assessment-hint">빈칸은 미입력, 0은 0점입니다. 저장하지 않고 반·과목·탭을 바꾸면 입력이 사라집니다.</p>
           <div class="button-row"><button id="save-performance" type="submit" disabled>점수 저장</button></div>
         </form>
-        <p id="performance-status" role="status" aria-live="polite"></p>
+        <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="performance-status" role="status" aria-live="polite"></p></div>
       </section>
       <section id="materials" role="tabpanel" aria-labelledby="tab-materials" tabindex="0" hidden>
         <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">매일의 수업</p><h2>수업자료</h2><p>과목별 수업 링크를 모으고 단원에 연결합니다.</p></div><button id="add-material" type="button" disabled>링크 추가</button></div>
         <h3>링크 보관함</h3>
-        <p id="material-empty" class="assessment-empty">과목을 먼저 선택해 주세요</p>
+        <div class="notebook-empty"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-smile"/></svg><p id="material-empty" class="assessment-empty">과목을 먼저 선택해 주세요</p><span class="empty-symbol" aria-hidden="true">π</span></div>
         <ul id="material-list" aria-label="수업자료 링크 목록"></ul>
         <p id="material-status" role="status" aria-live="polite"></p>
         <dialog id="material-dialog" aria-labelledby="material-dialog-title" aria-describedby="material-dialog-context">
           <h2 id="material-dialog-title">링크 추가</h2><p id="material-dialog-context"></p>
           <form id="material-form" novalidate>
             <div class="material-fields">
-              <div><label for="material-title">제목 (필수, 최대 100자)</label><input id="material-title" aria-describedby="material-title-error" type="text" required autocomplete="off"><p id="material-title-error" class="assessment-field-error" role="alert"></p></div>
-              <div><label for="material-url">주소 (필수, https://, 최대 2,048자)</label><input id="material-url" aria-describedby="material-url-error" type="text" required autocomplete="off"><p id="material-url-error" class="assessment-field-error" role="alert"></p></div>
-              <div><label for="material-unitId">연결 단원 (선택)</label><select id="material-unitId" aria-describedby="material-unitId-error" ><option value="">연결 안 함</option></select><p id="material-unitId-error" class="assessment-field-error" role="alert"></p></div>
-              <div><label for="material-memo">메모 (선택, 최대 500자)</label><textarea id="material-memo" aria-describedby="material-memo-error" rows="4"></textarea><p id="material-memo-error" class="assessment-field-error" role="alert"></p></div>
+              <div><label for="material-title">제목 (필수, 최대 100자)</label><input id="material-title" aria-describedby="material-title-error" type="text" required autocomplete="off"><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="material-title-error" class="assessment-field-error" role="alert"></p></div></div>
+              <div><label for="material-url">주소 (필수, https://, 최대 2,048자)</label><input id="material-url" aria-describedby="material-url-error" type="text" required autocomplete="off"><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="material-url-error" class="assessment-field-error" role="alert"></p></div></div>
+              <div><label for="material-unitId">연결 단원 (선택)</label><select id="material-unitId" aria-describedby="material-unitId-error" ><option value="">연결 안 함</option></select><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="material-unitId-error" class="assessment-field-error" role="alert"></p></div></div>
+              <div><label for="material-memo">메모 (선택, 최대 500자)</label><textarea id="material-memo" aria-describedby="material-memo-error" rows="4"></textarea><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="material-memo-error" class="assessment-field-error" role="alert"></p></div></div>
             </div>
             <div class="button-row"><button id="cancel-material" type="button">취소</button><button id="save-material" type="submit" disabled>저장</button></div>
           </form>
           <div id="material-delete" hidden><p id="material-delete-summary"></p><div class="button-row"><button id="cancel-material-delete" type="button">취소</button><button id="confirm-material-delete" type="button">링크 삭제</button></div></div>
-          <p id="material-error" class="assessment-field-error" role="alert"></p>
+          <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="material-error" class="assessment-field-error" role="alert"></p></div>
         </dialog>
       </section>
       <section id="exams" role="tabpanel" aria-labelledby="tab-exams" tabindex="0" hidden>
         <p class="course-tab-context"></p>
         <div class="section-heading"><div><p class="eyebrow">배움의 점검</p><h2>정기고사</h2><p>시험 범위와 문항의 구성을 정리하는 공간입니다.</p></div></div>
         <div class="unit-heading"><h3>시험 일정·범위</h3><button id="add-exam" type="button" disabled>시험 추가</button></div>
-        <p id="exam-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
+        <div class="notebook-empty"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-smile"/></svg><p id="exam-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p><span class="empty-symbol" aria-hidden="true">≤</span></div>
         <ul id="exam-list" aria-label="시험 일정 목록"></ul>
         <p id="exam-status" role="status" aria-live="polite"></p>
         <dialog id="exam-dialog" aria-labelledby="exam-title" aria-describedby="exam-context">
@@ -162,14 +167,14 @@
             <fieldset class="exam-range"><legend>시험 범위 (복수 선택)</legend><div id="exam-units"></div></fieldset>
             <label for="exam-rangeNote">범위 메모 (선택, 최대 100자)</label>
             <input id="exam-rangeNote" type="text" placeholder="예: 교과서 p.30~55, 프린트 3장" autocomplete="off" aria-describedby="exam-rangeNote-error">
-            <p id="exam-rangeNote-error" class="assessment-field-error" role="alert"></p>
+            <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="exam-rangeNote-error" class="assessment-field-error" role="alert"></p></div>
             <div class="button-row"><button id="cancel-exam" type="button">취소</button><button id="save-exam" type="submit">저장</button></div>
           </form>
           <div id="exam-delete" hidden><p id="exam-delete-summary"></p><div class="button-row"><button id="cancel-exam-delete" type="button">취소</button><button id="confirm-exam-delete" type="button">시험 삭제</button></div></div>
-          <p id="exam-error" class="assessment-field-error" role="alert"></p>
+          <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="exam-error" class="assessment-field-error" role="alert"></p></div>
         </dialog>
         <h3 id="progress-heading">반별 진도 격자</h3>
-        <p id="progress-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
+        <div class="notebook-empty"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-smile"/></svg><p id="progress-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p></div>
         <div id="progress-scroll" class="progress-scroll" role="region" aria-label="반별 진도 표, 가로로 스크롤할 수 있습니다" tabindex="0" hidden><table id="progress-table" aria-labelledby="progress-heading"></table></div>
         <p id="progress-status" role="status" aria-live="polite"></p>
         <dialog id="progress-dialog" aria-labelledby="progress-title" aria-describedby="progress-context">
@@ -179,22 +184,22 @@
               <div><label for="progress-state">상태</label><select id="progress-state"><option value="not_started">미시작</option><option value="in_progress">진행 중</option><option value="completed">완료</option></select></div>
               <div><label for="progress-note">메모 (선택, 최대 200자)</label><textarea id="progress-note" rows="5" aria-describedby="progress-error"></textarea></div>
             </div>
-            <p id="progress-error" class="assessment-field-error" role="alert"></p>
+            <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="progress-error" class="assessment-field-error" role="alert"></p></div>
             <div class="button-row"><button id="cancel-progress" type="button">취소</button><button id="save-progress" type="submit">저장</button></div>
           </form>
         </dialog>
         <div class="unit-heading"><h3>단원 편집</h3><button id="add-unit" type="button" disabled>단원 추가</button></div>
-        <p id="unit-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p>
+        <div class="notebook-empty"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-smile"/></svg><p id="unit-empty" class="assessment-empty">과목을 먼저 선택해 주세요.</p></div>
         <ul id="unit-list" aria-label="단원 목록"></ul>
         <p id="unit-status" role="status" aria-live="polite"></p>
         <dialog id="unit-dialog" aria-labelledby="unit-dialog-title">
           <h2 id="unit-dialog-title">단원 추가</h2><p id="unit-dialog-context"></p>
           <form id="unit-form" novalidate>
-            <div class="assessment-fields"><div class="assessment-wide"><label for="unit-name">단원 이름</label><input id="unit-name" type="text" autocomplete="off" required aria-describedby="unit-name-hint unit-name-error"><p id="unit-name-hint" class="assessment-hint">최대 30자</p><p id="unit-name-error" class="assessment-field-error" role="alert"></p></div></div>
+            <div class="assessment-fields"><div class="assessment-wide"><label for="unit-name">단원 이름</label><input id="unit-name" type="text" autocomplete="off" required aria-describedby="unit-name-hint unit-name-error"><p id="unit-name-hint" class="assessment-hint">최대 30자</p><div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="unit-name-error" class="assessment-field-error" role="alert"></p></div></div></div>
             <div class="button-row"><button id="cancel-unit" type="button">취소</button><button id="save-unit" type="submit">저장</button></div>
           </form>
           <div id="unit-delete" hidden><p id="unit-delete-summary"></p><div class="button-row"><button id="cancel-unit-delete" type="button">취소</button><button id="confirm-unit-delete" type="button">단원 삭제</button></div></div>
-          <p id="unit-error" class="assessment-field-error" role="alert"></p>
+          <div class="notebook-feedback"><svg class="square-friend" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#square-friend-tilt"/></svg><p id="unit-error" class="assessment-field-error" role="alert"></p></div>
         </dialog>
       </section>
     </main>

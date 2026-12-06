@@ -21,6 +21,7 @@
     el('performance-scroll').hidden = !students.length;
     el('save-performance').disabled = !students.length || !course?.assessmentAreas.length;
     el('performance-status').textContent = '';
+    el('performance-status').classList.remove('backup-error');
     const table = el('performance-table'); table.replaceChildren(); cells = [];
     if (!students.length) return;
     table.append(node('caption', '학생과 점수 격자'));
@@ -54,7 +55,7 @@
   function mutate(action, message) {
     const draft = entries(); localChange = true;
     try { action(); render(draft); el('performance-status').textContent = message; el('add-student').focus(); }
-    catch (error) { el('performance-status').textContent = error.message; }
+    catch (error) { el('performance-status').textContent = error.message; el('performance-status').classList.add('backup-error'); }
     finally { localChange = false; }
   }
   el('add-student').addEventListener('click', () => mutate(() => service.add(store.data.selectedSemesterId, courseId, classId), '학생을 추가했습니다.'));
@@ -64,9 +65,9 @@
     for (const cell of cells) { cell.error.textContent = ''; cell.input.removeAttribute('aria-invalid'); }
     try {
       const result = service.save(store.data.selectedSemesterId, courseId, classId, entries(), count => window.confirm(`저장된 점수 ${count}칸을 비웁니다. 저장할까요?`));
-      if (result) { el('performance-status').textContent = '점수를 저장했습니다.'; el('save-performance').focus(); }
+      if (result) { el('performance-status').classList.remove('backup-error'); el('performance-status').textContent = '점수를 저장했습니다.'; el('save-performance').focus(); }
     } catch (error) {
-      el('performance-status').textContent = error.message;
+      el('performance-status').textContent = error.message; el('performance-status').classList.add('backup-error');
       for (const invalid of error.cells ?? []) {
         const cell = cells.find(c => c.studentId === invalid.studentId && c.assessmentAreaId === invalid.assessmentAreaId);
         cell.error.textContent = invalid.message; cell.input.setAttribute('aria-invalid', 'true');

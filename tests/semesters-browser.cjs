@@ -18,6 +18,7 @@ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new P
 ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Network.requestWillBeSent')requests.push(m.params.request.url);});await call('Network.enable');
 await call('Page.enable');await call('Emulation.setDeviceMetricsOverride',{width:1280,height:1100,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:'http://127.0.0.1:4187/'});
 for(let i=0;i<40;i++){if(await ev('document.readyState==="complete" && !!window.PuliStorage'))break;await pause(100);}
+if(mode?.startsWith('empty-')){await require('./notebook-empty-browser.cjs')({ev,check,call,pause,mode});return;}
 if(mode?.startsWith('delete-')){await require('./notebook-delete-browser.cjs')({ev,check,call,pause,mode});return;}
 if(mode?.startsWith('components-')){await require('./notebook-components-browser.cjs')({ev,check,call,pause,mode});return;}
 if(mode==='links-after'){await require('./material-links-browser.cjs')({ev,check,shot,call,pause,profile});return;}
