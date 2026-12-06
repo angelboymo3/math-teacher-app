@@ -6,6 +6,7 @@
     "sync": "node scripts/sync.cjs",
     "verify": "node scripts/verify.cjs",
     "start": "npm run sync && remotion studio src/index.jsx",
+    "render:trailer": "npm run sync && remotion render src/index.jsx TrailerVideo out/trailer.mp4",
     "render:process": "npm run sync && npm run verify && remotion render src/index.jsx ProcessVideo out/process.mp4"
   },
   "dependencies": {

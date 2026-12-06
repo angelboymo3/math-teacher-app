@@ -4,7 +4,7 @@ const root = path.resolve(__dirname, '..', '..'), pub = path.resolve(__dirname, 
 const data = require('./assets-list.cjs');
 fs.rmSync(pub, { recursive: true, force: true });
 for (const rel of data.screenshots) copy('screenshots/' + rel, 'screenshots/' + rel);
-copy('video/assets/app-example.png', 'screenshots/app-example.png');
+for (const f of ['app-example', 'trailer-exams', 'trailer-performance', 'trailer-materials']) copy('video/assets/' + f + '.png', 'screenshots/' + f + '.png');
 for (const f of fs.readdirSync(path.join(root, 'assets', 'fonts'))) {
   if (/\.(woff2|css)$/.test(f)) copy('assets/fonts/' + f, 'fonts/' + f);
 }
